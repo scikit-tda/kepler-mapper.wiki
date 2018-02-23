@@ -36,7 +36,7 @@ KeplerMapper can make use of Scikit-Learn API compatible cluster and scaling alg
 - **[Cite](#)**
 
 ## Usage
-
+KeplerMapper implements, and interacts with, the Scikit-learn API as much as possible. Usage should feel familiar to people used to Scikit-learn. The Python code:
 ```Python
 # Import the class
 import kmapper as km
@@ -58,6 +58,8 @@ graph = mapper.map(projected_data, data, nr_cubes=10)
 html = mapper.visualize(graph, path_html="make_circles_keplermapper_output.html",
                  title="make_circles(n_samples=5000, noise=0.03, factor=0.3)")
 ```
+Outputs the html-file:
+![KeplerMapper Graph Output](https://i.imgur.com/CjUd2Of.png)
 
 ## Installation
 Install KeplerMapper with pip:
