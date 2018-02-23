@@ -1,12 +1,12 @@
 ### Table of Contents
-- **[Simple Example](#Simple-Example)**
-- **[Installing](#Installing)**
-- **[Reference](#Reference)**
+- **[Usage](#Simple-Example)**
+- **[Installation](#Installing)**
+- **[Documentation](#Documentation)**
   - [Initialize KeplerMapper](#Initialize-KeplerMapper)
   - [Projecting Data](#Projecting-Data)
   - [Mapping Data](#Mapping-Data)
   - [Visualizing Graph](#Visualizing-Graph)
-- **[Cases](#Reference)**
+- **[Tutorials](#Reference)**
   - [3D Point Cloud data](#)
   - [Anomaly Detection](#)
   - [Word Vectors](#)
@@ -18,7 +18,58 @@
 - **[References](#)**
 - **[Cite](#)**
 
-# Reference
+# Usage
+
+```Python
+# Import the class
+import kmapper as km
+
+# Some sample data
+from sklearn import datasets
+data, labels = datasets.make_circles(n_samples=5000, noise=0.03, factor=0.3)
+
+# Initialize
+mapper = km.KeplerMapper(verbose=1)
+
+# Fit to and transform the data
+projected_data = mapper.fit_transform(data, projection=[0,1]) # X-Y axis
+
+# Create dictionary called 'graph' with nodes, edges and meta-information
+graph = mapper.map(projected_data, data, nr_cubes=10)
+
+# Visualize it
+html = mapper.visualize(graph, path_html="make_circles_keplermapper_output.html",
+                 title="make_circles(n_samples=5000, noise=0.03, factor=0.3)")
+```
+
+# Installation
+Install KeplerMapper with pip:
+
+```
+pip install kmapper
+```
+
+To install from source:
+```
+git clone https://github.com/MLWave/kepler-mapper
+cd kepler-mapper
+pip install -e .
+```
+KeplerMapper requires:
+
+  - Python (>= 2.7 or >= 3.3)
+  - Scikit-learn (with its dependancies: NumPy, SciPy)
+
+Running some of the examples requires:
+
+  - matplotlib
+
+Visualizations load external resources:
+
+  - Roboto Webfont (Google)
+  - D3.js (Mike Bostock et al.)
+
+# Documentation
 
 ## Initialize KeplerMapper
 ```
@@ -153,4 +204,96 @@ html = mapper.visualize(graph, path_html="kepler-mapper-output.html",
     title="Fashion MNIST with UMAP",
     custom_tooltips=np.array(["<img src='img/%s.jpg'>"%i for i in range(inverse_X.shape[0])])
 
+```
+# Tutorials
+
+# Theory
+
+# Uses & Mentions
+-  **Jeffrey Seely** maps the monkey motor cortex during reaching
+   movements [Notes on Topological Data
+   Analysis](https://jsseely.github.io/notes/TDA/) and [Live
+   Demo](http://www.columbia.edu/~jss2219/tda/m1_na_tt.html)
+-  **Svetlana Lockwood** presented Kepler-Mapper at an ACM Workshop
+   [Open Source Software for
+   TDA](http://www.sci.utah.edu/~beiwang/acmbcbworkshop2016/slides/SvetlanaLockwood.pdf)
+-  **Abbas H Rizvi et al.** mention Kepler-Mapper in the Nature paper
+   [Single-cell topological RNA-seq analysis reveals insights into
+   cellular differentiation and
+   development](http://www.nature.com/nbt/journal/v35/n6/full/nbt.3854.html)
+-  **Jin-Ku Lee et al.** mention Kepler-Mapper in the Nature paper [Spatiotemporal genomic architecture informs precision oncology in glioblastoma](http://palgrave.nature.com/ng/journal/v49/n4/full/ng.3806.html)
+-  **Natalino Busa** maps credit risk [Predicting Defaulting on Credit
+   Cards](https://www.linkedin.com/pulse/predicting-defaulting-credit-cards-natalino-busa)
+-  **Mark Coudriau et al.** maps the Darknet [Topological analysis and
+   visualisation of network monitoring data: Darknet case
+   study](https://hal.inria.fr/hal-01403950/document)
+-  **Steve Oudot et al.** from École Polytechnique give a course on TDA
+   using Kepler-Mapper: [INF556 — Topological Data
+   Analysis](https://moodle.polytechnique.fr/enrol/index.php?id=5053)
+-  **George Lake et al.** from Universität Zürich use it for teaching
+   data science: [ESC403 Introduction to Data
+   Science](https://s3itwiki.uzh.ch/display/esc403fs2016/ESC403+Introduction+to+Data+Science+-+Spring+2016)
+-  **Mikael Vejdemo-Johansson** maps process control systems [TDA as a
+   diagnostics tool for process control
+   systems.](http://cv.mikael.johanssons.org/talks/2016-05-epfl.pdf)
+-  **Lertwittayatrai et al.** mention KeplerMapper in the paper 
+   [Extracting Insights from the Topology of the JavaScript Package](https://arxiv.org/abs/1710.00446)
+-  **Jeffrey Ray et al.** review KeplerMapper in Advances in Intelligent
+   Networking and Collaborative Systems: [A Survey of Topological Data
+   Analysis (TDA) Methods Implemented in
+   Python](https://www.springerprofessional.de/en/a-survey-of-topological-data-analysis-tda-methods-implemented-in/14221146)
+-  **Wei Guo et al.** succesfully use KeplerMapper in prediction of
+   manufacturing systems: [Identification of key features using
+   topological data analysis for accurate prediction of manufacturing
+   system
+   outputs](https://www.researchgate.net/publication/314185934_Identification_of_Key_Features_Using_Topological_Data_Analysis_for_Accurate_Prediction_of_Manufacturing_System_Outputs)
+
+# References
+- **Gurjeet Singh, Facundo Mémoli, and Gunnar Carlsson** Mapper Algorithm [Topological Methods for the Analysis of High Dimensional Data Sets and 3D Object Recognition](http://www.ayasdi.com/wp-content/uploads/2015/02/Topological_Methods_for_the_Analysis_of_High_Dimensional_Data_Sets_and_3D_Object_Recognition.pdf)
+- **Anthony Bak** Topological Data Analysis. Stanford Seminar. [Topological Data Analysis: How Ayasdi used TDA to Solve Complex Problems](https://www.youtube.com/watch?v=x3Hl85OBuc0) SF Data Mining. [Shape and Meaning.](https://www.youtube.com/watch?v=4RNpuZydlKY) 
+- **Allison Gilmore** Projection vs. Inverse Image & Examples. MLconf ATL. [Topological Learning with Ayasdi](https://www.youtube.com/watch?v=cJ8W0ASsnp0)
+- **Gunnar Carlsson** The shape of data. Conference Talk. [The shape of data](https://www.youtube.com/watch?v=kctyag2Xi8o). [Topology and Data](http://www.ams.org/images/carlsson-notes.pdf).
+- **Gurjeet Singh** Business Value, Problems, Algorithms, Computation and User Experience of TDA 
+Data Driven NYC. [Making Data Work](https://www.youtube.com/watch?v=UZH5xJXJG2I).
+- **Daniel Müllner and Aravindakshan Babu** Implementation details and sample data 
+[Python Mapper](http://danifold.net/mapper/index.html)
+- **R. Ghrist** Applied Topology 
+[Elementary Applied Topology](https://www.math.upenn.edu/~ghrist/notes.html)
+- **Community effort** "Qualitative data analysis" 
+[Applied Topology.org](http://appliedtopology.org/)
+- **J. C. Gower, and G. J. S. Ross** Single Linkage Clustering 
+[Minimum Spanning Trees and Single Linkage Cluster Analysis](http://www.cs.ucsb.edu/~veronika/MAE/mstSingleLinkage_GowerRoss_1969.pdf)
+- **Pedregosa, F. and Varoquaux, G. and Gramfort, A. and Michel, V. and Thirion, B. and Grisel, O. and Blondel, M. and Prettenhofer, P. and Weiss, R. and Dubourg, V. and Vanderplas, J. and Passos, A. and Cournapeau, D. and Brucher, M. and Perrot, M. and Duchesnay, E.** API, Clustering, and Manifold Learning 
+[Scikit-learn: Machine Learning in Python](http://scikit-learn.org/)
+- **Stéfan van der Walt, S. Chris Colbert and Gaël Varoquaux**. Scientific Computing in Python 
+[The NumPy Array: A Structure for Efficient Numerical Computation](https://hal.inria.fr/inria-00564007/document)
+- **Guido van Rossum** Python 
+[Python Tutorial, Technical Report CS-R9526](https://ir.cwi.nl/pub/5007/05007D.pdf)
+- **Mike Bostock, Tim Dwyer, Thomas Jakobsen** Force-directed Graphing/Clustering 
+[Force-directed Graphs](http://bl.ocks.org/mbostock/4062045)
+- **eyaler** Zoom/Pan/Drag/Highlight 
+[eyaler's Github](https://github.com/eyaler)
+- **Cindy Zhang, Danny Cochran, Diana Suvorova, Curtis Mitchell** Graphing 
+[Grapher](https://github.com/ayasdi/grapher)
+- **Dale Reagan** Color scales 
+[Creating A Custom Hot to Cold Temperature Color Gradient for use with RRDTool](http://web-tech.ga-usa.com/2012/05/creating-a-custom-hot-to-cold-temperature-color-gradient-for-use-with-rrdtool/)
+- **Google** Design [Material Design](https://design.google.com/)
+- **Ayasdi** Design [Ayasdi Core Demonstration](http://www.ayasdi.com/product/core/)
+
+# Cite
+Journal:
+```
+Hendrik Jacob van Veen, and Nathaniel Saul. (2017, November 17).
+MLWave/kepler-mapper: 186f (Version 1.0.1). Zenodo.
+http://doi.org/10.5281/zenodo.1054444
+```
+Bibtex:
+```Bibtex
+    @MISC {,
+        author       = "Hendrik Jacob van Veen, and Nathaniel Saul",
+        title        = "KeplerMapper",
+        howpublished = "http://doi.org/10.5281/zenodo.1054444",
+        month        = "nov",
+        year         = "2017"
+    }
 ```
