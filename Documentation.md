@@ -1,3 +1,20 @@
+[![PyPI version](https://badge.fury.io/py/kmapper.svg)](https://badge.fury.io/py/kmapper)
+[![Build Status](https://travis-ci.org/MLWave/kepler-mapper.svg?branch=master)](https://travis-ci.org/MLWave/kepler-mapper)
+[![Codecov](https://codecov.io/gh/mlwave/kepler-mapper/branch/master/graph/badge.svg)](https://codecov.io/gh/mlwave/kepler-mapper)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.1054444.svg)](https://doi.org/10.5281/zenodo.1054444)
+# KeplerMapper <img align="right" width="40" height="40" src="http://i.imgur.com/axOG6GJ.jpg">
+
+> Nature uses as little as possible of anything. - Johannes Kepler
+
+This is a class containing a mapping algorithm in Python. KeplerMapper can be used for
+visualization of high-dimensional data and 3D point cloud data.
+
+KeplerMapper employs approaches based on the MAPPER algorithm (Singh et al.) as first
+described in the paper "Topological Methods for the Analysis of High Dimensional
+Data Sets and 3D Object Recognition".
+
+KeplerMapper can make use of Scikit-Learn API compatible cluster and scaling algorithms.
+
 ### Table of Contents
 - **[Usage](#Simple-Example)**
 - **[Installation](#Installing)**
@@ -6,7 +23,7 @@
   - [Projecting Data](#Projecting-Data)
   - [Mapping Data](#Mapping-Data)
   - [Visualizing Graph](#Visualizing-Graph)
-- **[Tutorials](#Reference)**
+- **[Application](#Reference)**
   - [3D Point Cloud data](#)
   - [Anomaly Detection](#)
   - [Word Vectors](#)
@@ -18,7 +35,7 @@
 - **[References](#)**
 - **[Cite](#)**
 
-# Usage
+## Usage
 
 ```Python
 # Import the class
@@ -42,7 +59,7 @@ html = mapper.visualize(graph, path_html="make_circles_keplermapper_output.html"
                  title="make_circles(n_samples=5000, noise=0.03, factor=0.3)")
 ```
 
-# Installation
+## Installation
 Install KeplerMapper with pip:
 
 ```
@@ -69,9 +86,9 @@ Visualizations load external resources:
   - Roboto Webfont (Google)
   - D3.js (Mike Bostock et al.)
 
-# Documentation
+## Documentation
 
-## Initialize KeplerMapper
+### Initialize KeplerMapper
 ```
 import kmapper as km
 
@@ -81,14 +98,14 @@ Parameter|Description
 ---|---
 verbose| *int* : level of verbosity.
 
-## Projecting Data
+### Projecting Data
 
 Parameter|Description
 ---|---
 X_inverse| *NumPy array* : <br>&nbsp;&nbsp;&nbsp;&nbsp;Original data to project. Required.
 projection| *string* or <br> *list of int* or <br>*sklearn* estimator with `.fit_transform()` :<br>&nbsp;&nbsp;&nbsp;&nbsp;Use any string from `["sum"]` Default = "sum".
 
-### Examples
+#### Examples
 ```Python
 # Project by taking the first dimension and third dimension
 X_projected = mapper.fit_transform(X_inverse,
@@ -138,9 +155,9 @@ model.fit(X_inverse)
 X_projected = model.decision_function(X_inverse).reshape((X_inverse.shape[0],1))
 ```
 
-## Mapping Data
+### Mapping Data
 
-### Examples
+#### Examples
 ```Python
 # Default mapping.
 graph = mapper.map(X_projected, X_inverse)
@@ -175,9 +192,9 @@ graph = mapper.map(X_projected, X_inverse,
 
 ```
 
-## Visualizing Graph
+### Visualizing Graph
 
-### Examples
+#### Examples
 ```Python
 
 # Basic creation of a `.html` file at `kepler-mapper-output.html`
@@ -205,11 +222,23 @@ html = mapper.visualize(graph, path_html="kepler-mapper-output.html",
     custom_tooltips=np.array(["<img src='img/%s.jpg'>"%i for i in range(inverse_X.shape[0])])
 
 ```
-# Tutorials
+## Application
 
-# Theory
+## Theory
+### Topological Data Analysis
+The fundamental assumption in topology is that connectivity is more important than distance. This lack of distinction is important to why topology is useful for analyzing data. Instead of getting wrapped up in myopic details of how far apart two points are, topology is concerned with qualitative questions like how many holes does the object have, or how many pieces is it constructed out of. Essentially, topology is a way to explore the shape of data without concern for things like which metric to use.
 
-# Uses & Mentions
+TDA offers:
+- A compressed mathematical representation of a data set
+- Resistance to noise
+- Invariance
+- A data exploration tool
+- A methodology to study the shape of data and manifolds
+
+### Mapper
+Mapper is way to construct a graph (or simplicial complex) from data in a way that reveals the some of the topological features of the space. Though not exact, mapper is able to estimate important connectivity aspects of the underlying space of the data so that it can be explored in a visual format. This is an unsupervised method of generating a visual representation of the data that can often reveal new insights of the data that other methods cannot.
+
+## Uses & Mentions
 -  **Jeffrey Seely** maps the monkey motor cortex during reaching
    movements [Notes on Topological Data
    Analysis](https://jsseely.github.io/notes/TDA/) and [Live
@@ -248,7 +277,7 @@ html = mapper.visualize(graph, path_html="kepler-mapper-output.html",
    system
    outputs](https://www.researchgate.net/publication/314185934_Identification_of_Key_Features_Using_Topological_Data_Analysis_for_Accurate_Prediction_of_Manufacturing_System_Outputs)
 
-# References
+## References
 - **Gurjeet Singh, Facundo Mémoli, and Gunnar Carlsson** Mapper Algorithm [Topological Methods for the Analysis of High Dimensional Data Sets and 3D Object Recognition](http://www.ayasdi.com/wp-content/uploads/2015/02/Topological_Methods_for_the_Analysis_of_High_Dimensional_Data_Sets_and_3D_Object_Recognition.pdf)
 - **Anthony Bak** Topological Data Analysis. Stanford Seminar. [Topological Data Analysis: How Ayasdi used TDA to Solve Complex Problems](https://www.youtube.com/watch?v=x3Hl85OBuc0) SF Data Mining. [Shape and Meaning.](https://www.youtube.com/watch?v=4RNpuZydlKY) 
 - **Allison Gilmore** Projection vs. Inverse Image & Examples. MLconf ATL. [Topological Learning with Ayasdi](https://www.youtube.com/watch?v=cJ8W0ASsnp0)
@@ -263,6 +292,7 @@ Data Driven NYC. [Making Data Work](https://www.youtube.com/watch?v=UZH5xJXJG2I)
 [Applied Topology.org](http://appliedtopology.org/)
 - **J. C. Gower, and G. J. S. Ross** Single Linkage Clustering 
 [Minimum Spanning Trees and Single Linkage Cluster Analysis](http://www.cs.ucsb.edu/~veronika/MAE/mstSingleLinkage_GowerRoss_1969.pdf)
+- **Saul Nathaniel** Maths. [Math articles](https://sauln.github.io/category/math)
 - **Pedregosa, F. and Varoquaux, G. and Gramfort, A. and Michel, V. and Thirion, B. and Grisel, O. and Blondel, M. and Prettenhofer, P. and Weiss, R. and Dubourg, V. and Vanderplas, J. and Passos, A. and Cournapeau, D. and Brucher, M. and Perrot, M. and Duchesnay, E.** API, Clustering, and Manifold Learning 
 [Scikit-learn: Machine Learning in Python](http://scikit-learn.org/)
 - **Stéfan van der Walt, S. Chris Colbert and Gaël Varoquaux**. Scientific Computing in Python 
@@ -280,7 +310,10 @@ Data Driven NYC. [Making Data Work](https://www.youtube.com/watch?v=UZH5xJXJG2I)
 - **Google** Design [Material Design](https://design.google.com/)
 - **Ayasdi** Design [Ayasdi Core Demonstration](http://www.ayasdi.com/product/core/)
 
-# Cite
+## Contributing
+KeplerMapper is a labor of open source. All contributions are very welcome. Please open an issue if you encounter any problem or question. See `CONTRIBUTING.md` for more.
+
+## Cite
 Journal:
 ```
 Hendrik Jacob van Veen, and Nathaniel Saul. (2017, November 17).
