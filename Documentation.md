@@ -1,8 +1,24 @@
 ### Table of Contents
-- [Initialize KeplerMapper](#Initialize-KeplerMapper)
-- [Projecting Data](#Projecting-Data)
-- Mapping Data
-- Visualizing Graph
+- **[Simple Example](#Simple-Example)**
+- **[Installing](#Installing)**
+- **[Reference](#Reference)**
+  - [Initialize KeplerMapper](#Initialize-KeplerMapper)
+  - [Projecting Data](#Projecting-Data)
+  - [Mapping Data](#Mapping-Data)
+  - [Visualizing Graph](#Visualizing-Graph)
+- **[Cases](#Reference)**
+  - [3D Point Cloud data](#)
+  - [Anomaly Detection](#)
+  - [Word Vectors](#)
+  - [Customer Segmentation](#)
+  - [NLP](#)
+  - [Algorithmic Information Theory](#)
+- **[Theory](#)**
+- **[Uses & Mentions](#)**
+- **[References](#)**
+- **[Cite](#)**
+
+# Reference
 
 ## Initialize KeplerMapper
 ```
