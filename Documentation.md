@@ -224,7 +224,27 @@ html = mapper.visualize(graph, path_html="kepler-mapper-output.html",
     custom_tooltips=np.array(["<img src='img/%s.jpg'>"%i for i in range(inverse_X.shape[0])])
 
 ```
-## Application
+## Applications
+One of the beauties of Mapper is that it can be used on wide variety of data and problems. Here we highlight a few cases.
+
+### Anomaly Detection <img src="http://i.imgur.com/N4YdyHS.png" height="220" width="220" align="right">
+
+KeplerMapper can be used for anomaly detection. Anomaly detection is useful for fighting fraud and finding errors. Projecting with `knn_distance_5` can surface outliers. There are also specialized outlier detection algorithms, like the Isolation Forest and GLOSH, that make good projections for anomaly detection.
+
+- Notebooks: [TDA Wisconsin Breast Cancer](#)
+- Demos: [TDA Wisconsin Breast Cancer](#)
+
+### Point-Cloud Data <img src="http://i.imgur.com/N4YdyHS.png" height="220" width="220" align="right">
+
+- Notebooks:
+- Demos:
+<br><br><br><br><br><br>
+
+### NLP <img src="http://i.imgur.com/N4YdyHS.png" height="220" width="220" align="right">
+
+- Notebooks: [Word Vector Gender Bias](#). [UMAP Word2Vec](#).
+- Demos: [Word Vector Gender Bias](#)
+<br><br><br><br><br><br>
 
 ## Theory
 ### Topological Data Analysis
