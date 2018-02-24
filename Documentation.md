@@ -276,10 +276,10 @@ Mapper is way to construct a graph (or simplicial complex) from data in a way th
 
 Informally, the Mapper algorithm works by performing a local clustering guided by a projection function. The steps are as follows:
 - **Project** a dataset (for instance: `mean of x for x in X`, or `t-SNE(2d).fit_transform(X)`). You can use any projection function from maths, statistics, econometrics, or machine learning.
-- **Map** this projection with overlapping intervals/hypercubes. In theory you can use any interval shape, but KeplerMapper currently supports n-dimensional hypercubes.
+- **Cover** this projection with overlapping intervals/hypercubes. In theory you can use any interval shape, but KeplerMapper currently supports n-dimensional hypercubes.
 - **Cluster** the points inside an interval (either apply clustering on the projection and suffer projection loss, or cluster on the inverse image/original data). You can use any clustering algorithm (hierarchical, density-based, etc.) and distance metric (does not need to be a proper metric that satisfies triangle inequality).
 - The **clusters become nodes in a graph**.
-- Due to the overlap, a single point can appear in multiple nodes. When this happens, **draw an edge** between these nodes.
+- Due to the overlap, a single point can appear in multiple nodes. When there is such a member intersection, **draw an edge** between these nodes.
 - Now to aid visual exploration:
   - Size the graph nodes by a function of interest (for instance: `number of members inside cluster`)
   - **Color the graph nodes by a function of interest** (for instance: `average customer spend`)
