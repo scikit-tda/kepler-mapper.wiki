@@ -247,8 +247,18 @@ KeplerMapper can be used for anomaly detection. Anomaly detection is useful for 
 <br><br><br><br><br><br>
 
 ## Theory
-### Topological Data Analysis
+### Topology
 The fundamental assumption in topology is that connectivity is more important than distance. This lack of distinction is important to why topology is useful for analyzing data. Instead of getting wrapped up in myopic details of how far apart two points are, topology is concerned with qualitative questions like how many holes does the object have, or how many pieces is it constructed out of. Essentially, topology is a way to explore the shape of data without concern for things like which metric to use.
+
+Shapes of data that can be studied with topology:
+- linear regression
+- non-linear regression
+- clusters
+- flares
+- loops
+
+### Topological Data Analysis
+In applied mathematics, topological data analysis (TDA) is an approach to the analysis of datasets using techniques from topology. Extraction of information from datasets that are high-dimensional, incomplete and noisy is generally challenging. TDA provides a general framework to analyze such data in a manner that is insensitive to the particular metric chosen and provides dimensionality reduction and robustness to noise. Beyond this, it inherits functoriality, a fundamental concept of modern mathematics, from its topological nature, which allows it to adapt to new mathematical tools.
 
 TDA offers:
 - A compressed mathematical representation of a data set
@@ -260,7 +270,20 @@ TDA offers:
 ### Mapper
 Mapper is way to construct a graph (or simplicial complex) from data in a way that reveals the some of the topological features of the space. Though not exact, mapper is able to estimate important connectivity aspects of the underlying space of the data so that it can be explored in a visual format. This is an unsupervised method of generating a visual representation of the data that can often reveal new insights of the data that other methods cannot.
 
+Informally, the Mapper algorithm works as follows:
+- Project a dataset (for instance: `mean of x for x in X`, or `t-SNE(2d).fit_transform(X)`)
+- Map this projection with overlapping intervals/hypercubes.
+- Cluster the points inside an interval (either apply clustering on the projection and suffer projection loss, or cluster on the inverse image/original data).
+- The clusters become nodes in a graph.
+- Due to the overlap, a single point can appear in multiple nodes. When this happens, draw an edge between these nodes.
+- Size the graph nodes by a function of interest (for instance: `number of members inside cluster`)
+- Color the graph nodes by a function of interest (for instance: `average customer spend`)
+- Shape the graph nodes by a function of interest (for instance: `squares for rows < 2015, circles for row >= 2015`)
+- Size the graph edges by a function of interest (for instance: `number of overlapping members between nodes`)
+
 ## Uses & Mentions
+KeplerMapper is actively used by the algebraic topology community.
+
 -  **Jeffrey Seely** maps the monkey motor cortex during reaching
    movements [Notes on Topological Data
    Analysis](https://jsseely.github.io/notes/TDA/) and [Live
@@ -300,6 +323,8 @@ Mapper is way to construct a graph (or simplicial complex) from data in a way th
    outputs](https://www.researchgate.net/publication/314185934_Identification_of_Key_Features_Using_Topological_Data_Analysis_for_Accurate_Prediction_of_Manufacturing_System_Outputs)
 
 ## References
+KeplerMapper would not have been possible without the following researchers and contributors.
+
 - **Gurjeet Singh, Facundo Mémoli, and Gunnar Carlsson** Mapper Algorithm [Topological Methods for the Analysis of High Dimensional Data Sets and 3D Object Recognition](http://www.ayasdi.com/wp-content/uploads/2015/02/Topological_Methods_for_the_Analysis_of_High_Dimensional_Data_Sets_and_3D_Object_Recognition.pdf)
 - **Anthony Bak** Topological Data Analysis. Stanford Seminar. [Topological Data Analysis: How Ayasdi used TDA to Solve Complex Problems](https://www.youtube.com/watch?v=x3Hl85OBuc0) SF Data Mining. [Shape and Meaning.](https://www.youtube.com/watch?v=4RNpuZydlKY) 
 - **Allison Gilmore** Projection vs. Inverse Image & Examples. MLconf ATL. [Topological Learning with Ayasdi](https://www.youtube.com/watch?v=cJ8W0ASsnp0)
