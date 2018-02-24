@@ -282,7 +282,9 @@ Informally, the Mapper algorithm works by performing a local clustering guided b
   - Size the graph nodes by a function of interest (for instance: `number of members inside cluster`)
   - Color the graph nodes by a function of interest (for instance: `average customer spend`)
   - Shape the graph nodes by a function of interest (for instance: `squares for avg_timestamp < 2015, circles for avg_timestamp >= 2015`)
-  - Size the graph edges by a function of interest (for instance: `number of overlapping members between nodes`)
+  - Size the graph edges by a function of interest (for instance: `number of intersecting members between nodes`)
+  - Color the graph edges by a function of interest (for instance: `average color of connected nodes`)
+  - Shape the graph edges by a function of interest (for instance: `dotted line when intersecting members < 3 else solid line`)
   - Provide descriptive statistics on the nodes and the graph. (for instance: `Kolmogorov–Smirnov test between node variables and dataset variables`.
 
 ## Uses & Mentions
