@@ -228,9 +228,19 @@ graph = mapper.map(X_projected, X_inverse,
     nerve=km.nerve.GraphNerve(min_intersection=3))
 
 ```
-
 ### Visualizing Graph
-
+#### Default usage
+```Python
+html = mapper.visualize(graph,
+                        path_html="mapper_visualization_output.html",
+                        title="My Data",
+                        custom_tooltips=None,
+                        projected_X=None,
+                        projected_X_names=[],
+                        inverse_X=None,
+                        inverse_X_names=[],
+                        color_function=None)
+```
 #### Examples
 ```Python
 
