@@ -432,7 +432,7 @@ KeplerMapper is a labor of open source. All contributions are very welcome. Plea
 We use NumPy docstrings and try to adhere to PEP8. Decreasing test coverage only in extraordinary circumstances.
 
 ## License
-KeplerMapper is licensed under MIT.
+KeplerMapper is licensed under MIT. Basically: do whatever, but keep in mind the Disclaimer.
 
 ## Cite
 Journal:
