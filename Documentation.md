@@ -31,6 +31,9 @@ KeplerMapper can make use of Scikit-Learn API compatible cluster and scaling alg
   - [NLP](#)
   - [Algorithmic Information Theory](#)
 - **[Theory](#)**
+  - [Topology](#)
+  - [Topological Data Analysis](#)
+  - [Mapper](#)
 - **[Uses & Mentions](#)**
 - **[References](#)**
 - **[Cite](#)**
@@ -106,9 +109,10 @@ verbose| *int* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;level of verbosity.
 
 Parameter|Description
 ---|---
-X_inverse| *NumPy array* : <br>&nbsp;&nbsp;&nbsp;&nbsp;Original data to project. Required.
+X_inverse| *NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;Original data to project. Needs to have shape (n,m) where `n` is the number of rows, and `m` is the number of dimensions. Required.
 projection| *list of int* or <br>*str* or <br>*class* sklearn estimator with `.fit_transform()` :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;List of dimension indices. A list with the index of the dimension(s) you want to use for projection.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Use any string from `["sum", "mean", "median", "max", "min", "std", "dist_mean", "l2norm", "knn_distance_n"]`. If using `knn_distance_n` write the number of desired neighbors in place of `n`: `knn_distance_5` for summed distances to 5 nearest neighbors. Default = `"sum"`.|
-scaler| *bool* or<br>*class* sklearn estimator with `.fit_transform()` :<br><br>&nbsp;&nbsp;&nbsp;&nbsp; Scaler/transformer to be applied after the projection. Use `False` to do no scaling.Default = `sklearn.preprocessing.MinMaxScaler()`. 
+scaler| *None* or<br>*class* sklearn estimator with `.fit_transform()` :<br><br>&nbsp;&nbsp;&nbsp;&nbsp; Scaler/transformer to be applied after the projection. Use `None` to do no scaling. Default = `sklearn.preprocessing.MinMaxScaler()`.|
+distance_matrix| *bool* or<br>*str* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;You can turn the data into a squared distance matrix, before applying the projection. Pick any distance metric from `["braycurtis", "canberra", "chebyshev", "cityblock", "correlation", "cosine", "dice", "euclidean", "hamming", "jaccard", "kulsinski", "mahalanobis", "matching", "minkowski", "rogerstanimoto", "russellrao", "seuclidean", "sokalmichener", "sokalsneath", "sqeuclidean", "yule"]` or use `False` to not create a distance matrix. Default = `False`|
 
 #### Examples
 ```Python
