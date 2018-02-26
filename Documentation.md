@@ -258,7 +258,7 @@ Parameter|Description
 ---|---
 graph |*dict* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;A dictionary with nodes and links. The output from `mapper.map()`.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Required.
 title|*str* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Title of the HTML-document. <br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `"My Data"`.
-custom_tooltips|*None* or<br>*NumPy array* or<br>*list* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list with tooltips for each member in inverse X. Example `["item1", "item2", "item3"]`, `[1, 0, 1]`. Default = `None`.
+custom_tooltips|*None* or<br>*NumPy array* or<br>*list* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list with tooltips for each member in inverse X. Example `["item1", "<a href='#'>item2<a><br>", "item3"]`, `[1, 0, 1]`. Default = `None`.
 projected_X|*None* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;2-D NumPy array with the projection. This is used for local cluster statistics. Default = `None`.
 projected_X_names|*list* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list with the projection dimension/column names. Example `["PCA1", "PCA2", "sum"]`. Default = `[]` (create default dimension names).
 inverse_X|*None* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;2-D NumPy array with the inverse X. This is used for local cluster statistics. Default = `None`. 
