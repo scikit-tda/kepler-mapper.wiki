@@ -250,11 +250,21 @@ html = mapper.visualize(graph,
                         inverse_X=None,
                         inverse_X_names=[],
                         color_function=None,
-                        custom_meta=None)
+                        custom_meta=None,
+                        save_file=True)
 ```
+
 Parameter|Description
 ---|---
-graph |*dict* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;A dictionary with nodes and links. The output from `mapper.map()`.
+graph |*dict* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;A dictionary with nodes and links. The output from `mapper.map()`.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Required.
+title|*str* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Title of the HTML-document. <br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `"My Data"`.
+custom_tooltips|*None* or<br>*NumPy array* or<br>*list* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list with tooltips for each member in inverse X. Example `["item1", "item2", "item3"]`, `[1, 0, 1]`. Default = `None`.
+projected_X|*None* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;2-D NumPy array with the projection. This is used for local cluster statistics. Default = `None`.
+projected_X_names|*list* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list with the projection dimension/column names. Example `["PCA1", "PCA2", "sum"]`. Default = `[]` (create default dimension names).
+inverse_X|*None* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;2-D NumPy array with the inverse X. This is used for local cluster statistics. Default = `None`. 
+inverse_X_names|*list* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list with the original dimension/column names. Example `["age", "profession", "spend"]`. Default = `[]` (create default dimension names).
+color_function|*None* or<br>*NumPy array* or<br>*list* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list a color function. This is used to color the nodes in the network. Example: `[0., 0.5, 1.]`, `df.age`, `sklearn.linear_model.Ridge().predict(X_inverse)`. Default = `None`.
+custom_meta|*None* or <br>*list of tuple*: <br><br>&nbsp;&nbsp;&nbsp;&nbsp;. A list of tuples in the form:  `[(header, value)]`, to provide more custom information on the graph. Example: `[("Description", "We did..."), ("Cluster", "HDBSCAN()")]`. Default = `None`
 
 Returns|Description
 ---|---
@@ -268,6 +278,7 @@ html = mapper.visualize(graph, path_html="kepler-mapper-output.html")
 
 # Jupyter Notebook support
 from kmapper import jupyter
+html = mapper.visualize(graph, path_html="kepler-mapper-output.html")
 jupyter.display(path_html="kepler-mapper-output.html")
 
 # Customizing the output text
@@ -312,7 +323,7 @@ KeplerMapper can be used for anomaly detection. Anomaly detection is useful for 
 
 ## Theory
 ### Topology <img src='https://i.imgur.com/iqj3i90.png' align=right width=300>
-Topology started with Leonard Euler and the famous problem of the seven bridges of Konigsbrucke: Can one construct a path that crosses each bridge exactly once and reaches all islands?
+Topology started with Leonhard Euler and the famous problem of the Seven Bridges of Königsberg: Can one construct a path that crosses each bridge exactly once and reaches all islands?
 
 The fundamental assumption in topology is that connectivity is more important than distance. This lack of distinction is important to why topology is useful for analyzing data. Instead of getting wrapped up in myopic details of how far apart two points are, topology is concerned with qualitative questions, like: how many holes does the object have?, or: how many pieces is it constructed out of? Essentially, topology is a way to explore the shape of data without concern for things like which metric to use.
 
@@ -331,7 +342,7 @@ In applied mathematics, topological data analysis (TDA) is an approach to the an
 TDA offers:
 - A **lossy compressed mathematical representation** of a data set. You can study the global structure of a dataset, down to the details of a single data point, without incurring a cognitive overload.
 - **Resistance to noise** and missing data. TDA retains significant features of the data.
-- **Invariance**. Only connectedness matters. The shape, size, or orientation of data does not fundamentally change that data.
+- **Invariance**. Only connectedness matters. The skew, size, or orientation of data does not fundamentally change that data.
 - A **data exploration** tool. Get answers to questions you haven't even asked yet.
 - A methodology to **study the shape of data** and manifolds. TDA has a solid theoretical foundation and inherits functoriality.
 
