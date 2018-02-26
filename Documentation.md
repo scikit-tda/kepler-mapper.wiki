@@ -262,7 +262,7 @@ custom_tooltips|*None* or<br>*NumPy array* or<br>*list* : <br><br>&nbsp;&nbsp;&n
 projected_X|*None* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;2-D NumPy array with the projection. This is used for local cluster statistics. Default = `None`.
 projected_X_names|*list* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list with the projection dimension/column names. Example `["PCA1", "PCA2", "sum"]`. Default = `[]` (create default dimension names).
 inverse_X|*None* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;2-D NumPy array with the inverse X. This is used for local cluster statistics. Default = `None`. 
-inverse_X_names|*list* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list with the original dimension/column names. Example `["age", "profession", "spend"]`. Default = `[]` (create default dimension names).
+inverse_X_names|*list* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list with the original dimension/column names. Example `["age", "is_mobile", "spend"]`. Default = `[]` (create default dimension names).
 color_function|*None* or<br>*NumPy array* or<br>*list* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;1-D NumPy array or list a color function. This is used to color the nodes in the network. Example: `[0., 0.5, 1.]`, `df.age`, `sklearn.linear_model.Ridge().predict(X_inverse)`. Default = `None`.
 custom_meta|*None* or <br>*list of tuple*: <br><br>&nbsp;&nbsp;&nbsp;&nbsp;. A list of tuples in the form:  `[(header, value)]`, to provide more custom information on the graph. Example: `[("Description", "We did..."), ("Cluster", "HDBSCAN()")]`. Default = `None`
 
