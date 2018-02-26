@@ -39,7 +39,7 @@ KeplerMapper re-uses and supports Scikit-Learn API-compatible cluster, projectio
 - **[Cite](#)**
 
 ## Usage
-KeplerMapper implements, and interacts with, the Scikit-learn API as much as possible. Usage should feel familiar to people used to Scikit-learn. The Python code:
+KeplerMapper adopts the scikit-learn API as much as possible, so it should feel very familiar to anyone who has used these libraries.
 ```Python
 # Import the class
 import kmapper as km
@@ -252,6 +252,9 @@ html = mapper.visualize(graph,
                         color_function=None,
                         custom_meta=None)
 ```
+Parameter|Description
+---|---
+graph |*dict* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;A dictionary with nodes and links. The output from `mapper.map()`.
 
 Returns|Description
 ---|---
