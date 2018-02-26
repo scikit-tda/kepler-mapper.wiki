@@ -100,14 +100,15 @@ mapper = km.KeplerMapper(verbose=0)
 ```
 Parameter|Description
 ---|---
-verbose| *int* : level of verbosity.
+verbose| *int* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;level of verbosity.
 
 ### Projecting Data
 
 Parameter|Description
 ---|---
 X_inverse| *NumPy array* : <br>&nbsp;&nbsp;&nbsp;&nbsp;Original data to project. Required.
-projection| *string* or <br> *list of int* or <br>*sklearn* estimator with `.fit_transform()` :<br>&nbsp;&nbsp;&nbsp;&nbsp;Use any string from `["sum"]` Default = "sum".
+projection| *list of int* or <br>*str* or <br>*class* sklearn estimator with `.fit_transform()` :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;List of dimension indices. A list with the index of the dimension(s) you want to use for projection.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Use any string from `["sum", "mean", "median", "max", "min", "std", "dist_mean", "l2norm", "knn_distance_n"]`. If using `knn_distance_n` write the number of desired neighbors in place of `n`: `knn_distance_5` for summed distances to 5 nearest neighbors. Default = `"sum"`.|
+scaler| *bool* or<br>*class* sklearn estimator with `.fit_transform()` :<br><br>&nbsp;&nbsp;&nbsp;&nbsp; Scaler/transformer to be applied after the projection. Use `False` to do no scaling.Default = `sklearn.preprocessing.MinMaxScaler()`. 
 
 #### Examples
 ```Python
