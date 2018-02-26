@@ -104,7 +104,7 @@ mapper = km.KeplerMapper(verbose=0)
 ```
 Parameter|Description
 ---|---
-verbose| *int* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;level of verbosity between 0-2. Default = `0`.
+verbose| *int* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;level of verbosity between 0-2.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `0`.
 
 ### Projecting Data
 
@@ -119,8 +119,8 @@ Parameter|Description
 ---|---
 X_inverse| *NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;Original data to project. Needs to have shape (n,m) where `n` is the number of rows, and `m` is the number of dimensions. Required.
 projection| *list of int* or <br>*str* or <br>*class* sklearn estimator with `.fit_transform()` :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;List of dimension indices. A list with the index of the dimension(s) you want to use for projection.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Use any string from `["sum", "mean", "median", "max", "min", "std", "dist_mean", "l2norm", "knn_distance_n"]`. If using `knn_distance_n` write the number of desired neighbors in place of `n`: `knn_distance_5` for summed distances to 5 nearest neighbors.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;sklearn-API estimator with `.fit_transform()`. For instance `sklearn.manifold.TSNE()` or `sklearn.decomposition.PCA()` or `sklearn.feature_extraction.text.TFIDFVectorizer()` or `umap.UMAP()`<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `"sum"`.|
-scaler| *None* or<br>*class* sklearn estimator with `.fit_transform()` :<br><br>&nbsp;&nbsp;&nbsp;&nbsp; Scaler/transformer to be applied after the projection. Use `None` to do no scaling. Default = `sklearn.preprocessing.MinMaxScaler()`.|
-distance_matrix| *bool* or<br>*str* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;You can turn the data into a squared distance matrix, before applying the projection. Pick any distance metric from `["braycurtis", "canberra", "chebyshev", "cityblock", "correlation", "cosine", "dice", "euclidean", "hamming", "jaccard", "kulsinski", "mahalanobis", "matching", "minkowski", "rogerstanimoto", "russellrao", "seuclidean", "sokalmichener", "sokalsneath", "sqeuclidean", "yule"]` or use `False` to not create a distance matrix. Default = `False`|
+scaler| *None* or<br>*class* sklearn estimator with `.fit_transform()` :<br><br>&nbsp;&nbsp;&nbsp;&nbsp; Scaler/transformer to be applied after the projection. Use `None` to do no scaling.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `sklearn.preprocessing.MinMaxScaler()`.|
+distance_matrix| *bool* or<br>*str* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;You can turn the data into a squared distance matrix, before applying the projection. Pick any distance metric from `["braycurtis", "canberra", "chebyshev", "cityblock", "correlation", "cosine", "dice", "euclidean", "hamming", "jaccard", "kulsinski", "mahalanobis", "matching", "minkowski", "rogerstanimoto", "russellrao", "seuclidean", "sokalmichener", "sokalsneath", "sqeuclidean", "yule"]` or use `False` to not create a distance matrix.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `False`|
 
 Returns|Description
 ---|---
@@ -194,6 +194,10 @@ nr_cubes|*int* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;The number of hypercubes per di
 perc_overlap|*float* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;Percentage of overlap "between" neighboring hypercubes. For instance `0.25` for a 25% overlap.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `0.1`.
 clusterer|*class* sklearn-API compatible clustering model : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;The clustering algorithm to use. Can use any sklearn-API compatible clustering model, like `sklearn.cluster.KMeans()`, `sklearn.cluster.DBSCAN()`, or `hdbscan.HDBSCAN()`.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `sklearn.cluster.DBSCAN()`
 
+Returns|Description
+---|---
+graph|*dict* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;A dictionary with the links, nodes, and meta-information.
+
 #### Examples
 ```Python
 # Default mapping.
@@ -239,8 +243,13 @@ html = mapper.visualize(graph,
                         projected_X_names=[],
                         inverse_X=None,
                         inverse_X_names=[],
-                        color_function=None)
+                        color_function=None,
+                        custom_meta=None)
 ```
+
+Returns|Description
+html|*str* :<br>&nbsp;&nbsp;&nbsp;&nbsp;A HTML-formated string with the visualization.
+
 #### Examples
 ```Python
 
