@@ -96,23 +96,24 @@ Visualizations load external resources:
 ## Documentation
 
 ### Initialize KeplerMapper
-```
+#### Default usage
+```Python
 import kmapper as km
 
 mapper = km.KeplerMapper(verbose=0)
 ```
 Parameter|Description
 ---|---
-verbose| *int* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;level of verbosity.
+verbose| *int* :<br><br>&nbsp;&nbsp;&nbsp;&nbsp;level of verbosity between 0-2. Default = `0`.
 
 ### Projecting Data
 
 #### Default usage
 ```Python
-X_projected = km.fit_transform(X_inverse,
-                               projection="sum",
-                               scaler=sklearn.preprocessing.MinMaxScaler(),
-                               distance_matrix=False)
+X_projected = mapper.fit_transform(X_inverse,
+                                   projection="sum",
+                                   scaler=sklearn.preprocessing.MinMaxScaler(),
+                                   distance_matrix=False)
 ```
 Parameter|Description
 ---|---
@@ -176,6 +177,22 @@ X_projected = model.decision_function(X_inverse).reshape((X_inverse.shape[0],1))
 ```
 
 ### Mapping Data
+
+#### Default usage
+```Python
+graph = mapper.map(X_projected,
+                   inverse_X=None,
+                   nr_cubes=10,
+                   perc_overlap=0.1,
+                   clusterer=sklearn.cluster.DBSCAN())
+```
+Parameter|Description
+---|---
+X_projected|*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;The output from `mapper.fit_transform()`. An (n,m)-shaped NumPy array where `n` is the number of rows, and `m` is the dimensionality of the projection.|
+inverse_X|*None* or<br>*NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;If `None` apply clustering on the projection (suffer projection loss).<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Else use an (n,m)-shaped NumPy array with the original data/inverse image.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `None`.|
+nr_cubes|*int* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;The number of hypercubes per dimension to cover the projection with. Use a higher number for a higher resolution.
+perc_overlap|*float* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;Percentage of overlap "between" neighboring hypercubes. For instance `0.25` for a 25% overlap.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `0.1`.
+clusterer|*class* sklearn-API compatible clustering model : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;The clustering algorithm to use. Can use any sklearn-API compatible clustering model, like `sklearn.cluster.KMeans()`, `sklearn.cluster.DBSCAN()`, or `hdbscan.HDBSCAN()`.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Default = `sklearn.cluster.DBSCAN()`
 
 #### Examples
 ```Python
