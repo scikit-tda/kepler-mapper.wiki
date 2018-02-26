@@ -123,7 +123,7 @@ distance_matrix| *bool* or<br>*str* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;You can tu
 
 Returns|Description
 ---|---
-X_projected | *NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;A NumPy array with the projection. Shape is (n,m) where `n` is the number of rows and `m` is the dimensionality of the projection.
+X_projected | *NumPy array* : <br><br>&nbsp;&nbsp;&nbsp;&nbsp;A NumPy array with the output from the projection function. Shape is (n,m) where `n` is the number of rows and `m` is the dimensionality of the projection.
 
 #### Examples
 ```Python
