@@ -424,7 +424,12 @@ Data Driven NYC. [Making Data Work](https://www.youtube.com/watch?v=UZH5xJXJG2I)
 - **Ayasdi** Design [Ayasdi Core Demonstration](http://www.ayasdi.com/product/core/)
 
 ## Contributing
-KeplerMapper is a labor of open source. All contributions are very welcome. Please open an issue if you encounter any problem or question. See `CONTRIBUTING.md` for more.
+KeplerMapper is a labor of open source. All contributions are very welcome. Please open an issue if you have any problem, question, user feedback, or feature request. See `CONTRIBUTING.md` for more.
+
+We use NumPy docstrings and try to adhere to PEP8. Decreasing test coverage only in extraordinary circumstances.
+
+## License
+KeplerMapper is licensed under MIT.
 
 ## Cite
 Journal:
