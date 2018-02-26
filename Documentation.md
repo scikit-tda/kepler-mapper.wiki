@@ -13,7 +13,7 @@ KeplerMapper employs approaches based on the MAPPER algorithm (Singh et al.) as 
 described in the paper "Topological Methods for the Analysis of High Dimensional
 Data Sets and 3D Object Recognition".
 
-KeplerMapper can make use of Scikit-Learn API compatible cluster and scaling algorithms.
+KeplerMapper re-uses and supports Scikit-Learn API-compatible cluster, projection, and scaling algorithms.
 
 ### Table of Contents
 - **[Usage](#Simple-Example)**
@@ -92,6 +92,12 @@ Visualizations load external resources:
 
   - Roboto Webfont (Google)
   - D3.js (Mike Bostock et al.)
+
+To run the tests:
+
+```
+pytest ./
+```
 
 ## Documentation
 
