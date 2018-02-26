@@ -254,6 +254,7 @@ html = mapper.visualize(graph,
 ```
 
 Returns|Description
+---|---
 html|*str* :<br>&nbsp;&nbsp;&nbsp;&nbsp;A HTML-formated string with the visualization.
 
 #### Examples
@@ -308,9 +309,11 @@ KeplerMapper can be used for anomaly detection. Anomaly detection is useful for 
 
 ## Theory
 ### Topology <img src='https://i.imgur.com/iqj3i90.png' align=right width=300>
-The fundamental assumption in topology is that connectivity is more important than distance. This lack of distinction is important to why topology is useful for analyzing data. Instead of getting wrapped up in myopic details of how far apart two points are, topology is concerned with qualitative questions like how many holes does the object have, or how many pieces is it constructed out of. Essentially, topology is a way to explore the shape of data without concern for things like which metric to use.
+Topology started with Leonard Euler and the famous problem of the seven bridges of Konigsbrucke: Can one construct a path that crosses each bridge exactly once and reaches all islands?
 
-Shapes of data that can be studied with topology:
+The fundamental assumption in topology is that connectivity is more important than distance. This lack of distinction is important to why topology is useful for analyzing data. Instead of getting wrapped up in myopic details of how far apart two points are, topology is concerned with qualitative questions, like: how many holes does the object have?, or: how many pieces is it constructed out of? Essentially, topology is a way to explore the shape of data without concern for things like which metric to use.
+
+Fundamental shapes of data that can be studied with topology:
 - linearities
 - non-linearities
 - clusters
