@@ -169,9 +169,9 @@ X_projected = np.c_[
     mapper.fit_transform(X_inverse, projection=sklearn.decomposition.PCA()),
     mapper.fit_transform(X_inverse, projection="knn_distance_5")]
 
-# Stack / chain projections. You could do this manually, or pipeline with `.pipeline()`.
-# Works the same as `.fit_transform()`, but accepts lists.
-# raw text -> tfidf -> isomap 100d -> umap 2d
+# Stack / chain projections. You could do this manually, 
+# or pipeline with `.pipeline()`. Works the same as `.fit_transform()`,
+# but accepts lists. f(raw text) -> f(tfidf) -> f(isomap 100d) -> f(umap 2d)
 projected_X = mapper.pipeline(X,
                               projections=[TfidfVectorizer(analyzer="char",
                                                            ngram_range=(1,6),
