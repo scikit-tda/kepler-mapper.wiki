@@ -169,12 +169,24 @@ X_projected = np.c_[
     mapper.fit_transform(X_inverse, projection=sklearn.decomposition.PCA()),
     mapper.fit_transform(X_inverse, projection="knn_distance_5")]
 
-# Stack / chain projections
-# raw text -> tfidf -> random pca 100d -> umap 2d
-X_projected = mapper.fit_transform(
-    mapper.fit_transform(sklearn.TfidfVectorizer().fit_transform(X_inverse),
-                         projection=sklearn.decomposition.RandomizedPCA(100)),
-    projection = umap.UMAP(2))
+# Stack / chain projections. You could do this manually, or pipeline with `.pipeline()`.
+# Works the same as `.fit_transform()`, but accepts lists.
+# raw text -> tfidf -> isomap 100d -> umap 2d
+projected_X = mapper.pipeline(X,
+                              projections=[TfidfVectorizer(analyzer="char",
+                                                           ngram_range=(1,6),
+                                                           max_df=0.93,
+                                                           min_df=0.03),
+                                           manifold.Isomap(n_components=100,
+                                                           n_jobs=-1),
+                                           umap.UMAP(n_components=2,
+                                                     random_state=1)],
+                              scalers=[None,
+                                       None,
+                                       preprocessing.MinMaxScaler()],
+                              distance_matrices=[False,
+                                                 False,
+                                                 False])
 
 # Creating a custom anomaly score projection
 model = sklearn.ensemble.IsolationForest()
