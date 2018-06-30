@@ -125,7 +125,7 @@ def all_program_generator(X_problem, y, run_time_cap):
       i += 1
 ```
 
-Next to penalizing for space, like program - or memory size, one can penalize for time: The best problem solving program is both short and takes few computer cycles to complete. Note how this creates an implicit Occam's Razor: From two programs that solve a problem, pick the one that takes the least energy to run. We can also define a concept of the algorithmic _age_ of string: The amount of iterations needed to generate it with the all-string-generating program.
+Next to penalizing for space, like program - or memory size, one can penalize for time: The best problem solving program is both short and takes few computer cycles to complete. Note how this creates an implicit Occam's Razor: From two programs that solve a problem, pick the one that takes the least energy to create and execute. We can also define a concept of the algorithmic _age_ of string: The amount of iterations needed to generate it with the all-string-generating program.
 
 Schmidhuber's student at the time, Marco Wiering, came up with the idea of ordering the space of all possible programs by their previous successes in solving particular problems: Adaptive Universal Search. With this optimization, for all problems seen before, the search algorithm will now find a better candidate program faster than an exhaustive generation.
 
