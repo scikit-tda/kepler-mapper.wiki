@@ -128,11 +128,12 @@ def all_program_generator(X_problem, y, run_time_cap):
       timer.start()
       while timer.now() < run_time_cap:
         program = "{0:08b}".format(i)
+        i += 1
         if program(X_problem) == y:
           return program
         else:
           break
-      i += 1
+      
 ```
 
 Next to penalizing for space, like program - or memory size, one can penalize for time: The best problem solving program is both short and takes few computer cycles to complete. Note how this creates an implicit Occam's Razor: From two programs that solve a problem, pick the one that takes the least energy to create and execute. We can also define a concept of the algorithmic _age_ of string: The amount of iterations needed to generate it with the all-string-generating program.
