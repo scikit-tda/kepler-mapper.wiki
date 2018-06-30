@@ -10,7 +10,7 @@ Consider the above image of a sea star which is partly obscured. Humans are able
 
 - Prior knowledge. Perhaps you know that Nature is fond of symmetry and this seems to be an organism. Perhaps you know that a sea star has five arms. Perhaps you scanned the internet for popular images and seen this exact image before.
 - Game theory. You could try to infer my reasoning for posting that image. Surely, the author won't try to trick us by putting up the ultra rare sea star with just four legs?
-- Self-Guessing. You use just the visible part of the image to impute the non-visible part.
+- Self-Guessing. You fit texture and shape models on the visible part of the image to impute the non-visible part.
 
 Though humans may use a combination of approaches. The first approach state-of-the-art for inpainting is in [n] and for scene extrapolation in [n]. The second approach is studied with inverse reinforcement learning (given my behavior through actions, what is the policy I am optimizing?), like in [n]. This article is about the third approach, as studied in symbolic AI [n][n][n]. 
 
