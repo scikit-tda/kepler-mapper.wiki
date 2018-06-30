@@ -16,7 +16,7 @@ Computation can be done with a Turing machine on a binary input string. Anything
 
 #### Compression
 
-Compression is related to understanding and prediction. [4] One needs to understand a sentence to perform tasks like imputing missing words [n], or predicting the next character [n]. Compressors like DjVu [n] use character recognition to get high compression rates on scanned documents. Optimal compressions of physical reality yielded short elegant predictive programs, such as Newton's law of gravity or computer programs calculating the digits of Pi. [5] Compression can be measured by looking at compression ratio's. [6] The more regularities (predictable patterns, laws) the compressor has found in the data, the higher the compression ratio. The absolute shortest program to produce a string gets the highest possible compression ratio.
+Compression is related to understanding and prediction. [4] One needs to understand a sentence to perform tasks like imputing missing words [n], or predicting the next character [n]. Compressors such as DjVu [n] use character recognition to separate text from noise or background imagery, and as a result get a higher compression rates on scanned documents and brochures. Optimal compressions of physical reality yielded short elegant predictive programs, such as Newton's law of gravity or computer programs calculating the digits of Pi. [5] Compression can be measured by looking at compression ratio's. [6] The more regularities (predictable patterns, laws) the compressor has found in the data, the higher the compression ratio. The absolute shortest program to produce a string gets the highest possible compression ratio.
 
 #### Kolmogorov Complexity
 
