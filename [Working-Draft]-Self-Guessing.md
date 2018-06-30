@@ -14,6 +14,8 @@ Consider the above image of a sea star which is partly obscured. Humans are able
 
 Though humans may use a combination of approaches. The first approach state-of-the-art for inpainting is in [n] and for scene extrapolation in [n]. The second approach is studied with inverse reinforcement learning (given my behavior through actions, what is the policy I am optimizing?), like in [n]. This article is about the third approach, as studied in symbolic AI [n][n][n]. 
 
+We first place our algorithm in the context of existing research. We then describe our solution and what is different. Experiments are shown for 1-D, 2-D, and 3-D point-cloud data. Finally we discuss the results and future possibilities.
+
 ### Algoritmic Information Theory
 
 *Algoritmic Information Theory is the result of putting Shannon's information theory and Turing's computability theory into a cocktail shaker and shaking vigorously. The basic idea is to measure the complexity of an object by the size in bits of the smallest program for computing it* — Gregory Chaitin, Centre for Discrete Mathematics and Theoretical Computer Science
