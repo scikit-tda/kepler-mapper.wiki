@@ -339,7 +339,7 @@ Like in, inspired by Joel Gruz's parody, we try to construct a neural network ca
 30 ?
 ```
 
-The self-guesser is able to learn FizzBuzz from 15 samples.
+The self-guesser is able to learn FizzBuzz from 15 samples (the first sample is arguably mislabelled).
 
 ```
  0 0
