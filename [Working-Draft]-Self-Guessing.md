@@ -49,6 +49,7 @@ Let us assume `kolmogorov_complexity(x)` does exists. We can prove that such a r
 
 ```Python
 def all_program_generator():
+    import kolmogorov_complexity
     i = 0
     while True:
       program = "{0:08b}".format(i)
@@ -57,17 +58,17 @@ def all_program_generator():
         return program
 ```
 
-The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (if not, this size can be adjusted until it is, or we run out of Universe [n]). And so the shortest program length we have found actually has an even shorter description: generate_complexity(), which is a contradiction, much like the Berry Paradox: "The1 smallest2 positive3 integer4 not5 definable6 in7 under8 twelve9 words10".
+The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (<small>if not, this size can be adjusted until it is, or we run out of Universe [n]</small>). And so the shortest program length we have found actually has an even shorter description: generate_complexity(), which is a contradiction, much like the Berry Paradox: "The1 smallest2 positive3 integer4 not5 definable6 in7 under8 twelve9 words10".
 
-#### Estimation through compression
+#### Approximation through compression
 
-We can estimate the Kolmogorov Complexity with real-life compression algorithms. The better the compressor the closer it approaches KC. 
+We can approximate the Kolmogorov Complexity with real-life compression algorithms (`K'`). The better the compressor the closer it approaches Kolmogorov Complexity `K`. 
 
 ```
 K'(x) = len(compress(x)) = Z(x)
 ```
 
-Since compression is computeable we can apply the concepts of Kolmogorov Complexity and Information Distance. For instance, one can use estimated KC to rank all possible sequence continuations (the continuation with the lowest resulting estimated KC fits better). This makes it possible to generate new music [n] (and to control for the desired amount of "surprise" by moving up or down the ranks: [demo](https://www.youtube.com/watch?v=HPLm8NAMz94)).
+Since compression is computeable we can now apply the concepts of Kolmogorov Complexity and Information Distance. For instance, one can use estimated KC to rank all possible sequence continuations (the continuation with the lowest resulting estimated KC fits better). This makes it possible to generate new music [n] (and to control for the desired amount of "surprise" by moving up or down the ranks: [demo](https://www.youtube.com/watch?v=HPLm8NAMz94)).
 
 ```
 10101010101010101010101010101010 ???? # len(snappy.compress(x))
@@ -104,9 +105,27 @@ Where `Z(x, y)` is the length of compressing the concatenation of `x` and `y` wi
 - the NCD between _"Normalized compression distance is a way of measuring the similarity between two objects"_ and _"While the NID is not computable, it has an abundance of applications by real-world compressors"_ is `0.917`.
 
 #### Universal Search
-Levin originally in the 70s, and then Schmidhuber practically in the 90s, used the all-string-generating program concept to create universal search, followed by a universal problem solver with simplest solution garantuee for all well-defined problems in existence: Simply generate all possible binary programs starting from 0 and pick the first program to solve the problem at hand (gives the desired outcome, when given the problem as input). A hard time cap/infinite parallelization may be needed to deal with non-halting programs.
+Levin originally in the 70s [n], and then Schmidhuber practically in the 90s [n], used the all-string-generating program concept to create universal search, followed by a universal problem solver with simplest solution guarantee for all well-defined solvable problems in existence: Simply generate all possible binary programs starting from `0` and pick the first program to solve the problem at hand (gives the desired outcome `y`, when given the problem as input). A hard run-time cap (and even multiverse parallelization [n]) is put forward to deal with non-halting or slow programs.
 
-Next to penalizing for space, like program - or memory size, one can penalize for time: The best problem solving program is both short and takes few computer cycles to complete. Note how this creates an implicit Occam's Razor: From two programs that solve a problem, pick the one that takes the least energy to run. We can also define the concept of the algorithmic age of string: The amount of iterations needed to generate it with the all-string-generating program.
+In pseudo-code:
+
+```Python
+import timer
+
+def all_program_generator(X_problem, y, run_time_cap):
+    i = 0
+    while True:
+      timer.start()
+      while timer.now() < run_time_cap:
+        program = "{0:08b}".format(i)
+        if program(X_problem) == y:
+          return program
+        else:
+          break
+      i += 1
+```
+
+Next to penalizing for space, like program - or memory size, one can penalize for time: The best problem solving program is both short and takes few computer cycles to complete. Note how this creates an implicit Occam's Razor: From two programs that solve a problem, pick the one that takes the least energy to run. We can also define a concept of the algorithmic _age_ of string: The amount of iterations needed to generate it with the all-string-generating program.
 
 Schmidhuber's student at the time, Marco Wiering, came up with the idea of ordering the space of all possible programs by their previous successes in solving particular problems: Adaptive Universal Search. With this optimization, for all problems seen before, the search algorithm will now find a better candidate program faster than an exhaustive generation.
 
@@ -141,8 +160,6 @@ Though not all implementations use the exact same methods, for instance Python M
 #### Cross-Validation
 
 #### Stacking
-
-
 
 Stacked ensembles work best when member generalizers "span the space". We should combine surface fitters, statistical extrapolators, Turing machine builders, manifold learners, etc. to extract every bit of information available in the learning set.
 
