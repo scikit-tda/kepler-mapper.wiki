@@ -1,0 +1,388 @@
+## Introduction
+
+### Algoritmic Information Theory
+
+*Algoritmic Information Theory is the result of putting Shannon's information theory and Turing's computability theory into a cocktail shaker and shaking vigorously. The basic idea is to measure the complexity of an object by the size in bits of the smallest program for computing it* — Gregory Chaitin, Centre for Discrete Mathematics and Theoretical Computer Science
+
+#### Computation
+
+Computation can be done with a Turing machine on a binary input string. Anything that a human can calculate, can be computed with a Turing machine. [1] All objects, like DNA, 3D point clouds, prime numbers, documents, agents, populations, and universes have a (possibly course-grained) binary string representation. [2] The counting argument tells us that the majority of strings can not be compressed, yet most objects that we care about have some ordered regularities: They can be compressed. [3] 
+
+#### Compression
+
+Compression is related to understanding and prediction. [4] One needs to understand a sentence to perform tasks like imputing missing words, or predicting the next character. Optimal compressions of physical reality yielded short elegant predictive programs, such as Newton's law of gravity or computer programs calculating the digits of Pi. [5] Compression can be measured by looking at compression ratio's. [6] The more regularities (predictable patterns, laws) the compressor has found in the data, the higher the compression ratio. The absolute shortest program to produce a string gets the highest possible compression ratio.
+
+#### Kolmogorov Complexity
+
+The Kolmogorov Complexity of a string is the length in bits of the shortest program to produce that string. [7] The more information (unpredictable randomness) a string has, the longer this shortest program has to be. [8] A string is Kolmogorov Random if the shortest program to produce it is not smaller than that string itself: There is no more compression possible, there are no patterns or predictable regularities left to be found.
+
+#### Information Distance
+
+#### Uncomputability
+
+Kolmogorov Complexity tells us something about how complex a string is. Compare the following two strings:
+
+```
+10101010101010101010101010101010
+
+11010110111111011011100001011011
+```
+The first string is easy to describe with a short program: `"10"*16`. The second string is seemingly more complex, however you can't calculate the shortest program for all strings. A string could also have a very short description you just haven't found yet (for instance `"The first 1000 digits after the first 58533 decimals of Pi"`). There are fundamental proofs that deal with this uncomputability, but suffice to say practically: if it was possible to calculate this shortest program, one could also crack all encrypted communication, files and digital money in the world by calculating (not brute-forcing) a short decryption key.
+
+The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But generate_complexity itself is less than 900000000 bits. And so the shortest program length we have found actually has an even shorter description: generate_complexity(), which is a contradiction, much like the Berry Paradox: "The1 smallest2 positive3 integer4 not5 definable6 in7 under8 twelve9 words10".
+
+#### Estimation through compression
+
+We can estimate the Kolmogorov Complexity with real-life compression algorithms. The better the compressor the closer it approaches KC. 
+
+```
+K'(x) = len(compress(x)) = Z(x)
+```
+
+Since compression is computeable we can apply the concepts of KC and Information Distance. For instance, one can use estimated KC to rank all possible sequence continuations (the continuation with the lowest resulting estimated KC fits better). This makes it possible to generate new music (and to control for the desired amount of "surprise").
+
+```
+10101010101010101010101010101010 ???? # len(snappy.compress(x))
+
+10101010101010101010101010101010 0000 # 12
+10101010101010101010101010101010 0001 # 12
+10101010101010101010101010101010 0010 # 12
+10101010101010101010101010101010 0011 # 12
+10101010101010101010101010101010 0100 # 12
+10101010101010101010101010101010 0101 # 12
+10101010101010101010101010101010 0110 # 12
+10101010101010101010101010101010 0111 # 12
+10101010101010101010101010101010 1000 # 10
+10101010101010101010101010101010 1001 # 10
+10101010101010101010101010101010 1010 # 7
+10101010101010101010101010101010 1011 # 9
+10101010101010101010101010101010 1100 # 11
+10101010101010101010101010101010 1101 # 11
+10101010101010101010101010101010 1110 # 11
+10101010101010101010101010101010 1111 # 11
+```
+
+We can also rewrite the Normalized Information Distance to create the Normalized Compression Distance:
+
+```
+      Z(x, y) - min{Z(x), Z(y)}
+NCD = -------------------------
+      max{Z(x), Z(y)}
+```
+
+Where `Z(x, y)` is the length of compressing the concatenation of `x` and `y` with compressor `Z`. If we use Snappy for the compressor `Z`, then: 
+
+- the NCD between _"Normalized compression distance is a way of measuring the similarity between two objects"_ and _"the similarity between two objects is how difficult it is to transform them into each other"_ is `0.627`
+- the NCD between _"Normalized compression distance is a way of measuring the similarity between two objects"_ and _"While the NID is not computable, it has an abundance of applications by real-world compressors"_ is `0.917`.
+
+#### Universal Search
+Levin originally in the 70s, and then Schmidhuber practically in the 90s, used the all-string-generating program concept to create universal search, followed by a universal problem solver with simplest solution garantuee for all well-defined problems in existence: Simply generate all possible binary programs starting from 0 and pick the first program to solve the problem at hand (gives the desired outcome, when given the problem as input). A hard time cap/infinite parallelization may be needed to deal with non-halting programs.
+
+Next to penalizing for space, like program - or memory size, one can penalize for time: The best problem solving program is both short and takes few computer cycles to complete. Note how this creates an implicit Occam's Razor: From two programs that solve a problem, pick the one that takes the least energy to run. We can also define the concept of the algorithmic age of string: The amount of iterations needed to generate it with the all-string-generating program.
+
+Schmidhuber's student at the time, Marco Wiering, came up with the idea of ordering the space of all possible programs by their previous successes in solving particular problems: Adaptive Universal Search. With this optimization, for all problems seen before, the search algorithm will now find a better candidate program faster than an exhaustive generation.
+
+#### Coarse-Graining
+Coarse-graining lossy compresses a space or dataset. Images can be thresholded, quantized, or segmented.
+
+#### State-Space Compression Framework
+In an optimal
+
+### Ensemble Learning
+
+#### Bagging
+
+If perturbing the input data produces different predictions then bagging can help lower the variance. In "bagging predictors" Breiman was the first to show emperically and theoretically that averaging multiple predictors lowers variance and overfit.
+
+#### Model selection
+Caruana et al. showed a method to extract every bit of predictive power from a library of models. Models are selected in a feed-forward manner, picking the model that improves train evaluation the most. Caruana, and later Kaggle competitors, showed the effectiveness of this technique for obtaining state-of-the-art, with model libraries growing to thausands of different models. Diversity can be enforced through subsampling the libary at each iteration.
+
+### Topological Data Analysis
+
+#### Mapper
+
+The $MAPPER$ algorithm is able to transform any data (such as point-cloud data) or function output (such as a similarity measure) into a graph (or simplicial complex). It does this by projecting the data with a filter function. The filter function is then covered by overlapping intervals (or bins). Points inside a bin are clustered to form the nodes of the graph. A vertice between two nodes is drawn when a single point appears in both nodes. This only happens due to the overlap of the bins, and so an overlap is a key element to creating graphs with the Mapper method. A formal introduction appears in (Carlsson et al., 2018).
+
+There are a number of open source and commercial applications that implement Mapper:
+
+Though not all implementations use the exact same methods, for instance Python Mapper operates on distance matrices, and KeplerMapper on vector data. We will use a modified KeplerMapper for our experiments.
+
+
+### Self-Guessing
+
+#### Cross-Validation
+
+#### Stacking
+
+
+
+Stacked ensembles work best when member generalizers "span the space". We should combine surface fitters, statistical extrapolators, Turing machine builders, manifold learners, etc. to extract every bit of information available in the learning set.
+
+Both cross-validation and stacked generalization are lesser forms of self-guessing: Instead of replicating the entire train set
+
+#### Extreme Generalization
+
+Extreme Generalization is being able to reason about data through abstraction, and use data to generalize to new domains with few or zero labeling.
+
+![img](https://pbs.twimg.com/media/DbKn2CUVMAE8Ljn.jpg)
+
+Instead of fitting a single map from input to output, apply multiple (higher-level) models to "milk" the dataset for all its information.
+
+### Solution
+
+To create self-guessing we task ourselves at finding a set of filter functions that, when combined into an ensemble, best describe the data.
+
+We manually construct a library of filter functions with a focus on geometric function and simple vector mathematics.
+For every filter function, we project the data with it. We then cover the projection with (possibly overlapping) intervals. We use the projection outside the interval as features and try to predict the inverse image/original data inside the interval with a self-supervised classifier.
+
+As the dimensionality and resolution gets higher we switch to sampling data points, instead of obtaining predictions for each datum, to relief computational strain.
+
+All filter functions are exhaustively ranked by a function of their accuracy and complexity. These are then forward combined into an averaging ensemble, for as long as this improves local AUC evaluation. The best combination of filter functions for particular data are those sets that generalize well to this data and are simple (either of lower dimensionality or cheap to compute). Ranks are saved and used to order the features before forward selection (in an attempt to speed up the finding of good solution sets for future problems).
+
+Then we reconstruct the generalization/predictions with Mapper to create a simplicial complex. This compressed representation of the data will impute any missing data using the predictions from the set of filter functions.
+
+## Experiments
+
+### 1-D
+
+As a sanity check we reproduce the results obtained for the binary sequence continuation:
+
+```
+strong_self_guesser("10101010101010101010101010101010????")
+
+>>> 101010101010101010101010101010101010
+
+```
+
+Our self-supervised model is a single decision tree, showing that even very simple models can be used to reconstruct the original data.
+
+### 2-D
+
+#### Identity
+
+We want to self-guess a simple identity/copy function:
+
+f("1100") -> "1100"
+
+```
+1 1 0 0 1 1 0 ?
+1 0 1 ? 1 0 1 0
+0 0 1 1 0 0 1 1
+? 1 0 1 0 1 0 ?
+```
+Which is solved like:
+
+```
+1 1 0 0 1 1 0 0
+1 0 1 0 1 0 1 0
+0 0 1 1 0 0 1 1
+0 1 0 1 0 1 0 1
+```
+
+And:
+```
+1 1 0 0 1 1 0 0
+1 1 1 0 1 1 1 0
+0 0 0 1 0 0 0 1
+? 0 1 0 0 0 ? ?
+```
+
+Is solved with:
+
+```
+1 1 0 0 1 1 0 0
+1 1 1 0 1 1 1 0
+0 0 0 1 0 0 0 1
+0 0 1 0 0 0 1 0
+```
+
+#### Gary Marcus Challenge
+
+Here the problem was designed to show the shortcomings of neural networks, despite of their well-known capability to model any natural function. Gary Marcus shows us a seemingly very simple problem that can not be solved with deep learning under few-shot constraints.
+
+> Here’s a function, expressed over binary digits.
+
+> f(110) = 011;
+
+> f(100) = 001;
+
+> f(010) = 010.
+
+> What’s f(111)?
+
+> If you are an ordinary human, you are probably going to guess 111. If you are neural network of the sort I discussed, you probably won’t.
+
+The function we are self-guessing here is a reversal function.
+
+We can represent this problem as follows:
+
+```
+1 1 0 0 1 1
+1 0 0 0 0 1
+0 1 0 0 1 0
+1 1 1 ? ? ?
+```
+
+With strong self guesser giving the following correct prediction:
+
+```
+1 1 0 0 1 1
+1 0 0 0 0 1
+0 1 0 0 1 0
+1 1 1 1 1 1
+```
+
+Self-Guessing is also able to solve this vertically:
+
+```
+1 1 0 0 1 ?
+1 0 0 0 0 ?
+0 1 0 0 1 ?
+1 1 1 1 1 ?
+```
+
+Self-guesses to:
+
+```
+1 1 0 0 1 1
+1 0 0 0 0 1
+0 1 0 0 1 0
+1 1 1 1 1 1
+```
+
+#### Fizz-Buzz
+
+Like in, inspired by Joel Gruz's parody, we try to construct a neural network capable of solving FizzBuzz lite. Posing the problem as a multi-class problem:
+
+```
+ 0 0
+ 1 0
+ 2 0
+ 3 1
+ 4 0
+ 5 2
+ 6 1
+ 7 0
+ 8 0
+ 9 1
+10 2
+11 0
+12 1
+13 0
+14 0
+15 2
+16 ?
+17 ?
+18 ?
+19 ?
+20 ?
+21 ?
+22 ?
+23 ?
+24 ?
+25 ?
+26 ?
+27 ?
+28 ?
+29 ?
+30 ?
+```
+
+The self-guesser is able to learn FizzBuzz from 15 samples.
+
+```
+ 0 0
+ 1 0
+ 2 0
+ 3 1
+ 4 0
+ 5 2
+ 6 1
+ 7 0
+ 8 0
+ 9 1
+10 2
+11 0
+12 1
+13 0
+14 0
+15 2
+16 0
+17 0
+18 1
+19 0
+20 2
+21 1
+22 0
+23 0
+24 1
+25 2
+26 0
+27 1
+28 0
+29 0
+30 2
+```
+
+#### Circles
+
+For the circles dataset we use sampling. We removed the bottom 20% of the data. We then generate random points and have a classifier predict them as `0` (random) or `1` (reality/fits on manifold).
+
+Depending on the complexity of the classifier and filter function we can fully reconstruct the original image.
+
+If the classifier is linear or not properly tuned:
+
+We can reconstruct the original Betti numbers and connectivity of the data with a number of filter functions, even if they may very in their accuracy.
+
+#### Extreme generalization
+
+```
+? ? 1 0 1 1 ? ?
+1 1 0 1 0 0 0 1
+0 0 1 0 1 1 1 0
+? ? ? ? ? ? ? ?
+
+0 0 1 0 1 1 1 0
+1 1 0 1 0 0 0 1
+0 0 1 0 1 1 1 0
+1 1 0 1 0 0 0 1
+```
+
+We self-guess on data where more data is obstructed than is visible:
+
+Showing the potential for data generation.
+
+### 3-D
+
+We remove the foot of a horse-point cloud (Example data via Python Mapper [23]). We find the cheapest most accurate set of filter functions to predict what is "inside the box" ("inside the hypercube"). The orange points fall in the box and are removed, the blue points remain:
+![img](https://i.imgur.com/duMXBgY.png)
+
+We then generate random points and label these as '0' (orange) and the original points are labeled as '1' (blue): 
+
+Our goal is to find a set of filter functions / data projections that is performant in classifying between random noise and real order.
+
+
+### 4-D
+
+We turn the Iris dataset into a single-class dataset. We then evaluate it on the entire dataset.
+
+### Discussion
+
+Though the framework was inspired by AIT theory, and is shown to work in practice, this article itself has not convincingly build a theoretical framework for a universal self-guesser. For instance, the step from lossless to lossy compression models is not really justified.
+
+Some datasets cheat, in that the data is pre-centered or pre-normalized. For instance, taking the l2-norm as a filter function to describe a circle only works when centering a circle on the origin of a graph. For human perception, some processes must be responsible for segmenting and centering an object inside a "bounding box" of focus, such that more filter functions become available. To use the self-guessing mapper as a plausible model for human perceptual reasoning this segment-and-center problem would need to be solved. 
+
+By mapping an object with multiple differently sized intervals/resolution it now becomes possible to find short programs that describe the complexity of the entire object, but also of its large subparts, down to the level of detail. Consider a sphere with a rough noisy surface: The global complexity is low (it can easily and accurately be described by lower-dimensional filter functions), but the fine-grained complexity is high.  
+
+It may have been possible to put this framework into another existing field other than that of self-guessing. There seem to be some similarities with MDL and (random) kernel learning. As far as we know, this particular combination of AIT, topological mapping, and self-guessing/extrapolation is unique and may provide other insights and practical tools to complement related fields.
+
+### Future
+
+Barring the possibility of exhaustively generating every possible filter function, to more closely approximate an optimal universal self-guesser, we will look at:
+
+- Manually expanding the filter function library with manual GOFAI or symbolic functions (nature).
+- Genetic generation of filter functions using generalization performance, diversity, and simplicity as a fitness function (nature/nurture).
+- Differential programming where the filter functions are optimized with gradient descent to minimize error, with a fixed simplicity budget (nurture).
+- Adding complete (Bayesian, Compression, Neural Network, Unsupervised/Auto-encoder) models as filter functions to allow for mapping on data more complex than binary/point-cloud.
+- Appreciating that a filter function itself can also be composed of other, more simpler, (possibly stacked) filter functions which could be found through meta-learning: pop-push should not be generated for lists of a particular size, but generalize to lists of any size.
+- Mapping temporal data.
