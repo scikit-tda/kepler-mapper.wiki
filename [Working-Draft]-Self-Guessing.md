@@ -1,3 +1,9 @@
+# Self-guessing mapper
+
+HJ van Veen @mlwave
+
+**Self-Guessing (Wolpert, 1990) is requiring a generalizer to be able to reproduce a learning set, given only a part of it. Strong self-guessers, such as humans, are able to do this without any prior knowledge of the learning set. Humans do this by applying a set of mental models to the visible parts of a learning set, see if these patterns generalize well to other visible parts, and when this happens, use these patterns to fill in the obscured part. Combining inspirations from algorithmic information theory, ensemble learning, symbolic AI, deep learning, and the mapper from topological data analysis, we create a strong self-guesser that is capable of extreme generalization on multi-dimensional data: solving many different problems with little or no data and automatic parameter tuning.**
+
 ## Introduction
 
 ### Algoritmic Information Theory
@@ -10,13 +16,15 @@ Computation can be done with a Turing machine on a binary input string. Anything
 
 #### Compression
 
-Compression is related to understanding and prediction. [4] One needs to understand a sentence to perform tasks like imputing missing words, or predicting the next character. Optimal compressions of physical reality yielded short elegant predictive programs, such as Newton's law of gravity or computer programs calculating the digits of Pi. [5] Compression can be measured by looking at compression ratio's. [6] The more regularities (predictable patterns, laws) the compressor has found in the data, the higher the compression ratio. The absolute shortest program to produce a string gets the highest possible compression ratio.
+Compression is related to understanding and prediction. [4] One needs to understand a sentence to perform tasks like imputing missing words [n], or predicting the next character [n]. Compressors like DjVu [n] use character recognition to get high compression rates on scanned documents. Optimal compressions of physical reality yielded short elegant predictive programs, such as Newton's law of gravity or computer programs calculating the digits of Pi. [5] Compression can be measured by looking at compression ratio's. [6] The more regularities (predictable patterns, laws) the compressor has found in the data, the higher the compression ratio. The absolute shortest program to produce a string gets the highest possible compression ratio.
 
 #### Kolmogorov Complexity
 
 The Kolmogorov Complexity of a string is the length in bits of the shortest program to produce that string. [7] The more information (unpredictable randomness) a string has, the longer this shortest program has to be. [8] A string is Kolmogorov Random if the shortest program to produce it is not smaller than that string itself: There is no more compression possible, there are no patterns or predictable regularities left to be found.
 
 #### Information Distance
+
+The Information Distance between two strings is the length (in bits) of the shortest program that transforms one string into another string [10]. This makes it a universal distance measure for objects of all kinds. We apply normalization to take into account the different lengths of the two strings under comparison. [11] The longer the length of the shortest program, the more different two strings are: many computations are needed for the transformation. [12]
 
 #### Uncomputability
 
@@ -27,9 +35,21 @@ Kolmogorov Complexity tells us something about how complex a string is. Compare 
 
 11010110111111011011100001011011
 ```
-The first string is easy to describe with a short program: `"10"*16`. The second string is seemingly more complex, however you can't calculate the shortest program for all strings. A string could also have a very short description you just haven't found yet (for instance `"The first 1000 digits after the first 58533 decimals of Pi"`). There are fundamental proofs that deal with this uncomputability, but suffice to say practically: if it was possible to calculate this shortest program, one could also crack all encrypted communication, files and digital money in the world by calculating (not brute-forcing) a short decryption key.
+The first string is easy to describe with a short program called a Run-Length Encoder: `"10"*16`. The second string is seemingly more complex. However, you can not calculate the shortest program for all strings. A string could have a shorter description you just haven't found yet (for instance `"The first 1000 digits after the first 58533 decimals of Pi"`). There are fundamental proofs that deal with this uncomputability, but, suffice to say, practically: if it was possible to calculate this shortest program, one could also crack all encrypted communication, files and digital money in the world by calculating a short decryption key (instead of aeons of brute-forcing) .
 
-The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But generate_complexity itself is less than 900000000 bits. And so the shortest program length we have found actually has an even shorter description: generate_complexity(), which is a contradiction, much like the Berry Paradox: "The1 smallest2 positive3 integer4 not5 definable6 in7 under8 twelve9 words10".
+Let us assume `kolmogorov_complexity(x)` exists. We can prove that this leads to a contradiction:
+
+```Python
+def all_program_generator():
+    i = 0
+    while True:
+      program = "{0:08b}".format(i)
+      i += 1
+      if kolmogorov_complexity(program) > 900000000:
+        return program
+```
+
+The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (if not, this size can be adjusted until it is). And so the shortest program length we have found actually has an even shorter description: generate_complexity(), which is a contradiction, much like the Berry Paradox: "The1 smallest2 positive3 integer4 not5 definable6 in7 under8 twelve9 words10".
 
 #### Estimation through compression
 
