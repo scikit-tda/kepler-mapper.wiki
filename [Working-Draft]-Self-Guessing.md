@@ -66,7 +66,7 @@ def all_program_generator():
         return program
 ```
 
-The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (<small>if not, this size can be adjusted until it is, or we run out of Universe [n]</small>). And so the shortest program length we have found actually has an even shorter description: generate_complexity(), which is a contradiction, much like the Berry Paradox: "The1 smallest2 positive3 integer4 not5 definable6 in7 under8 twelve9 words10".
+The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (if not, this size can be adjusted until it is). And so the shortest program length we have found actually has an even shorter description: generate_complexity(), which is a contradiction, much like the Berry Paradox: "The1 smallest2 positive3 integer4 not5 definable6 in7 under8 twelve9 words10".
 
 #### Approximation through compression
 
@@ -139,6 +139,8 @@ Schmidhuber's student at the time, Marco Wiering, came up with the idea of order
 
 #### Coarse-Graining
 Coarse-graining lossy compresses a space or dataset. Images can be thresholded, quantized, or segmented.
+
+The above image shows A) Sea star thresholded B) Sea star quantized to 9x9 C) Sea star segmented from the sea bed below.
 
 #### State-Space Compression Framework
 In an optimal
