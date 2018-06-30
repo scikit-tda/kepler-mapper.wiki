@@ -408,11 +408,15 @@ Showing the potential for data generation.
 We remove the foot of a horse-point cloud (Example data via Python Mapper [23]). We find the cheapest most accurate set of filter functions to predict what is "inside the box" ("inside the hypercube"). The orange points fall in the box and are removed, the blue points remain:
 ![img](https://i.imgur.com/duMXBgY.png)
 
-We then generate random points and label these as '0' (orange) and the original points are labeled as '1' (blue): 
+We then generate random points and label these as '0' (orange) and the original points are labeled as '1' (blue):
+
+![img](https://i.imgur.com/HrBkVmy.png) 
 
 Our goal is to find a set of filter functions / data projections that is performant in classifying between random noise and real order.
 
 We end up with a set of filter functions of size 6. To describe the entire object (including the missing leg) the self-guesser was not able to use 3 or less dimensions. But the compression is achieved in other ways: Given a single row of filter functions, a fitted model, and a random noise generator, a decompressor can now reconstruct the original with high accuracy (while the lossless original point-cloud consisted of 1000+ rows with 3-D points).
+
+![img](https://i.imgur.com/efHMeby.png)
 
 ### 4-D
 
