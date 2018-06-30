@@ -295,6 +295,12 @@ Self-guesses to:
 1 1 1 1 1 1
 ```
 
+thus effectively mapping function outputs (f(11001)? = 1) with zero training data. Both problems are simple enough to be solved with a single decision tree, but we used a 5-layer MLP, since:
+
+- such a model also generalizes to more complex self-guessing problems we will showcase later on.
+- it shows that the feature engineering through self-guessing makes the choice of model less relevant (the problem is mostly solved before gradient descent or entropy-based splitting sets in).
+- we could make self-guessing a compositional part of a (randomly searched or differentiated) deep net architecture, improving the generalization and extrapolation power of these models even more.
+
 #### Fizz-Buzz
 
 Like in, inspired by Joel Gruz's parody, we try to construct a neural network capable of solving FizzBuzz lite. Posing the problem as a multi-class problem:
