@@ -16,7 +16,13 @@ Computation can be done with a Turing machine on a binary input string. Anything
 
 #### Compression
 
-Compression is related to understanding and prediction. [4] One needs to understand a sentence to perform tasks like imputing missing words [n], or predicting the next character [n]. Compressors such as DjVu [n] use character recognition to separate text from noise or background imagery, and as a result get a higher compression rates on scanned documents and brochures. Optimal compressions of physical reality yielded short elegant predictive programs, such as Newton's law of gravity or computer programs calculating the digits of Pi. [5] Compression can be measured by looking at compression ratio's. [6] The more regularities (predictable patterns, laws) the compressor has found in the data, the higher the compression ratio. The absolute shortest program to produce a string gets the highest possible compression ratio.
+Compression is related to understanding and prediction: [4] 
+
+- One needs to understand a sentence to perform tasks like imputing missing words [n], or accurately predicting the next character [n]. 
+- Compressors such as DjVu [n] use character recognition to segment text from noise or background imagery, and as a result get higher compression rates on scanned documents and brochures.
+- Optimal compressions of physical reality yielded short elegant predictive programs, such as Newton's law of gravity or computer programs calculating the digits of Pi. [5]
+
+Compression can be measured by looking at compression ratio's. [6] The more regularities (predictable patterns, laws) the compressor has found in the data, the higher the compression ratio. The absolute shortest program to produce a string gets the highest possible compression ratio.
 
 #### Kolmogorov Complexity
 
@@ -35,9 +41,11 @@ Kolmogorov Complexity tells us something about how complex a string is. Compare 
 
 11010110111111011011100001011011
 ```
-The first string is easy to describe with a short program called a Run-Length Encoder: `"10"*16`. The second string is seemingly more complex. However, you can not calculate the shortest program for all strings. A string could have a shorter description you just haven't found yet (for instance `"The first 1000 digits after the first 58533 decimals of Pi"`). There are fundamental proofs that deal with this uncomputability, but, suffice to say, practically: if it was possible to calculate this shortest program, one could also crack all encrypted communication, files and digital money in the world by calculating a short decryption key (instead of aeons of brute-forcing) .
+The first string is easy to describe with a short program called a Run-Length Encoder: `"10"*16`. The second string is seemingly more complex. However, you can not calculate the shortest program for all strings. A string could have a shorter description you just haven't found yet (for instance `"The first 1000 digits after the first 58533 decimals of Pi"`).
 
-Let us assume `kolmogorov_complexity(x)` exists. We can prove that this leads to a contradiction:
+There are fundamental proofs that deal with this uncomputability, but, suffice to say, practically: if it was possible to calculate this shortest program, one could also crack all encrypted communication, files, and digital money in the world by _calculating_ a short decryption key (instead of aeons of _brute-forcing_).
+
+Let us assume `kolmogorov_complexity(x)` does exists. We can prove that such a reality leads to a contradiction:
 
 ```Python
 def all_program_generator():
@@ -59,7 +67,7 @@ We can estimate the Kolmogorov Complexity with real-life compression algorithms.
 K'(x) = len(compress(x)) = Z(x)
 ```
 
-Since compression is computeable we can apply the concepts of KC and Information Distance. For instance, one can use estimated KC to rank all possible sequence continuations (the continuation with the lowest resulting estimated KC fits better). This makes it possible to generate new music (and to control for the desired amount of "surprise").
+Since compression is computeable we can apply the concepts of Kolmogorov Complexity and Information Distance. For instance, one can use estimated KC to rank all possible sequence continuations (the continuation with the lowest resulting estimated KC fits better). This makes it possible to generate new music [n] (and to control for the desired amount of "surprise" by moving up or down the ranks: [demo](https://www.youtube.com/watch?v=HPLm8NAMz94)).
 
 ```
 10101010101010101010101010101010 ???? # len(snappy.compress(x))
