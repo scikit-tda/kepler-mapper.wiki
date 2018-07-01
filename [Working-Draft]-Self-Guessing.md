@@ -162,7 +162,7 @@ Caruana et al. showed a method to extract every bit of predictive power from a l
 
 #### Mapper
 
-The $MAPPER$ algorithm is able to transform any data (such as point-cloud data) or function output (such as a similarity measure) into a graph (or simplicial complex). It does this by projecting the data with a filter function. The filter function is then covered by overlapping intervals (or bins). Points inside a bin are clustered to form the nodes of the graph. A vertice between two nodes is drawn when a single point appears in both nodes. This only happens due to the overlap of the bins, and so an overlap is a key element to creating graphs with the Mapper method. A formal introduction appears in (Carlsson et al., 2018).
+The $MAPPER$ algorithm is able to transform any data (such as point-cloud data) or function output (such as a similarity measure) into a graph (or simplicial complex). It does this by projecting the data with a filter function. These filter functions may be chosen from any domain. The filter function is then covered by overlapping intervals (or bins). Points inside a bin are clustered to form the nodes of the graph. A vertice between two nodes is drawn when a single point appears in both nodes. This only happens due to the overlap of the bins, and so an overlap is a key element to creating graphs with the Mapper method. A formal introduction appears in (Carlsson et al., 2018).
 
 There are a number of open source and commercial applications that implement Mapper:
 
@@ -171,13 +171,15 @@ Though not all implementations use the exact same methods, for instance Python M
 
 ### Self-Guessing
 
-#### Cross-Validation
+#### Local Evaluation
+
+In cross-validation one holds out data from a train set, assume that this test set is representative of generalization performance to unseen data
 
 #### Stacking
 
 Stacked ensembles work best when member generalizers "span the space". We should combine surface fitters, statistical extrapolators, Turing machine builders, manifold learners, etc. to extract every bit of information available in the learning set.
 
-Both cross-validation and stacked generalization are lesser forms of self-guessing: Instead of replicating the entire train set
+Both cross-validation and stacked generalization are lesser forms of self-guessing: Instead of replicating and describing the entire train set, they fit a map from input data to a target.
 
 #### Extreme Generalization
 
@@ -187,11 +189,20 @@ Extreme Generalization is being able to reason about data through abstraction, a
 
 Instead of fitting a single map from input to output, apply multiple (higher-level) models to "milk" the dataset for all its information.
 
-### Solution
+## Solution
 
 To create self-guessing we task ourselves at finding a set of filter functions that, when combined into an ensemble, best describe the data.
 
-We manually construct a library of filter functions with a focus on geometric function and simple vector mathematics.
+### Library of filter functions
+- We manually construct a small library of filter functions with a focus on geometrics and simple vector mathematics.
+- We also use KeplerMapper's build-in functionality to project data which gives us access to:
+  - Subselected columns of the data (z-axis, age)
+  - Statistical functions (mean, max, min, std).
+  - A wide range of distance metrics and the possibility to turn the data into a distance matrix.
+  - All unsupervised dimensionality reduction algorithms supporting the Scikit-learn [n] API, such as neural gas [n], UMAP [n], or t-SNE [n].  
+  - All supervised algorithms supporting the Scikit-learn [n] API, such as XGBoost [n], Keras [n], or KNN [n].
+
+### Mapping
 For every filter function, we project the data with it. We then cover the projection with (possibly overlapping) intervals. We use the projection outside the interval as features and try to predict the inverse image/original data inside the interval with a self-supervised classifier.
 
 As the dimensionality and resolution gets higher we switch to sampling data points, instead of obtaining predictions for each datum, to relief computational strain.
