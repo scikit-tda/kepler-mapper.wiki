@@ -237,7 +237,7 @@ f("1100") -> "1100"
 ```
 1 1 0 0 1 1 0 ?
 1 0 1 ? 1 0 1 0
-0 0 1 1 0 0 1 1
+0 0 1 1 0 0 1 1 # Only complete sample
 ? 1 0 1 0 1 0 ?
 ```
 Which is solved like:
@@ -254,7 +254,7 @@ And:
 1 1 0 0 1 1 0 0
 1 1 1 0 1 1 1 0
 0 0 0 1 0 0 0 1
-? 0 1 0 0 0 ? ?
+? 0 1 0 0 0 ? ? # copying with input data containing an unknown bit
 ```
 
 Is solved with:
