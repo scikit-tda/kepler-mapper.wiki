@@ -439,9 +439,13 @@ We then generate random points and label these as '0' (orange) and the original 
 
 Our goal is to find a set of filter functions / data projections that is performant in classifying between random noise and real order.
 
-We end up with a set of filter functions of size 6. To describe the entire object (including the missing leg) the self-guesser was not able to use 3 or less dimensions. But the compression is achieved in other ways: Given a single row of filter functions, a fitted model, and a random noise generator, a decompressor can now reconstruct the original with high accuracy (while the lossless original point-cloud consisted of 1000+ rows with 3-D points).
+We end up with a set of filter functions of size 6. Now we generate a new random point-cloud which included the obscured part. Then the MLP predicts:
 
 ![img](https://i.imgur.com/efHMeby.png)
+
+To describe the entire object (including the missing foot) the self-guesser was not able to use 3 or less dimensions. But the compression is achieved in other ways: Given a single row of filter functions, a fitted model, and a random noise generator, a decompressor can now reconstruct the original with high accuracy (while the lossless original point-cloud consisted of 1000+ rows with 3-D points). 
+
+If a particular horse really was missing a foot, the bad generalization performance would describe this as an anomalous and complex part: The self-guesser would use symmetry and order of the object to predict there was a foot inside of the box, so when it is not there, something is anomalous/not right/surprising.
 
 ### 4-D
 
