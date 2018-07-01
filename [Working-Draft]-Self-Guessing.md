@@ -191,7 +191,10 @@ Instead of fitting a single map from input to output, apply multiple (higher-lev
 
 ## Solution
 
-To create self-guessing we task ourselves at finding a set of filter functions that, when combined into an ensemble, best describe the data.
+### Purpose
+Inspired by the State Space Compression (SSC) framework, we gather a set of filter functions, that, when combined, generalizes to the inverse image with as high accuracy as possible, while minimizing the computational cost of doing so.
+
+Unlike SSC framework's main purpose of predicting variables of interest, our variables of interest are the original data points. We also ignore any temporal dynamics that makes the SSC framework so powerful.
 
 ### Library of filter functions
 - We manually construct a small library of filter functions with a focus on geometrics and simple vector mathematics.
@@ -202,14 +205,18 @@ To create self-guessing we task ourselves at finding a set of filter functions t
   - All unsupervised dimensionality reduction algorithms supporting the Scikit-learn [n] API, such as neural gas [n], UMAP [n], or t-SNE [n].  
   - All supervised algorithms supporting the Scikit-learn [n] API, such as XGBoost [n], Keras [n], or KNN [n].
 
-### Mapping
-For every filter function, we project the data with it. We then cover the projection with (possibly overlapping) intervals. We use the projection outside the interval as features and try to predict the inverse image/original data inside the interval with a self-supervised classifier.
+### Self-Mapping
+For every filter function, we project the data with it. We then cover the projection with (possibly overlapping) intervals. We use the projection outside the interval as features and try to predict the inverse image/original data inside the interval with a self-supervised classifier (using real points as the positive class, and random points as the negative class).
 
 As the dimensionality and resolution gets higher we switch to sampling data points, instead of obtaining predictions for each datum, to relief computational strain.
 
-All filter functions are exhaustively ranked by a function of their accuracy and complexity. These are then forward combined into an averaging ensemble, for as long as this improves local AUC evaluation. The best combination of filter functions for particular data are those sets that generalize well to this data and are simple (either of lower dimensionality or cheap to compute). Ranks are saved and used to order the features before forward selection (in an attempt to speed up the finding of good solution sets for future problems).
+### Ensemble selection
+All filter functions are exhaustively ranked by a function of their accuracy and complexity. These are then forward combined into an averaging ensemble, for as long as this improves local AUC evaluation (using a entropy-splitting decision tree instead of a full MLP for lack of computational resources). The best combination of filter functions for particular data are those sets that generalize well to this data and are simple (either of lower dimensionality or cheap to compute). Ranks are saved and, like Adaptive Universal Search, used to order the filters (in an attempt to speed up the finding of good filter sets for future problems).
 
+### Mapping and barcodes
 Then we reconstruct the generalization/predictions with Mapper to create a simplicial complex. This compressed representation of the data will impute any missing data using the predictions from the set of filter functions.
+
+We can reconstruct the original Betti numbers of the data.
 
 ## Experiments
 
