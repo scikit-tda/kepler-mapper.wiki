@@ -257,7 +257,7 @@ Is solved with:
 
 #### Gary Marcus Challenge
 
-Here the problem was designed to show the shortcomings of neural networks, despite of their well-known capability to model any natural function. Gary Marcus shows us a seemingly very simple problem that can not be solved with deep learning under few-shot constraints.
+Here the problem was designed to show the shortcomings of neural networks, despite of their well-known, but sometimes misleading, capability to be universal function approximators (sharing that status with decision trees [n]). Gary Marcus shows us a seemingly very simple problem that can not be solved with deep learning under few-shot constraints.
 
 > Here’s a function, expressed over binary digits.
 
