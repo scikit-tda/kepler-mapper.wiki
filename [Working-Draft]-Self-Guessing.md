@@ -442,7 +442,7 @@ The self-guesser is able to learn FizzBuzz Lite from 15 samples (the first sampl
 30 2
 ```
 
-If we pose the problem as pure binary, let's call it Fizz-Buzz Byte:
+If we pose the problem as pure 2-D binary, let's call it Fizz-Buzz Byte:
 
 ```
 00000000 # 0
@@ -459,7 +459,23 @@ If we pose the problem as pure binary, let's call it Fizz-Buzz Byte:
 ```
 The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have "pre-mapped" the data with meaningful multi-scale intervals: `110001` -> `1100 01` -> `12 1`.
 
-With knowing this cover, the self-mapper tries to get accurate at describing "binary counting" (since this accounts for the majority of the data) before finding the programs to describe the "fizz" and "buzz" bits.
+Without knowing this helpful cover a priori, the self-mapper tries to get accurate at (and fails at) describing "binary counting" (since this accounts for the majority of the data) only finding the programs to describe the "fizz" and "buzz" bits when provided with significantly more data (or removing the binary counts completely so the self-guesser can focus):
+
+``
+00
+00
+00
+01
+00
+10
+...
+01
+00
+00
+11
+``
+
+This is very easy to solve with the strong self-guesser, because the self-guesser does not have to worry about possibly imputing missing binary counts. It finds `y%3` first (more accurate on this data), then `y%5`. 
 
 #### Circles
 
