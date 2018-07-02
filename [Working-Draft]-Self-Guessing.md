@@ -370,7 +370,7 @@ thus effectively mapping function outputs (f(11001)? = 1) with zero training dat
 
 #### Fizz-Buzz
 
-Like in, inspired by Joel Gruz's parody, we try to construct a neural network capable of solving FizzBuzz Lite. Posing the problem as a multi-class problem:
+Like in, inspired by Joel Grus's parody, we try to construct a neural network capable of solving FizzBuzz Lite. Posing the problem as a multi-class problem:
 
 ```
  0 0
@@ -507,6 +507,15 @@ We end up with a set of filter functions of size 6. Now we generate a new random
 To describe the entire object (including the missing foot) the self-guesser was not able to use 3 or less dimensions. But the compression is achieved in other ways: Given a single row of filter functions, a fitted model, and a random noise generator, a decompressor can now reconstruct the original with high accuracy (while the lossless original point-cloud consisted of 1000+ rows with 3-D points). 
 
 If a particular horse really was missing a foot, the bad generalization performance would describe this as an anomalous and complex part: The self-guesser would use symmetry and order of the object to predict there was a foot inside of the box, so when it is not there, something is anomalous/not right/surprising.
+
+If we test the set of filters found for the horse point-cloud we see that this set is able to describe lion and cat point-clouds: 
+
+This means our self-guessing program can be used "pre-trained" for similar objects, so we know adaptive search could also yield faster solutions.
+
+But how do humans know they are looking at a similar object (4 legs, 1 tail, 1 body, 1 head) so they can apply similar function sets? Do they first project the data with a small library of commonly accurate function sets? Or do they perform a similarity calculation first to see if the data is close to previously seen data? Barring an answer we can do both:
+
+- Keep a small "Procedural Memory" library of diverse filter function sets that are accurate and cheap to compute for a wide variety of data. Try these first, and mutate the most performant ones.
+- Random sample n points from two objects and sum the distances from every point to the nearest point in the other object.
 
 ### 4-D
 
