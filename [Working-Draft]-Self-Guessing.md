@@ -432,17 +432,17 @@ The self-guesser is able to learn FizzBuzz Lite from 15 samples (the first sampl
 If we pose the problem as pure binary, let's call it Fizz-Buzz Byte:
 
 ```
-000000 # 0
-000100 # 1
-001000 # 2
-001101 # 3 fizz 
-010000 # 4 
-010110 # 5 buzz
+00000000 # 0
+00000100 # 1
+00001000 # 2
+00001101 # 3 fizz 
+00010000 # 4 
+00010110 # 5 buzz
 ...
-110001 # 12 fizz
-110100 # 13
-111000 # 14
-111111 # 15 fizz buzz
+00110001 # 12 fizz
+00110100 # 13
+00111000 # 14
+00111111 # 15 fizz buzz
 ```
 The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have "pre-mapped" the data with meaningful multi-scale intervals: `110001` -> `1100 01` -> `12 1`.
 
