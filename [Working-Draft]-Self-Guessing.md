@@ -442,7 +442,7 @@ The self-guesser is able to learn FizzBuzz Lite from 15 samples (the first sampl
 30 2
 ```
 
-If we pose the problem as pure 2-D binary, let's call it Fizz-Buzz Byte:
+If we pose the original problem as pure 2-D binary, let's call it Fizz-Buzz Byte:
 
 ```
 00000000 # 0
@@ -476,6 +476,8 @@ Without knowing this helpful cover a priori, the self-mapper tries to get accura
 ```
 
 This is very easy to solve with the strong self-guesser, because the self-guesser does not have to worry about possibly imputing missing binary counts. It finds `y%3` first (more accurate on this data), then `y%5`.
+
+In fact, the self-guesser is able to predict "fizz buzz" (`11`) with just the 14 "" (`00`), "fizz" (`01`), and "buzz" (`10`) training samples.
 
 If we however turn this problem into 1-D:
 
@@ -539,6 +541,10 @@ But how do humans know they are looking at a similar object (4 legs, 1 tail, 1 b
 
 - Keep a small "Procedural Memory" library of diverse filter function sets that are accurate and cheap to compute for a wide variety of data. Try these first, and mutate the most performant ones.
 - Random sample n points from two objects and sum the distances from every point to the nearest point in the other object.
+
+As a first step we attempt to approximate the amount of computations needed to transform one object into another. Instead of sampling random noise for the negative class (1-class learning), we now search for a set of filter functions that is accurate and compute-friendly in separating 1 point cloud from another:
+
+We find a compression map that uses similar (but ultimately different) set of filter functions: The space and time of computation needed to output one object given another object as input.
 
 ### 4-D
 
