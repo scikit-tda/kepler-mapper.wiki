@@ -461,7 +461,7 @@ The problem becomes much harder to solve with our proof-of-concept self-guesser.
 
 Without knowing this helpful cover a priori, the self-mapper tries to get accurate at (and fails at) describing "binary counting" (since this accounts for the majority of the data) only finding the programs to describe the "fizz" and "buzz" bits when provided with significantly more data (or removing the binary counts completely so the self-guesser can focus):
 
-``
+```
 00
 00
 00
@@ -473,9 +473,16 @@ Without knowing this helpful cover a priori, the self-mapper tries to get accura
 00
 00
 11
-``
+```
 
-This is very easy to solve with the strong self-guesser, because the self-guesser does not have to worry about possibly imputing missing binary counts. It finds `y%3` first (more accurate on this data), then `y%5`. 
+This is very easy to solve with the strong self-guesser, because the self-guesser does not have to worry about possibly imputing missing binary counts. It finds `y%3` first (more accurate on this data), then `y%5`.
+
+If we however turn this problem into 1-D:
+
+```
+000000010010...01000011
+```
+The self-guesser starts to fail again. We lost the meaningful y-axis for solving this problem. Just like filter function set is important, so is the parametrization of the (multi-scale) mapping of the data important. It would be nice if we could automatically find good covers/posing of data too, but like the all program generator, this suffers from a combinatorial explosion (and there are infinitely many ways to multi-scale map real-valued data).
 
 #### Circles
 
