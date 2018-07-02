@@ -214,8 +214,9 @@ Unlike SSC framework's main purpose of predicting variables of interest, our var
 We try to estimate to number of bits needed to self-map an object:
 
 ```
-X → f → X'
+X → {fn} → y -> X'
 ```
+
 
 ### Library of filter functions
 - We manually construct a small library of filter functions with a focus on geometrics and simple vector mathematics.
