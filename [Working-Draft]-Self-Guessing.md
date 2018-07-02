@@ -357,7 +357,7 @@ thus effectively mapping function outputs (f(11001)? = 1) with zero training dat
 
 #### Fizz-Buzz
 
-Like in, inspired by Joel Gruz's parody, we try to construct a neural network capable of solving FizzBuzz lite. Posing the problem as a multi-class problem:
+Like in, inspired by Joel Gruz's parody, we try to construct a neural network capable of solving FizzBuzz Lite. Posing the problem as a multi-class problem:
 
 ```
  0 0
@@ -393,7 +393,7 @@ Like in, inspired by Joel Gruz's parody, we try to construct a neural network ca
 30 ?
 ```
 
-The self-guesser is able to learn FizzBuzz from 15 samples (the first sample is arguably mislabelled).
+The self-guesser is able to learn FizzBuzz Lite from 15 samples (the first sample is arguably mislabelled).
 
 ```
  0 0
@@ -428,6 +428,25 @@ The self-guesser is able to learn FizzBuzz from 15 samples (the first sample is 
 29 0
 30 2
 ```
+
+If we pose the problem as pure binary, let's call it Fizz-Buzz Byte:
+
+```
+000000 # 0
+000100 # 1
+001000 # 2
+001101 # 3 fizz 
+010000 # 4 
+010110 # 5 buzz
+...
+110001 # 12 fizz
+110100 # 13
+111000 # 14
+111111 # 15 fizz buzz
+```
+The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have "pre-mapped" the data with meaningful multi-scale intervals: `110001` -> `1100 01` -> `12 1`.
+
+With knowing this cover, the self-mapper tries to get accurate at describing "binary counting" (since this accounts for the majority of the data) before finding the programs to describe the "fizz" and "buzz" bits.
 
 #### Circles
 
