@@ -158,6 +158,12 @@ Where `κ` and `α` are modifiers for trading off "cost of complexity" or "cost 
 
 Cost of complexity can be computed information-theoretically by looking at the program length of the model and adding the execution times. Cost of error can be established through a local evaluation.
 
+We can now calculate the average bits needed to map a from dynamic state of the higher dimensional system to a variable of interest
+
+```
+x0 → y0 → yt → ω′t
+```
+
 ### Ensemble Learning
 
 #### Bagging
@@ -204,6 +210,12 @@ Instead of fitting a single map from input to output, apply multiple (higher-lev
 Inspired by the State Space Compression (SSC) framework, we gather a set of filter functions, that, when combined, generalizes to the inverse image with as high accuracy as possible, while minimizing the computational cost of doing so.
 
 Unlike SSC framework's main purpose of predicting variables of interest, our variables of interest are the original data points. We also ignore any temporal dynamics that makes the SSC framework so powerful.
+
+We try to estimate to number of bits needed to self-map an object:
+
+```
+X → f → X'
+```
 
 ### Library of filter functions
 - We manually construct a small library of filter functions with a focus on geometrics and simple vector mathematics.
