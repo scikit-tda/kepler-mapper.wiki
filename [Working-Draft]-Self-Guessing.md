@@ -214,9 +214,20 @@ Unlike SSC framework's main purpose of predicting variables of interest, our var
 We try to estimate to number of bits needed to self-map an object:
 
 ```
-X → {fn} → y -> X'
+X → {f(X)n} → y -> X'
 ```
 
+Where `{f(X)n}` is a set of filter functions that is optimized by minimizing the cost function `K`:
+
+```
+K = cC + aA
+```
+Where `c`, `a` are modifiers to weigh Complexity and Accuracy and Complexity is calculated by:
+
+```
+C = pP + rR + dD
+```
+Where `p`, `r`, and `d` are modifiers to weight Program Length, Runtime, and Dimensionality (the number of filter functions in the set). The `d` modifier is set to small, to act as a tie-breaker and prefer a lower dimensionality when all other factors are equal.
 
 ### Library of filter functions
 - We manually construct a small library of filter functions with a focus on geometrics and simple vector mathematics.
@@ -226,6 +237,8 @@ X → {fn} → y -> X'
   - A wide range of distance metrics and the possibility to turn the data into a distance matrix.
   - All unsupervised dimensionality reduction algorithms supporting the Scikit-learn [n] API, such as neural gas [n], UMAP [n], or t-SNE [n].  
   - All supervised algorithms supporting the Scikit-learn [n] API, such as XGBoost [n], Keras [n], or KNN [n].
+
+We then apply greedy forwards selection from [n] to create a set of filter functions that minimizes our cost function `K`.
 
 ### Self-Mapping
 For every filter function, we project the data with it. We then cover the projection with (possibly overlapping) intervals. We use the projection outside the interval as features and try to predict the inverse image/original data inside the interval with a self-supervised classifier (using real points as the positive class, and random points as the negative class).
