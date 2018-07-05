@@ -457,7 +457,7 @@ If we pose the original problem as pure 2-D binary, let's call it Fizz-Buzz Byte
 00111000 # 14
 00111111 # 15 fizz buzz
 ```
-The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have "pre-mapped" the data with meaningful multi-scale intervals: `110001` -> `1100 01` -> `12 1`.
+The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have "pre-mapped" the data with meaningful multi-scale intervals and functions: `110001` -> `1100 01` -> `bin_to_dec(1100) label_encoder(01)` -> `12 1`.
 
 Without knowing this helpful cover a priori, the self-mapper tries to get accurate at (and fails at) describing "binary counting" (since this accounts for the majority of the data) only finding the programs to describe the "fizz" and "buzz" bits when provided with significantly more data (or removing the binary counts completely so the self-guesser can focus):
 
@@ -484,7 +484,7 @@ If we however turn this problem into 1-D:
 ```
 000000010010...01000011
 ```
-The self-guesser starts to fail again. We lost the meaningful y-axis for solving this problem. Just like filter function set is important, so is the parametrization of the (multi-scale) mapping of the data important. It would be nice if we could automatically find good covers/posing of data too, but like the all program generator, this suffers from a combinatorial explosion (and there are infinitely many ways to multi-scale map real-valued data).
+The self-guesser starts to fail again. We lost the meaningful y-axis for solving this problem. Just like filter function set is important, so is the parametrization of the (multi-scale) mapping of the data important. It would be nice if we could automatically find good covers/posing of data too, but like the all program generator, this suffers from a combinatorial explosion (and there are infinitely many ways to multi-scale map real-valued data, proof of which is too large to fit in the margin).
 
 #### Circles
 
