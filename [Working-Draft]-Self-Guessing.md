@@ -457,7 +457,7 @@ If we pose the original problem as pure 2-D binary, let's call it Fizz-Buzz Byte
 00111000 # 14
 00111111 # 15 fizz buzz
 ```
-The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have "pre-mapped" the data with meaningful multi-scale intervals and functions: 
+The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have manually "pre-mapped" the data with meaningful multi-scale intervals and functions: 
 
 ```
 00110001 -> 001100 01 -> bin_to_dec(001100) label_encoder(01) -> 12 1
