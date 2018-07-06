@@ -519,6 +519,12 @@ We self-guess on data where more data is obstructed than is visible:
 
 Showing the potential for data generation.
 
+#### Error detection and correction
+
+We flip 3 pixels from this intricately patterned 200x200 black and white image.
+
+With self-guessing locating (and thus correcting) the anomalous features.
+
 ### 3-D
 
 We remove the foot of a horse-point cloud (Example data via Python Mapper [23]). We find the cheapest most accurate set of filter functions to predict what is "inside the box" ("inside the hypercube"). The orange points fall in the box and are removed, the blue points remain:
