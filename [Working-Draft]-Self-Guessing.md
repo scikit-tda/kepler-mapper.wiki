@@ -457,7 +457,11 @@ If we pose the original problem as pure 2-D binary, let's call it Fizz-Buzz Byte
 00111000 # 14
 00111111 # 15 fizz buzz
 ```
-The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have "pre-mapped" the data with meaningful multi-scale intervals and functions: `110001` -> `1100 01` -> `bin_to_dec(1100) label_encoder(01)` -> `12 1`.
+The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have "pre-mapped" the data with meaningful multi-scale intervals and functions: 
+
+```
+110001 -> 1100 01 -> bin_to_dec(1100) label_encoder(01) -> 12 1
+```
 
 Without knowing this helpful cover a priori, the self-mapper tries to get accurate at (and fails at) describing "binary counting" (since this accounts for the majority of the data) only finding the programs to describe the "fizz" and "buzz" bits when provided with significantly more data (or removing the binary counts completely so the self-guesser can focus):
 
