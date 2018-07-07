@@ -541,7 +541,7 @@ In fact, the self-guesser is able to predict "fizz buzz" (`11`) with just the fi
 0 1
 ```
 
-If we however turn this problem into 1-D:
+If we however unravel this problem into 1-D:
 
 ```
 0 0 0 0 0 1 0 0 1 0 0 1 0 0 0 0 0 1 1 0 0 0 0 1 0 0 0 0 ? ? ? ? ? ? ? ? ? ? ? ? ?
@@ -549,6 +549,38 @@ If we however turn this problem into 1-D:
 0 0 0 0 0 1 0 0 1 0 0 1 0 0 0 0 0 1 1 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0
 ```
 The self-guesser starts to fail again. We lost the meaningful y-axis for solving this problem. Just like filter function set is important, so is the parametrization of the (multi-scale) mapping of the data important. It would be nice if we could automatically find good covers/posing of data too, but like the all program generator, this suffers from a combinatorial explosion (and there are infinitely many ways to multi-scale map real-valued data, proof of which is too large to fit in the margin).
+
+Only when we add the fizz buzz bits `11` the self-guesser finds the pattern again:
+
+```
+0 0 0 0 0 1 0 0 1 0 0 1 0 0 0 0 0 1 1 0 0 0 0 1 0 0 0 0 1 1 ? ? ? ? ? ? ? ? ? ? ? ?
+
+0 0 0 0 0 1 0 0 1 0 0 1 0 0 0 0 0 1 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0 0 1 0 0 1 0 0 1
+
+=
+
+0 0 
+0 0 
+0 1 
+0 0 
+1 0 
+0 1 
+0 0 
+0 0 
+0 1 
+1 0 
+0 0 
+0 1 
+0 0 
+0 0 
+1 1 
+0 0 
+0 0 
+0 1 
+0 0 
+1 0 
+0 1
+```
 
 #### Circles
 
