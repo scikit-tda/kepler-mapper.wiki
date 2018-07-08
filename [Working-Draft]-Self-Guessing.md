@@ -147,6 +147,8 @@ Schmidhuber's student at the time, Marco Wiering, came up with the idea of order
 #### Coarse-Graining
 Coarse-graining lossy compresses a space or dataset. Images can be thresholded, quantized, or segmented.
 
+![A sea star thresholded, quantized, segmented from the sea bed](https://i.imgur.com/wP7PJ6m.png)
+
 The above image shows A) Sea star thresholded B) Sea star quantized to 9x9 C) Sea star segmented from the sea bed below.
 
 #### State-Space Compression Framework
