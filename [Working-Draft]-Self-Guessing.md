@@ -21,7 +21,7 @@ We first place our algorithm in the context of existing research. We then descri
 
 ### Algoritmic Information Theory
 
-*Algoritmic Information Theory is the result of putting Shannon's information theory and Turing's computability theory into a cocktail shaker and shaking vigorously. The basic idea is to measure the complexity of an object by the size in bits of the smallest program for computing it* — Gregory Chaitin, Centre for Discrete Mathematics and Theoretical Computer Science [10](#references)
+*Algoritmic Information Theory is the result of putting Shannon's information theory and Turing's computability theory into a cocktail shaker and shaking vigorously. The basic idea is to measure the complexity of an object by the size in bits of the smallest program for computing it* — Gregory Chaitin, Centre for Discrete Mathematics and Theoretical Computer Science [[10](#references)]
 
 #### Computation
 
@@ -705,3 +705,4 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 
 [9] Patrick Winston: [Learning structural descriptions from examples](https://dspace.mit.edu/handle/1721.1/13800) (1970)
 
+[10] [Centre for Discrete Mathematics and Theoretical Computer Science of the University of Auckland, New Zealand](https://www.cs.auckland.ac.nz/research/groups/CDMTCS/)
