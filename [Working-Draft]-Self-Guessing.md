@@ -701,7 +701,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 
 [7] John McCarthy: [Programs with Common Sense](http://www-formal.stanford.edu/jmc/mcc59/mcc59.html) (1959)
 
-[8] Marvin Minksy: [Steps toward Artificial Intelligence](https://ieeexplore.ieee.org/document/4066245/) (1961)
+[8] Marvin Minksy: [Steps towards Artificial Intelligence](https://ieeexplore.ieee.org/document/4066245/) (1961)
 
 [9] Patrick Winston: [Learning structural descriptions from examples](https://dspace.mit.edu/handle/1721.1/13800) (1970)
 
