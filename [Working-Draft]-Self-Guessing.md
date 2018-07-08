@@ -25,11 +25,11 @@ We first place our algorithm in the context of existing research. We then descri
 
 #### Computation
 
-Computation can be done with a Turing machine on a binary input string. Anything that a human can calculate, can be computed with a Turing machine. [1] All objects, like DNA, 3D point clouds, prime numbers, documents, agents, populations, and universes have a (possibly course-grained) binary string representation. [2] The counting argument tells us that the majority of strings can not be compressed, yet most objects that we care about have some ordered regularities: They can be compressed. [3] 
+Computation can be done with a Turing machine on a binary input string. Anything that a human can calculate, can be computed with a Turing machine. [[11](#references)] All objects, like DNA, 3D point clouds, prime numbers, documents, agents, populations, and universes have a (possibly course-grained) binary string representation. [[12](#references)] The counting argument tells us that the majority of strings can not be compressed, yet most objects that we care about have some ordered regularities: They can be compressed. [[13](#references)] 
 
 #### Compression
 
-Compression is related to understanding and prediction: [4] 
+Compression is related to understanding and prediction: [[14](#references)] 
 
 - One needs to understand a sentence to perform tasks like imputing missing words [n], or accurately predicting the next character [n]. 
 - Compressors such as DjVu [n] use character recognition to segment text from noise or background imagery, and as a result get higher compression rates on scanned documents and brochures.
@@ -683,26 +683,34 @@ Barring the possibility of exhaustively generating every possible filter functio
 
 ## References
 
-[1] David Wolpert: [The Mathematics Of Generalization (Santa Fe Institute Series)](http://www.complex-systems.com/abstracts/v04_i02_a04/) (1990)
-
-[2] Vincent Kruger: Blue Sea Star by Vincent Kruger, CC0, Edited from original [WikiMedia Commons](https://commons.wikimedia.org/) (2015)
-
+[1] David Wolpert: [The Mathematics Of Generalization (Santa Fe Institute Series)](http://www.complex-systems.com/abstracts/v04_i02_a04/) (1990)<br>
+[2] Vincent Kruger: Blue Sea Star by Vincent Kruger, CC0, Edited from original [WikiMedia Commons](https://commons.wikimedia.org/) (2015)<br>
 [3] Guilin Liu, Fitsum A. Reda, Kevin J. Shih, Ting-Chun Wang, Andrew Tao, Bryan Catanzaro: 
-[Image Inpainting for Irregular Holes Using Partial Convolutions](https://arxiv.org/abs/1804.07723)
-
+[Image Inpainting for Irregular Holes Using Partial Convolutions](https://arxiv.org/abs/1804.07723)<br>
 [4] S. M. Ali Eslami, Danilo J. Rezende, Frederic Besse, Fabio Viola, Ari S. Morcos, Marta
 Garnelo, Avraham Ruderman, Andrei A. Rusu, Ivo Danihelka, Karol Gregor, David P. Reichert,
 Lars Buesing, Theophane Weber, Oriol Vinyals, Dan Rosenbaum, Neil Rabinowitz, Helen King,
-Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis: [Neural scene representation and rendering](https://deepmind.com/blog/neural-scene-representation-and-rendering/) (2018)
-
-[5] Pieter Abbeel: CS 287: Advanced Robotics, Fall 2012 [Inverse Reinforcement Learning](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/inverseRL.pdf) (2012)
-
-[6] Noam Brown, Tuomas Sandholm: [Safe and Nested Subgame Solving for Imperfect-Information Games](https://arxiv.org/abs/1705.02955) (2017)
-
-[7] John McCarthy: [Programs with Common Sense](http://www-formal.stanford.edu/jmc/mcc59/mcc59.html) (1959)
-
-[8] Marvin Minksy: [Steps towards Artificial Intelligence](https://ieeexplore.ieee.org/document/4066245/) (1961)
-
-[9] Patrick Winston: [Learning structural descriptions from examples](https://dspace.mit.edu/handle/1721.1/13800) (1970)
-
-[10] [Centre for Discrete Mathematics and Theoretical Computer Science of the University of Auckland, New Zealand](https://www.cs.auckland.ac.nz/research/groups/CDMTCS/)
+Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis: [Neural scene representation and rendering](https://deepmind.com/blog/neural-scene-representation-and-rendering/) (2018)<br>
+[5] Pieter Abbeel: CS 287: Advanced Robotics, Fall 2012 [Inverse Reinforcement Learning](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/inverseRL.pdf) (2012)<br>
+[6] Noam Brown, Tuomas Sandholm: [Safe and Nested Subgame Solving for Imperfect-Information Games](https://arxiv.org/abs/1705.02955) (2017)<br>
+[7] John McCarthy: [Programs with Common Sense](http://www-formal.stanford.edu/jmc/mcc59/mcc59.html) (1959)<br>
+[8] Marvin Minksy: [Steps towards Artificial Intelligence](https://ieeexplore.ieee.org/document/4066245/) (1961)<br>
+[9] Patrick Winston: [Learning structural descriptions from examples](https://dspace.mit.edu/handle/1721.1/13800) (1970)<br>
+[10] [Centre for Discrete Mathematics and Theoretical Computer Science of the University of Auckland, New Zealand](https://www.cs.auckland.ac.nz/research/groups/CDMTCS/)<br>
+[11] Turing A., [Systems of Logic Based on Ordinals](https://webspace.princeton.edu/users/jedwards/Turing%20Centennial%202012/Mudd%20Archive%20files/12285_AC100_Turing_1938.pdf) (1938) <br>
+[12] Wheeler J. A.: [Information, Physics, Quantum: The Search for Links](http://cqi.inf.usi.ch/qic/wheeler.pdf) (1989)<br>
+[13] Cilibrasi R., [Statistical Inference Through Data Compression](https://www.illc.uva.nl/Research/Publications/Dissertations/DS-2007-01.text.pdf) (2007)<br>
+[14] Mahoney M., [Data Compression Explained](http://mattmahoney.net/dc/dce.html) (2010) <br>
+[5] Schmidhuber J., [On Learning to Think: Algorithmic Information Theory for Novel Combinations of Reinforcement Learning Controllers and Recurrent Neural World Models](https://arxiv.org/abs/1511.09249) (2015) <br>
+[6] Bowery J. Mahoney M. Hutter M.: [50'000€ Prize for Compressing Human Knowledge](http://prize.hutter1.net/) (2006)<br>
+[7] Li M. Vitanyi P.: [An introduction to Kolmogorov Complexity and its applications](http://www-2.dc.uba.ar/materias/azar/bibliografia/LiVitanyi1997AnIntroductiontoKolmogorov.pdf) (1992)<br>
+[8] Shannon C.: [A Mathematical Theory of Communication](http://math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) (1948)<br>
+[9] Fortnow L. by Gale, A.: [Kolmogorov Complexity](https://people.cs.uchicago.edu/~fortnow/papers/kaikoura.pdf) (2000) <br>
+[10] Bennett C., Gacs P., Li M., Vitanyi P., Zurek W.: [Information Distance](https://arxiv.org/abs/1006.3520) (1993) <br>
+[11] Vitanyi P., Balbach F., Cilibrasi R., Li M.: [Normalized Information Distance](http://homepages.cwi.nl/~paulv/papers/chapter08.pdf) (2008)<br>
+[12] Levenshtein V.: [Binary codes capable of correcting deletions, insertions, and reversals](https://nymity.ch/sybilhunting/pdf/Levenshtein1966a.pdf) (1963)<br>
+[13] Chaitin G., Arslanov A., Calude C.: [Program-size Complexity Computes the Halting Problem](https://researchspace.auckland.ac.nz/bitstream/handle/2292/3517/008HHP.pdf) (1995)<br>
+[14] Chaitin G.: [The Berry Paradox](https://www.cs.auckland.ac.nz/~chaitin/unm2.html) (1995) <br>
+[15] Cilibrasi R., Vitanyi P.: [Clustering by compression](https://arxiv.org/abs/cs/0312044) (2003)<br>
+[16] Cilibrasi R., Vitanyi P.: [Normalized Web Distance and Word Similarity](https://arxiv.org/abs/0905.4039) (2009) <br>
+[17] Cilibrasi R., Vitanyi P.: [The Google Similarity Distance](https://arxiv.org/abs/cs/0412098) (2004) <br>
