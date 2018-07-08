@@ -3,25 +3,25 @@
 HJ van Veen @mlwave
 
 cat/tiger generalization + categorization
-**Self-Guessing [[1](#1-the-mathematics-of-generalization-santa-fe-institute-series-david-wolpert "The Mathematics Of Generalization (Santa Fe Institute Series): David Wolpert")] is requiring a generalizer to be able to reproduce a learning set, given only a part of it. Strong self-guessers, such as humans, are able to do this without any prior knowledge of the learning set. Humans do this by applying a set of mental models to the visible parts of a learning set, see if these patterns generalize well to other visible parts, and when this happens, use these patterns to fill in the obscured part. Combining inspirations from algorithmic information theory, ensemble learning, symbolic AI, deep learning, and the mapper from topological data analysis, we create a strong self-guesser that is capable of extreme generalization on multi-dimensional data: solving many different problems with little or no data and automatic parameter tuning.**
+**Self-Guessing [[1](#references "The Mathematics Of Generalization (Santa Fe Institute Series): David Wolpert")] is requiring a generalizer to be able to reproduce a learning set, given only a part of it. Strong self-guessers, such as humans, are able to do this without any prior knowledge of the learning set. Humans do this by applying a set of mental models to the visible parts of a learning set, see if these patterns generalize well to other visible parts, and when this happens, use these patterns to fill in the obscured part. Combining inspirations from algorithmic information theory, ensemble learning, symbolic AI, deep learning, and the mapper from topological data analysis, we create a strong self-guesser that is capable of extreme generalization on multi-dimensional data: solving many different problems with little or no data and automatic parameter tuning.**
 
 ## Introduction
 
 ![image of sea star with leg partly obscured](https://i.imgur.com/qi21iFL.jpg)
 
-Consider the above image of a sea star which is partly obscured [[2](#2-blue-sea-star-by-vincent-kruger-cc0-edited-from-original-wikimedia-commons)]. Humans are able to quite accurately guess what is beneath the obscured part. They may use 3 different approaches:
+Consider the above image of a sea star which is partly obscured [[2](#references "Blue Sea Star by Vincent Kruger")]. Humans are able to quite accurately guess what is beneath the obscured part. They may use 3 different approaches:
 
 - Prior knowledge. Perhaps you know that Nature is fond of symmetry and this seems to be an organism. Perhaps you know that a sea star has five arms. Perhaps you scanned the internet for popular images and seen this exact image before.
 - Game theory. You could try to infer my reasoning for posting that image. Surely, the author won't try to trick us by putting up the ultra rare sea star with four normal legs and one stump?
 - Self-Guessing. You fit texture and shape models on the visible part of the image to impute the non-visible part.
 
-Humans use a combination of approaches. The first approach state-of-the-art for inpainting is in [n] and for scene extrapolation in [n]. The second approach is studied with inverse reinforcement learning (given my behavior through actions, what is the policy I am optimizing?), like in [n], and incomplete information games [n]. This article is about the third approach, as studied in symbolic AI [n][n][n]. 
+Humans use a combination of approaches. The first approach state-of-the-art for inpainting is in [[3](#references)] and for scene extrapolation in [[4](#references)]. The second approach is studied with inverse reinforcement learning (given my behavior through actions, what is the policy I am optimizing?), like in [[5](#references)], and incomplete information games [[6](#references)]. This article is about the third approach, as studied in symbolic AI [[7](#references)][[8](#references)][[9](#references)]. 
 
 We first place our algorithm in the context of existing research. We then describe our solution and what is different. Experiments are shown for 1-D, 2-D, and 3-D point-cloud data. Finally we discuss the results and future possibilities.
 
 ### Algoritmic Information Theory
 
-*Algoritmic Information Theory is the result of putting Shannon's information theory and Turing's computability theory into a cocktail shaker and shaking vigorously. The basic idea is to measure the complexity of an object by the size in bits of the smallest program for computing it* — Gregory Chaitin, Centre for Discrete Mathematics and Theoretical Computer Science
+*Algoritmic Information Theory is the result of putting Shannon's information theory and Turing's computability theory into a cocktail shaker and shaking vigorously. The basic idea is to measure the complexity of an object by the size in bits of the smallest program for computing it* — Gregory Chaitin, Centre for Discrete Mathematics and Theoretical Computer Science [10](#references)
 
 #### Computation
 
@@ -683,5 +683,5 @@ Barring the possibility of exhaustively generating every possible filter functio
 
 ## References
 
-#### 1 David Wolpert: [The Mathematics Of Generalization (Santa Fe Institute Series)](http://www.complex-systems.com/abstracts/v04_i02_a04/) (1990)
-#### 2 Vincent Kruger: Blue Sea Star by Vincent Kruger, CC0, Edited from original [WikiMedia Commons](https://commons.wikimedia.org/) (2015)
+[1] David Wolpert: [The Mathematics Of Generalization (Santa Fe Institute Series)](http://www.complex-systems.com/abstracts/v04_i02_a04/) (1990)
+[2] Vincent Kruger: Blue Sea Star by Vincent Kruger, CC0, Edited from original [WikiMedia Commons](https://commons.wikimedia.org/) (2015)
