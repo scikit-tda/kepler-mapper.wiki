@@ -31,7 +31,7 @@ Computation can be done with a Turing machine on a binary input string. Anything
 
 Compression is related to understanding and prediction: [[14](#references)] 
 
-- One needs to understand a sentence to perform tasks like imputing missing words [n], or accurately predicting the next character [n]. 
+- One needs to understand a sentence to perform tasks like imputing missing words [[15](#references)], or accurately predicting the next character [[16](#references)]. 
 - Compressors such as DjVu [n] use character recognition to segment text from noise or background imagery, and as a result get higher compression rates on scanned documents and brochures.
 - Optimal compressions of physical reality yielded short elegant predictive programs, such as Newton's law of gravity or computer programs calculating the digits of Pi. [5]
 
@@ -701,7 +701,11 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [12] Wheeler J. A.: [Information, Physics, Quantum: The Search for Links](http://cqi.inf.usi.ch/qic/wheeler.pdf) (1989)<br>
 [13] Cilibrasi R., [Statistical Inference Through Data Compression](https://www.illc.uva.nl/Research/Publications/Dissertations/DS-2007-01.text.pdf) (2007)<br>
 [14] Mahoney M., [Data Compression Explained](http://mattmahoney.net/dc/dce.html) (2010) <br>
-[5] Schmidhuber J., [On Learning to Think: Algorithmic Information Theory for Novel Combinations of Reinforcement Learning Controllers and Recurrent Neural World Models](https://arxiv.org/abs/1511.09249) (2015) <br>
+[15] Ciprian Chelba, Tomas Mikolov, Mike Schuster, Qi Ge, Thorsten Brants, Phillipp Koehn, Tony Robinson: [One Billion Word Benchmark for Measuring Progress in Statistical Language Modeling](https://arxiv.org/abs/1312.3005) (2013)<br>
+[16] Gábor Melis, Chris Dyer, Phil Blunsom: [On the State of the Art of Evaluation in Neural Language Models](https://arxiv.org/abs/1707.05589) (2017)<br>
+[17]  Yann LeCun, Léon Bottou, Patrick Haffner, Paul G. Howard: [DjVu](http://yann.lecun.com/ex/djvu/) (1996)<br>
+[18] Schmidhuber J.: [On Learning to Think: Algorithmic Information Theory for Novel Combinations of Reinforcement Learning Controllers and Recurrent Neural World Models](https://arxiv.org/abs/1511.09249) (2015) <br>
+
 [6] Bowery J. Mahoney M. Hutter M.: [50'000€ Prize for Compressing Human Knowledge](http://prize.hutter1.net/) (2006)<br>
 [7] Li M. Vitanyi P.: [An introduction to Kolmogorov Complexity and its applications](http://www-2.dc.uba.ar/materias/azar/bibliografia/LiVitanyi1997AnIntroductiontoKolmogorov.pdf) (1992)<br>
 [8] Shannon C.: [A Mathematical Theory of Communication](http://math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) (1948)<br>
