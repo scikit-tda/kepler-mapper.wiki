@@ -3,19 +3,19 @@
 HJ van Veen @mlwave
 
 cat/tiger generalization + categorization
-**Self-Guessing (Wolpert, 1990) is requiring a generalizer to be able to reproduce a learning set, given only a part of it. Strong self-guessers, such as humans, are able to do this without any prior knowledge of the learning set. Humans do this by applying a set of mental models to the visible parts of a learning set, see if these patterns generalize well to other visible parts, and when this happens, use these patterns to fill in the obscured part. Combining inspirations from algorithmic information theory, ensemble learning, symbolic AI, deep learning, and the mapper from topological data analysis, we create a strong self-guesser that is capable of extreme generalization on multi-dimensional data: solving many different problems with little or no data and automatic parameter tuning.**
+**Self-Guessing [[1](#1-the-mathematics-of-generalization-santa-fe-institute-series-david-wolpert)] is requiring a generalizer to be able to reproduce a learning set, given only a part of it. Strong self-guessers, such as humans, are able to do this without any prior knowledge of the learning set. Humans do this by applying a set of mental models to the visible parts of a learning set, see if these patterns generalize well to other visible parts, and when this happens, use these patterns to fill in the obscured part. Combining inspirations from algorithmic information theory, ensemble learning, symbolic AI, deep learning, and the mapper from topological data analysis, we create a strong self-guesser that is capable of extreme generalization on multi-dimensional data: solving many different problems with little or no data and automatic parameter tuning.**
 
 ## Introduction
 
 ![image of sea star with leg partly obscured](https://i.imgur.com/qi21iFL.jpg)
 
-Consider the above image of a sea star which is partly obscured [Vincent Kruger]. Humans are able to quite accurately guess what is beneath the obscured part. They may use 3 different approaches:
+Consider the above image of a sea star which is partly obscured [[2](#2-blue-sea-star-by-vincent-kruger-cc0-edited-from-original-wikimedia-commons)]. Humans are able to quite accurately guess what is beneath the obscured part. They may use 3 different approaches:
 
 - Prior knowledge. Perhaps you know that Nature is fond of symmetry and this seems to be an organism. Perhaps you know that a sea star has five arms. Perhaps you scanned the internet for popular images and seen this exact image before.
-- Game theory. You could try to infer my reasoning for posting that image. Surely, the author won't try to trick us by putting up the ultra rare sea star with just four legs?
+- Game theory. You could try to infer my reasoning for posting that image. Surely, the author won't try to trick us by putting up the ultra rare sea star with four normal legs and one stump?
 - Self-Guessing. You fit texture and shape models on the visible part of the image to impute the non-visible part.
 
-Though humans may use a combination of approaches. The first approach state-of-the-art for inpainting is in [n] and for scene extrapolation in [n]. The second approach is studied with inverse reinforcement learning (given my behavior through actions, what is the policy I am optimizing?), like in [n], and incomplete information games [n]. This article is about the third approach, as studied in symbolic AI [n][n][n]. 
+Humans use a combination of approaches. The first approach state-of-the-art for inpainting is in [n] and for scene extrapolation in [n]. The second approach is studied with inverse reinforcement learning (given my behavior through actions, what is the policy I am optimizing?), like in [n], and incomplete information games [n]. This article is about the third approach, as studied in symbolic AI [n][n][n]. 
 
 We first place our algorithm in the context of existing research. We then describe our solution and what is different. Experiments are shown for 1-D, 2-D, and 3-D point-cloud data. Finally we discuss the results and future possibilities.
 
@@ -680,3 +680,8 @@ Barring the possibility of exhaustively generating every possible filter functio
 - Adding complete (Bayesian, Compression, Neural Network, Unsupervised/Auto-encoder) models as filter functions to allow for mapping on data more complex than binary/point-cloud.
 - Appreciating that a filter function itself can also be composed of other, more simpler, (possibly stacked) filter functions which could be found through meta-learning: pop-push should not be generated for lists of a particular size, but generalize to lists of any size.
 - Mapping temporal data.
+
+## References
+
+#### 1 [The Mathematics Of Generalization (Santa Fe Institute Series): David Wolpert](http://www.complex-systems.com/abstracts/v04_i02_a04/)
+#### 2 Blue Sea Star by Vincent Kruger, CC0, Edited from original [WikiMedia Commons](https://commons.wikimedia.org/wiki/File:Variable_bushy_feather_star.jpg).
