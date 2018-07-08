@@ -15,7 +15,7 @@ Consider the above image of a sea star which is partly obscured [Vincent Kruger]
 - Game theory. You could try to infer my reasoning for posting that image. Surely, the author won't try to trick us by putting up the ultra rare sea star with just four legs?
 - Self-Guessing. You fit texture and shape models on the visible part of the image to impute the non-visible part.
 
-Though humans may use a combination of approaches. The first approach state-of-the-art for inpainting is in [n] and for scene extrapolation in [n]. The second approach is studied with inverse reinforcement learning (given my behavior through actions, what is the policy I am optimizing?), like in [n]. This article is about the third approach, as studied in symbolic AI [n][n][n]. 
+Though humans may use a combination of approaches. The first approach state-of-the-art for inpainting is in [n] and for scene extrapolation in [n]. The second approach is studied with inverse reinforcement learning (given my behavior through actions, what is the policy I am optimizing?), like in [n], and incomplete information games [n]. This article is about the third approach, as studied in symbolic AI [n][n][n]. 
 
 We first place our algorithm in the context of existing research. We then describe our solution and what is different. Experiments are shown for 1-D, 2-D, and 3-D point-cloud data. Finally we discuss the results and future possibilities.
 
@@ -650,7 +650,7 @@ But how do humans know they are looking at a similar object (4 legs, 1 tail, 1 b
 
 As a first step we attempt to approximate the amount of computations needed to transform one object into another. Instead of sampling random noise for the negative class (1-class learning), we now search for a set of filter functions that is accurate and compute-friendly in separating 1 point cloud from another:
 
-We find a compression map that uses similar (but ultimately different) set of filter functions: The space and time of computation needed to output one object given another object as input.
+We find a compression map that uses similar (but ultimately different) set of filter functions: The space and time of computation needed by the approximated shortest program, to output one object given another object as input.
 
 ### 4-D
 
