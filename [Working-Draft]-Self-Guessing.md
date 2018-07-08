@@ -54,9 +54,9 @@ Kolmogorov Complexity tells us something about how complex a string is. Compare 
 
 11010110111111011011100001011011
 ```
-The first string is easy to describe with a short program called a Run-Length Encoder: `"10"*16`. The second string is seemingly more complex. However, you can not calculate the shortest program for all strings. A string could have a shorter description you just haven't found yet (for instance `"The first 1000 digits after the first 58533 decimals of Pi"`).
+The first string is easy to describe with a short program called a Run-Length Encoder: `"10"*16`. The second string is seemingly more complex. However, you can not calculate the shortest program for all strings. [[27](#references)] A string could always have a shorter description you just haven't found yet (for instance `"The first 1000 digits after the first 58533 decimals of Pi"`).
 
-There are fundamental proofs that deal with this uncomputability, but, suffice to say, practically: if it was possible to calculate this shortest program, one could also crack all encrypted communication, files, and digital money in the world by _calculating_ a short decryption key (instead of aeons of _brute-forcing_).
+There are fundamental proofs that deal with this uncomputability, but, suffice to say, practically: if it was possible to calculate this shortest program, one could also crack all encrypted communication, files, and digital money in the world by _calculating_ a short decryption key (instead of aeons of _brute-forcing_). [[14](#references)]
 
 Let us assume `kolmogorov_complexity(x)` does exists. We can prove that such a reality leads to a contradiction:
 
@@ -72,7 +72,7 @@ def all_program_generator():
         return program
 ```
 
-The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (if not, this size can be adjusted until it is). And so the shortest program length we have found actually has an even shorter description: generate_complexity(), which is a contradiction, much like the Berry Paradox: "The1 smallest2 positive3 integer4 not5 definable6 in7 under8 twelve9 words10".
+The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (if not, this size can be adjusted until it is). And so the shortest program length we have found actually has an even shorter description: generate_complexity(), which is a contradiction, much like the Berry Paradox: "The1 smallest2 positive3 integer4 not5 definable6 in7 under8 twelve9 words10". [[28](#references)]
 
 #### Approximation through compression
 
@@ -709,13 +709,12 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [20] Li M. Vitanyi P.: [An introduction to Kolmogorov Complexity and its applications](http://www-2.dc.uba.ar/materias/azar/bibliografia/LiVitanyi1997AnIntroductiontoKolmogorov.pdf) (1992)<br>
 [21] Shannon C.: [A Mathematical Theory of Communication](http://math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) (1948)<br>
 [22] Fortnow L. by Gale, A.: [Kolmogorov Complexity](https://people.cs.uchicago.edu/~fortnow/papers/kaikoura.pdf) (2000) <br>
-[23] A. N. Kolmogorov and V. A. Uspenskii: [Algorithms and Randomness](https://epubs.siam.org/doi/10.1137/1132060) (1987)
-
+[23] A. N. Kolmogorov and V. A. Uspenskii: [Algorithms and Randomness](https://epubs.siam.org/doi/10.1137/1132060) (1987)<br>
 [24] Bennett C., Gacs P., Li M., Vitanyi P., Zurek W.: [Information Distance](https://arxiv.org/abs/1006.3520) (1993) <br>
 [25] Vitanyi P., Balbach F., Cilibrasi R., Li M.: [Normalized Information Distance](http://homepages.cwi.nl/~paulv/papers/chapter08.pdf) (2008)<br>
 [26] Levenshtein V.: [Binary codes capable of correcting deletions, insertions, and reversals](https://nymity.ch/sybilhunting/pdf/Levenshtein1966a.pdf) (1963)<br>
-[13] Chaitin G., Arslanov A., Calude C.: [Program-size Complexity Computes the Halting Problem](https://researchspace.auckland.ac.nz/bitstream/handle/2292/3517/008HHP.pdf) (1995)<br>
-[14] Chaitin G.: [The Berry Paradox](https://www.cs.auckland.ac.nz/~chaitin/unm2.html) (1995) <br>
-[15] Cilibrasi R., Vitanyi P.: [Clustering by compression](https://arxiv.org/abs/cs/0312044) (2003)<br>
-[16] Cilibrasi R., Vitanyi P.: [Normalized Web Distance and Word Similarity](https://arxiv.org/abs/0905.4039) (2009) <br>
-[17] Cilibrasi R., Vitanyi P.: [The Google Similarity Distance](https://arxiv.org/abs/cs/0412098) (2004) <br>
+[27] Chaitin G., Arslanov A., Calude C.: [Program-size Complexity Computes the Halting Problem](https://researchspace.auckland.ac.nz/bitstream/handle/2292/3517/008HHP.pdf) (1995)<br>
+[28] Chaitin G.: [The Berry Paradox](https://www.cs.auckland.ac.nz/~chaitin/unm2.html) (1995) <br>
+[29] Cilibrasi R., Vitanyi P.: [Clustering by compression](https://arxiv.org/abs/cs/0312044) (2003)<br>
+[30] Cilibrasi R., Vitanyi P.: [Normalized Web Distance and Word Similarity](https://arxiv.org/abs/0905.4039) (2009) <br>
+[31] Cilibrasi R., Vitanyi P.: [The Google Similarity Distance](https://arxiv.org/abs/cs/0412098) (2004) <br>
