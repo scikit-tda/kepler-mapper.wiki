@@ -683,5 +683,5 @@ Barring the possibility of exhaustively generating every possible filter functio
 
 ## References
 
-#### 1 [The Mathematics Of Generalization (Santa Fe Institute Series): David Wolpert](http://www.complex-systems.com/abstracts/v04_i02_a04/)
-#### 2 Blue Sea Star by Vincent Kruger, CC0, Edited from original [WikiMedia Commons](https://commons.wikimedia.org/wiki/File:Variable_bushy_feather_star.jpg).
+#### 1 David Wolpert: [The Mathematics Of Generalization (Santa Fe Institute Series)](http://www.complex-systems.com/abstracts/v04_i02_a04/) (1990)
+#### 2 Vincent Kruger: Blue Sea Star by Vincent Kruger, CC0, Edited from original [WikiMedia Commons](https://commons.wikimedia.org/) (2015)
