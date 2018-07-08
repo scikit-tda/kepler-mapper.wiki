@@ -15,7 +15,7 @@ Consider the above image of a sea star which is partly obscured [[2](#references
 - Game theory. You could try to infer my reasoning for posting that image. Surely, the author won't try to trick us by putting up the ultra rare sea star with four normal legs and one stump?
 - Self-Guessing. You fit texture and shape models on the visible part of the image to impute the non-visible part.
 
-Humans use a combination of approaches. The first approach state-of-the-art for inpainting is in [[3](#references)] and for scene interpretation in [[4](#references)]. The second approach is studied with inverse reinforcement learning (given my behavior through actions, what is the policy I am optimizing?), a recent overview is given in [[5](#references)], and incomplete information games [[6](#references)]. This article is about the third approach, as studied in symbolic AI [[7](#references)][[8](#references)][[9](#references)]. 
+Humans use a combination of approaches. The first approach state-of-the-art for inpainting is in [[3](#references)] and for scene interpretation in [[4](#references)]. The second approach is studied with inverse reinforcement learning (given my behavior through actions, what is the policy I am optimizing?), a recent overview is given in [[5](#references)], and incomplete information games [[6](#references)]. This article is about the third approach, as studied in classic AI [[7](#references)][[8](#references)][[9](#references)]. 
 
 We first place our algorithm in the context of existing research. We then describe our solution and what is different. Experiments are shown for 1-D, 2-D, and 3-D point-cloud data. Finally we discuss the results and future possibilities.
 
@@ -698,3 +698,10 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [5] Pieter Abbeel: CS 287: Advanced Robotics, Fall 2012 [Inverse Reinforcement Learning](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa12/slides/inverseRL.pdf) (2012)
 
 [6] Noam Brown, Tuomas Sandholm: [Safe and Nested Subgame Solving for Imperfect-Information Games](https://arxiv.org/abs/1705.02955) (2017)
+
+[7] John McCarthy: [Programs with Common Sense](http://www-formal.stanford.edu/jmc/mcc59/mcc59.html) (1959)
+
+[8] Marvin Minksy: [Steps toward Artificial Intelligence](https://ieeexplore.ieee.org/document/4066245/) (1961)
+
+[9] Patrick Winston: [Learning structural descriptions from examples](https://dspace.mit.edu/handle/1721.1/13800) (1970)
+
