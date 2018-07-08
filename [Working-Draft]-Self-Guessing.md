@@ -32,18 +32,18 @@ Computation can be done with a Turing machine on a binary input string. Anything
 Compression is related to understanding and prediction: [[14](#references)] 
 
 - One needs to understand a sentence to perform tasks like imputing missing words [[15](#references)], or accurately predicting the next character [[16](#references)]. 
-- Compressors such as DjVu [n] use character recognition to segment text from noise or background imagery, and as a result get higher compression rates on scanned documents and brochures.
-- Optimal compressions of physical reality yielded short elegant predictive programs, such as Newton's law of gravity or computer programs calculating the digits of Pi. [5]
+- Special-purpose compressors, such as DjVu [[17](#references)], use character recognition to segment text from noise or background imagery, and as a result get higher compression rates on scanned documents and brochures.
+- Optimal compressions of physical reality yielded short elegant predictive programs, such as Newton's law of gravity or computer programs calculating the digits of Pi. [[18](#references)]
 
-Compression can be measured by looking at compression ratio's. [6] The more regularities (predictable patterns, laws) the compressor has found in the data, the higher the compression ratio. The absolute shortest program to produce a string gets the highest possible compression ratio.
+Compression can be measured by looking at compression ratio's. [[19](#references)] The more regularities (predictable patterns, laws) the compressor has found in the data, the higher the compression ratio. The absolute shortest program to produce a string gets the highest possible compression ratio.
 
 #### Kolmogorov Complexity
 
-The Kolmogorov Complexity of a string is the length in bits of the shortest program to produce that string. [7] The more information (unpredictable randomness) a string has, the longer this shortest program has to be. [8] A string is Kolmogorov Random if the shortest program to produce it is not smaller than that string itself: There is no more compression possible, there are no patterns or predictable regularities left to be found.
+The Kolmogorov Complexity of a string is the length in bits of the shortest program to produce that string. [[20](#references)] The more information (unpredictable randomness) a string has, the longer this shortest program has to be. [[21](#references)] A string is Kolmogorov Random if the shortest program to produce it is not smaller than that string itself: There is no more compression possible, there are no patterns or predictable regularities left to be found. [[22](#references)] [[23](#references)]
 
 #### Information Distance
 
-The Information Distance between two strings is the length (in bits) of the shortest program that transforms one string into another string [10]. This makes it a universal distance measure for objects of all kinds. We apply normalization to take into account the different lengths of the two strings under comparison. [11] The longer the length of the shortest program, the more different two strings are: many computations are needed for the transformation. [12]
+The Information Distance between two strings is the length (in bits) of the shortest program that transforms one string into another string [[24](#references)]. This makes it a universal distance measure for objects of all kinds. We apply normalization to take into account the different lengths of the two strings under comparison. [[25](#references)] The longer the length of the shortest program, the more different two strings are: many computations are needed for the transformation. [[26](#references)]
 
 #### Uncomputability
 
@@ -705,14 +705,15 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [16] Gábor Melis, Chris Dyer, Phil Blunsom: [On the State of the Art of Evaluation in Neural Language Models](https://arxiv.org/abs/1707.05589) (2017)<br>
 [17]  Yann LeCun, Léon Bottou, Patrick Haffner, Paul G. Howard: [DjVu](http://yann.lecun.com/ex/djvu/) (1996)<br>
 [18] Schmidhuber J.: [On Learning to Think: Algorithmic Information Theory for Novel Combinations of Reinforcement Learning Controllers and Recurrent Neural World Models](https://arxiv.org/abs/1511.09249) (2015) <br>
+[19] Bowery J. Mahoney M. Hutter M.: [50'000€ Prize for Compressing Human Knowledge](http://prize.hutter1.net/) (2006)<br>
+[20] Li M. Vitanyi P.: [An introduction to Kolmogorov Complexity and its applications](http://www-2.dc.uba.ar/materias/azar/bibliografia/LiVitanyi1997AnIntroductiontoKolmogorov.pdf) (1992)<br>
+[21] Shannon C.: [A Mathematical Theory of Communication](http://math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) (1948)<br>
+[22] Fortnow L. by Gale, A.: [Kolmogorov Complexity](https://people.cs.uchicago.edu/~fortnow/papers/kaikoura.pdf) (2000) <br>
+[23] A. N. Kolmogorov and V. A. Uspenskii: [Algorithms and Randomness](https://epubs.siam.org/doi/10.1137/1132060) (1987)
 
-[6] Bowery J. Mahoney M. Hutter M.: [50'000€ Prize for Compressing Human Knowledge](http://prize.hutter1.net/) (2006)<br>
-[7] Li M. Vitanyi P.: [An introduction to Kolmogorov Complexity and its applications](http://www-2.dc.uba.ar/materias/azar/bibliografia/LiVitanyi1997AnIntroductiontoKolmogorov.pdf) (1992)<br>
-[8] Shannon C.: [A Mathematical Theory of Communication](http://math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) (1948)<br>
-[9] Fortnow L. by Gale, A.: [Kolmogorov Complexity](https://people.cs.uchicago.edu/~fortnow/papers/kaikoura.pdf) (2000) <br>
-[10] Bennett C., Gacs P., Li M., Vitanyi P., Zurek W.: [Information Distance](https://arxiv.org/abs/1006.3520) (1993) <br>
-[11] Vitanyi P., Balbach F., Cilibrasi R., Li M.: [Normalized Information Distance](http://homepages.cwi.nl/~paulv/papers/chapter08.pdf) (2008)<br>
-[12] Levenshtein V.: [Binary codes capable of correcting deletions, insertions, and reversals](https://nymity.ch/sybilhunting/pdf/Levenshtein1966a.pdf) (1963)<br>
+[24] Bennett C., Gacs P., Li M., Vitanyi P., Zurek W.: [Information Distance](https://arxiv.org/abs/1006.3520) (1993) <br>
+[25] Vitanyi P., Balbach F., Cilibrasi R., Li M.: [Normalized Information Distance](http://homepages.cwi.nl/~paulv/papers/chapter08.pdf) (2008)<br>
+[26] Levenshtein V.: [Binary codes capable of correcting deletions, insertions, and reversals](https://nymity.ch/sybilhunting/pdf/Levenshtein1966a.pdf) (1963)<br>
 [13] Chaitin G., Arslanov A., Calude C.: [Program-size Complexity Computes the Halting Problem](https://researchspace.auckland.ac.nz/bitstream/handle/2292/3517/008HHP.pdf) (1995)<br>
 [14] Chaitin G.: [The Berry Paradox](https://www.cs.auckland.ac.nz/~chaitin/unm2.html) (1995) <br>
 [15] Cilibrasi R., Vitanyi P.: [Clustering by compression](https://arxiv.org/abs/cs/0312044) (2003)<br>
