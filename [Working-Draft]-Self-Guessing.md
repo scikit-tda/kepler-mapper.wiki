@@ -7,7 +7,9 @@ cat/tiger generalization + categorization
 
 ## Introduction
 
-Consider the above image of a sea star which is partly obscured. Humans are able to quite accurately guess what is beneath the obscured part. They may use 3 different approaches:
+![image of sea star with leg partly obscured](https://i.imgur.com/qi21iFL.jpg)
+
+Consider the above image of a sea star which is partly obscured [Vincent Kruger]. Humans are able to quite accurately guess what is beneath the obscured part. They may use 3 different approaches:
 
 - Prior knowledge. Perhaps you know that Nature is fond of symmetry and this seems to be an organism. Perhaps you know that a sea star has five arms. Perhaps you scanned the internet for popular images and seen this exact image before.
 - Game theory. You could try to infer my reasoning for posting that image. Surely, the author won't try to trick us by putting up the ultra rare sea star with just four legs?
