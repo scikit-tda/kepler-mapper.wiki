@@ -185,7 +185,9 @@ x0 → y0 → yt → ω′t
 If perturbing the input data produces different predictions then bagging can help lower the variance. In "bagging predictors" Breiman was the first to show emperically and theoretically that averaging multiple predictors lowers variance and overfit. [[46](#references)]
 
 #### Model selection
-Caruana et al. showed a method to extract every bit of predictive power from a library of models. [[47](#references)] Models are selected in a feed-forward manner, picking the model that improves train evaluation the most. Caruana, and later Kaggle competitors [[48](#references)], showed the effectiveness of this technique for obtaining state-of-the-art, with model libraries growing to thousands of different models. Diversity can be enforced through subsampling the library at each iteration.
+Caruana et al. showed a method to extract every bit of predictive power from a library of models. [[47](#references)] Models are selected in a feed-forward manner, picking the model that improves train evaluation the most. Choice of evaluation metric is free. Caruana, and later Kaggle competitors [[48](#references)], showed the effectiveness of this technique for obtaining state-of-the-art, with model libraries growing to thousands of different models. Diversity can be enforced through subsampling the library at each iteration.
+
+In simplified pseudo-code:
 
 ### Topological Data Analysis
 
@@ -205,11 +207,18 @@ Though not all implementations use the exact same methods, for instance Python M
 
 #### Local Evaluation
 
-In cross-validation one holds out data from a train set, assume that this test set is representative of generalization performance to unseen data
+In cross-validation one: 
+- holds out test data from a train set,
+- assumes that this test set is representative of the train set,
+- get an estimate of generalization performance by evaluating the predictions on the test set
+
+More advanced validation techniques include stratified k-fold validation: The folds are created, such that the distribution of the target in the test set is equal to the distribution of the target in the train set.
 
 #### Stacking
 
-Stacked ensembles work best when member generalizers "span the space". We should combine surface fitters, statistical extrapolators, Turing machine builders, manifold learners, etc. to extract every bit of information available in the learning set.
+Stacking can be seen as cross-validation where you save the predictions on the test folds. These saved predictions are then used by second-stage models as input features.
+
+Stacked ensembles work best when base generalizers "span the space". We should combine surface fitters, statistical extrapolators, Turing machine builders, manifold learners, etc. to extract every bit of information available in the learning set.
 
 Both cross-validation and stacked generalization are lesser forms of self-guessing: Instead of replicating and describing the entire train set, they fit a map from input data to a target.
 
@@ -221,7 +230,7 @@ Extreme Generalization is being able to reason about data through abstraction, a
 
 Instead of fitting a single map from input to output, apply multiple (higher-level) models to "milk" the dataset for all its information.
 
-### Cognitive (Neuro) Science
+### Cognitive Neuroscience
 
 #### Brain as lossy compressor
 
