@@ -656,13 +656,17 @@ But at the cost of increased complexity (higher dimensionality of the filter fun
 
 #### Circles
 
-For the circles dataset we use sampling. We removed the bottom 20% of the data. We then generate random points and have a classifier predict them as `0` (random) or `1` (reality/fits on manifold).
+For the circles dataset we use sampling for the negative class. We removed the bottom 20% of the data. We then generate random points and have a classifier predict them as `0` (random) or `1` (reality/fits on manifold).
 
-Depending on the complexity of the classifier and filter function we can fully reconstruct the original image.
+Depending on the complexity of the classifier and filter function we can fully reconstruct the original image:
+
+![Image of completed circles](https://i.imgur.com/JnQgGGJ.png)
 
 If the classifier is linear or not properly tuned:
 
-We can reconstruct the original Betti numbers and connectivity of the data with a number of filter functions, even if they may very in their accuracy.
+And if the filter function is not such a good fit:
+
+We can reconstruct the original Betti numbers and connectivity of the data by mapping the predictions:
 
 #### Extreme generalization
 
