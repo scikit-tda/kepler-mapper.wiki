@@ -209,7 +209,7 @@ Though not all implementations use the exact same methods, for instance Python M
 
 In cross-validation one: 
 - holds out test data from a train set,
-- assumes that this test set is representative of the train set,
+- assumes that this test set is representative of unseen data,
 - get an estimate of generalization performance by evaluating the predictions on the test set
 
 More advanced validation techniques include stratified k-fold validation: The folds are created, such that the distribution of the target in the test set is equal to the distribution of the target in the train set.
