@@ -217,6 +217,8 @@ Though not all implementations use the exact same methods, for instance Python M
 
 ### Self-Guessing
 
+> Intuitively, self-guessing is the requirement that, using the generalizer in question, the learning set must be self-consistent. If a subset of the learning set is fed to the generalizer, the generalizer must correctly guess the rest of the learning set. [[1](#references)]
+
 #### Local Evaluation
 
 Local evaluation allows one to estimate the generalization power of your model and its parameters. [[62](#references)]
@@ -266,7 +268,7 @@ Humans are not even aware that the procedural task they are performing is learne
 
 ## Solution
 
-We have an idea to employ Mapper and filter functions to act as generalizers in the self-guessing framework.
+We have an idea to employ Mapper and filter functions to act as generalizers in the self-guessing framework to build a model of perception and perceptual reasoning that is close to human cognition.
 
 ### Space Compression
 Inspired by the State Space Compression (SSC) framework, we gather a set of filter functions, that, when combined, generalizes to the inverse image with as high accuracy as possible, while minimizing the computational cost of doing so.
@@ -291,20 +293,78 @@ C = pP + rR + dD
 ```
 Where `p`, `r`, and `d` are modifiers to weight Program Length, Runtime, and Dimensionality (the number of filter functions in the set). The `d` modifier is set to small, to act as a tie-breaker and prefer a lower dimensionality when all other factors are equal.
 
-
-
 ### Library of filter functions
 - We manually construct a small library of filter functions with a focus on geometrics and simple vector mathematics.
 - We also use KeplerMapper's build-in functionality to project data which gives us access to:
   - Subselected columns of the data (z-axis, age)
   - Statistical functions (mean, max, min, std).
   - A wide range of distance metrics and the possibility to turn the data into a distance matrix.
-  - All unsupervised dimensionality reduction algorithms supporting the Scikit-learn [n] API, such as neural gas [n], UMAP [n], or t-SNE [n].  
-  - All supervised algorithms supporting the Scikit-learn [n] API, such as XGBoost [n], Keras [n], or KNN [n].
+  - All unsupervised dimensionality reduction algorithms supporting the Scikit-learn [[71](#references)] API, such as neural gas [[72](#references)], UMAP [[73](#references)], or t-SNE [[74](#references)].  
+  - All supervised algorithms supporting the Scikit-learn [[71](#references)] API, such as XGBoost [[75](#references)], Keras [[76](#references)], or KNN [[77](#references)].
 
-We then apply greedy forwards selection from [n] to create a set of filter functions that minimizes our cost function `K`.
+We then apply greedy forwards selection from [[47](#references)] to create a set of filter functions that minimizes our cost function `K`, with the following changes in pseudo-code:
 
-Our library of filter functions is what we call "Kaggle-complete": Using this library alone allows one to compete and win, since any modern algorithm can easily be ported to (or has been ported to) use the Scikit-Learn API [n].
+```
+For filter_function in sorted_by_previous_success(function_library):
+    Project inverse image with the filter function
+    Use this filter function output as features for a stacker model (entropy-splitting decision tree)
+    Evaluate generalization performance with cost function K using stratified cross-validation
+    Add best scoring filter function to filter function set
+    If evaluation AUC == 100% or max filter function set size reached:
+        return filter function set
+```
+
+A very basic example:
+
+```
+   x
+y [ 0 0 0 0 ]
+  [ 0 0 0 0 ]
+  [ 1 1 1 ? ]
+  [ 0 0 0 ? ]
+
+lenses set = ["distance_x_axis", "distance_y_axis"]
+nr_cubes = 4
+overlap_perc = 0.
+"""
+
+y_train = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0]
+X_train = [[1,1], [1,2], [1,3], [1,4],
+           [2,1], [2,2], [2,3], [2,4],
+           [3,1], [3,2], [3,3], 
+           [4,1], [4,2], [4,3]        ]
+
+X_test = [[3,4], [4,4]]
+y_test = [1, 0]
+
+from sklearn import tree
+model = tree.DecisionTreeClassifier(random_state=0, 
+                                    max_depth=2, 
+                                    criterion="entropy")
+model.fit(X_train, y_train)
+p = model.predict(X_test)
+
+print p
+
+   x
+y [ 0 0 0 0 ]
+  [ 0 0 0 0 ]
+  [ 1 1 1 1 ]
+  [ 0 0 0 0 ]
+
+print model
+
+def tree(distance_x_axis, distance_y_axis):
+  if distance_x_axis <= 2.5:
+    return [[ 8.  0.]]
+  else:  # if distance_x_axis > 2.5
+    if distance_x_axis <= 3.5:
+      return [[ 0.  3.]]
+    else:  # if distance_x_axis > 3.5
+      return [[ 3.  0.]]
+```
+
+Our library of filter functions is what we call "Kaggle-complete": Using this library alone allows one to compete and win in any competition, since any modern algorithm can easily be ported to (or has already been ported to) use the Scikit-Learn API [n].
 
 ### Self-Mapping
 For every filter function, we project the data with it. We then cover the projection with (possibly overlapping) intervals. We use the projection outside the interval as features and try to predict the inverse image/original data inside the interval with a self-supervised classifier (using real points as the positive class, and random points as the negative class).
@@ -838,5 +898,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [66] Anderson J. A.: [After Digital: Computation as Done by Brains and Machines](https://books.google.com/books?id=KwJLDgAAQBAJ&printsec=frontcover&dq=After+Digital:+Computation+as+Done+by+Brains+and+Machines) (2017)<br>
 [67] David Ha, Jürgen Schmidhuber: [World Models](https://arxiv.org/abs/1803.10122) (2018)<br>
 [68] Jay Forrester: [Counterintuitive Behavior of Social Systems](https://ocw.mit.edu/courses/sloan-school-of-management/15-988-system-dynamics-self-study-fall-1998-spring-1999/readings/behavior.pdf) (1971)<br>
-[69] Clark Glymour, Luke Serafin: [Mathematical Metaphysics](http://shelf1.library.cmu.edu/HSS/2015/a1626190.pdf) (2015)
-[70] Hiroko Mochizuki-Kawai: [Neural basis of procedural memory](https://europepmc.org/abstract/med/18646622) (2008)
+[69] Clark Glymour, Luke Serafin: [Mathematical Metaphysics](http://shelf1.library.cmu.edu/HSS/2015/a1626190.pdf) (2015)<br>
+[70] Hiroko Mochizuki-Kawai: [Neural basis of procedural memory](https://europepmc.org/abstract/med/18646622) (2008)<br>
+[71] Pedregosa, F. and Varoquaux, G. and Gramfort, A. and Michel, V. and Thirion, B. and Grisel, O. and Blondel, M. and Prettenhofer, P. and Weiss, R. and Dubourg, V. and Vanderplas, J. and Passos, A. and Cournapeau, D. and Brucher, M. and Perrot, M. and Duchesnay, E.: [Scikit-learn: Machine Learning in Python](http://jmlr.csail.mit.edu/papers/v12/pedregosa11a.html) (2011)
+
