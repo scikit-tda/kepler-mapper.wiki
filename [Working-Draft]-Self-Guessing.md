@@ -43,7 +43,15 @@ The Kolmogorov Complexity of a string is the length in bits of the shortest prog
 
 #### Information Distance
 
-The Information Distance between two strings is the length (in bits) of the shortest program that transforms one string into another string [[24](#references)]. This makes it a universal distance measure for objects of all kinds. We apply normalization to take into account the different lengths of the two strings under comparison. [[25](#references)] The longer the length of the shortest program, the more different two strings are: many computations are needed for the transformation. [[26](#references)]
+The Information Distance between two strings is the length (in bits) of the shortest program that transforms one string into another string [[24](#references)]. This makes it a universal distance measure for objects of all kinds. We apply normalization to take into account the different lengths of the two strings under comparison: [[25](#references)] 
+
+```Python
+      max{K(x|y), K(y|x)}
+NID = -------------------
+      max{K(x), K(y)}
+```
+
+The longer the length of the shortest program, the more different two strings are: many computations are needed for the transformation. [[26](#references)]
 
 #### Uncomputability
 
