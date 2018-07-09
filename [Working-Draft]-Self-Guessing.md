@@ -742,4 +742,5 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [44] Pierre André Chiappori, Ivar Ekeland: [New developments in aggregation economics](https://www.annualreviews.org/doi/10.1146/annurev-economics-072610-104803) (2011)<br>
 [45] David H. Wolpert, Joshua A. Grochow, Eric Libby, Simon DeDeo: [Optimal high-level descriptions of dynamical systems](https://arxiv.org/abs/1409.7403) (2014)<br>
 [46] Leo Breiman: [Bagging Predictors](https://www.stat.berkeley.edu/~breiman/bagging.pdf) (1994)<br>
-[47] Rich Caruana, Alexandru Niculescu-Mizil, Geoff Crew, Alex Ksikes: [Ensemble Selection from Libraries of Models](https://www.cs.cornell.edu/~caruana/ctp/ct.papers/caruana.icml04.icdm06long.pdf) (2004)
+[47] Rich Caruana, Alexandru Niculescu-Mizil, Geoff Crew, Alex Ksikes: [Ensemble Selection from Libraries of Models](https://www.cs.cornell.edu/~caruana/ctp/ct.papers/caruana.icml04.icdm06long.pdf) (2004)<br>
+[48] Marios Michailidis, Mathias Müller, HJ van Veen: [Dato Winners' Interview: 1st place, Mad Professors](http://blog.kaggle.com/2015/12/03/dato-winners-interview-1st-place-mad-professors/) (2015)
