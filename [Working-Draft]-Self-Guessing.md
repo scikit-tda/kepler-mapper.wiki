@@ -158,10 +158,10 @@ Coarse-graining lossy compresses a space or dataset. [[41](#references)] Images 
 
 The above image shows A) Sea star thresholded B) Sea star quantized to 9x9 C) Sea star segmented from the sea bed below. Even though the segmented sea star removes most of the information/uncertainty of the original, it is still the most useful for self-guessing structural missing object parts (to impute textures you'd need another approach).
 
-Coarse-graining is not exclusive to images. Text, tabular data, and even Markov Chains can be compressed too: [[42](#references)] uses hashing to obtain a fixed dimensionality on highly sparse text data, [[43](#references)] quantizes feature columns to speed up the performance on a GPU, and [[43](#references)] compresses nearby nodes in a Markov Chain.
+Coarse-graining is not exclusive to images. Text, tabular data, and even Markov Chains can be compressed too: [[42](#references)] uses hashing to obtain a fixed dimensionality on highly sparse text data, [[43](#references)] quantizes feature columns to speed up the performance on a GPU, and [[44](#references)] compresses nearby nodes in a Markov Chain.
 
 #### State-Space Compression Framework
-In the paper "Optimal high-level descriptions of dynamical systems" the authors introduce the State-Space Compression Framework (SSCF) [n]. They formalize and quantify a purpose of a scientist studying a system: *The need to predict observables of interest concerning the high-dimensional system with as high accuracy as possible, while minimizing the computational cost of doing so*. For instance if the system is the economy of a country, and the observable of interest is the GDP, this frameworks guides the scientist through finding a set of coarser features and a model that best predicts future GDP.
+In the paper "Optimal high-level descriptions of dynamical systems" the authors introduce the State-Space Compression Framework (SSCF) [[45](#references)]. They formalize and quantify a purpose of a scientist studying a system: *The need to predict observables of interest concerning the high-dimensional system with as high accuracy as possible, while minimizing the computational cost of doing so*. For instance if the system is the economy of a country, and the observable of interest is the GDP, this frameworks guides the scientist through finding a set of coarser features and a model that best predicts future GDP.
 
 In the paper, the observables of interest is never the original data itself. A simple implementation of the SSCF may be to minimize the following function, which is a linear combination of generalization performance and computational cost:
 
@@ -182,10 +182,10 @@ x0 → y0 → yt → ω′t
 
 #### Bagging
 
-If perturbing the input data produces different predictions then bagging can help lower the variance. In "bagging predictors" Breiman was the first to show emperically and theoretically that averaging multiple predictors lowers variance and overfit.
+If perturbing the input data produces different predictions then bagging can help lower the variance. In "bagging predictors" Breiman was the first to show emperically and theoretically that averaging multiple predictors lowers variance and overfit. [[46](#references)]
 
 #### Model selection
-Caruana et al. showed a method to extract every bit of predictive power from a library of models. Models are selected in a feed-forward manner, picking the model that improves train evaluation the most. Caruana, and later Kaggle competitors, showed the effectiveness of this technique for obtaining state-of-the-art, with model libraries growing to thausands of different models. Diversity can be enforced through subsampling the libary at each iteration.
+Caruana et al. showed a method to extract every bit of predictive power from a library of models. [[47](#references)] Models are selected in a feed-forward manner, picking the model that improves train evaluation the most. Caruana, and later Kaggle competitors [[48](#references)], showed the effectiveness of this technique for obtaining state-of-the-art, with model libraries growing to thousands of different models. Diversity can be enforced through subsampling the library at each iteration.
 
 ### Topological Data Analysis
 
@@ -739,4 +739,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [41] Simon DeDeo: [Introduction to Renormalization on Complexity Explorer](https://www.complexityexplorer.org/tutorials/67-introduction-to-renormalization) (Retrieved: 2018)<br>
 [42] Kilian Weinberger, Anirban Dasgupta, Josh Attenberg, John Langford, Alex Smola: [Feature Hashing for Large Scale Multitask Learning](https://arxiv.org/abs/0902.2206) (2009)<br>
 [43] Rory Mitchell, Andrey Adinets, Thejaswi Rao, Eibe Frank: [XGBoost: Scalable GPU Accelerated Learning](https://arxiv.org/abs/1806.11248/) (2018)<br>
-[44] Pierre André Chiappori, Ivar Ekeland: [New developments in aggregation economics](https://www.annualreviews.org/doi/10.1146/annurev-economics-072610-104803) (2011)
+[44] Pierre André Chiappori, Ivar Ekeland: [New developments in aggregation economics](https://www.annualreviews.org/doi/10.1146/annurev-economics-072610-104803) (2011)<br>
+[45] David H. Wolpert, Joshua A. Grochow, Eric Libby, Simon DeDeo: [Optimal high-level descriptions of dynamical systems](https://arxiv.org/abs/1409.7403) (2014)<br>
+[46] Leo Breiman: [Bagging Predictors](https://www.stat.berkeley.edu/~breiman/bagging.pdf) (1994)<br>
+[47] Rich Caruana, Alexandru Niculescu-Mizil, Geoff Crew, Alex Ksikes: [Ensemble Selection from Libraries of Models](https://www.cs.cornell.edu/~caruana/ctp/ct.papers/caruana.icml04.icdm06long.pdf) (2004)
