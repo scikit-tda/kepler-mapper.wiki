@@ -232,7 +232,7 @@ More advanced validation techniques include stratified k-fold validation: The fo
 
 Stacking can be seen as cross-validation where you save the predictions on the test folds. These saved predictions are then used by second-stage models as input features. Stacker models can both be linear and non-linear.
 
-Stacked ensembles work best when base generalizers "span the space". We should combine surface fitters, statistical extrapolators, Turing machine builders, manifold learners, etc. to extract every bit of information available in the learning set.
+Stacked ensembles work best when base generalizers "span the space". We should thus combine surface fitters, statistical extrapolators, Turing machine builders, manifold learners, etc. to extract every bit of information available in the learning set.
 
 Both cross-validation and stacked generalization are lesser forms of self-guessing: Instead of replicating and describing the entire train set, they fit a map from input data to a target.
 
