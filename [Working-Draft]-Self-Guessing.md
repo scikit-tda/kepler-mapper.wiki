@@ -732,7 +732,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [34] Schmidhuber: [Discovering solutions with low Kolmogorov complexity and high generalization capability](ftp://ftp.idsia.ch/pub/juergen/icmlkolmogorov.pdf) (1995)<br>
 [35] Marcus Hutter: [The Fastest and Shortest Algorithm for All Well-Defined Problems](http://www.hutter1.net/ai/pfastprg.pdf) (2002)<br>
 [36] Jürgen Schmidhuber: [Algorithmic Theories of Everything](https://arxiv.org/abs/quant-ph/0011122) (2000)<br>
-[37] Matteo Gagliolo: [Universal Search on Scholarpedia](http://www.scholarpedia.org/article/Universal_search) (Retrieved 2018)
-[38] Marcus Hutter: [Universal Algorithmic Intelligence: A mathematical top->down approach](http://www.hutter1.net/ai/aixigentle.htm) (2000)
-[39] [Marco Wiering](http://www.ai.rug.nl/~mwiering/) (Retrieved: 2018)
-[40] Jürgen Schmidhuber, Jieyu Zhao, Marco Wiering: [Shifting Inductive Bias with Success-Story Algorithm, Adaptive Levin Search, and Incremental Self-Improvement](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.723.2345&rep=rep1&type=pdf) (1997)
+[37] Matteo Gagliolo: [Universal Search on Scholarpedia](http://www.scholarpedia.org/article/Universal_search) (Retrieved 2018)<br>
+[38] Marcus Hutter: [Universal Algorithmic Intelligence: A mathematical top->down approach](http://www.hutter1.net/ai/aixigentle.htm) (2000)<br>
+[39] [Marco Wiering](http://www.ai.rug.nl/~mwiering/) (Retrieved: 2018)<br>
+[40] Jürgen Schmidhuber, Jieyu Zhao, Marco Wiering: [Shifting Inductive Bias with Success-Story Algorithm, Adaptive Levin Search, and Incremental Self-Improvement](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.723.2345&rep=rep1&type=pdf) (1997)<br>
