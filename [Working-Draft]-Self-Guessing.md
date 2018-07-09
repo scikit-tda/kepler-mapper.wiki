@@ -189,7 +189,17 @@ Caruana et al. showed a method to extract every bit of predictive power from a l
 
 In simplified pseudo-code:
 
+```
+Start with base ensemble of 3 best models
+For iter in max_iters:
+    For model in model_library:
+        Add model to base ensemble
+        Take an average and evaluate score
+    Update base ensemble with best scoring model
+```
 ### Topological Data Analysis
+
+Topological Data Analysis uses topology to find the meaning in - and the shape of data.
 
 #### Mapper
 
