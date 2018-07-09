@@ -113,7 +113,7 @@ Since compression is computeable we can now apply the concepts of Kolmogorov Com
 10101010101010101010101010101010 1111 # 11
 ```
 
-We can also rewrite the Normalized Information Distance to create the Normalized Compression Distance:
+We can also rewrite the Normalized Information Distance to create the Normalized Compression Distance [[31](#references)]:
 
 ```
       Z(x, y) - min{Z(x), Z(y)}
@@ -725,7 +725,4 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [28] Chaitin G.: [The Berry Paradox](https://www.cs.auckland.ac.nz/~chaitin/unm2.html) (1995) <br>
 [29] Manuel Alfonseca, Manuel Cebrian, Alfonso Ortega: [A simple genetic algorithm for music generation by means of algorithmic information theory](https://ieeexplore.ieee.org/abstract/document/4424858/) (2007)<br>
 [30] Jürgen Schmidhuber: [Learning Complex, Extended Sequences using the Principle of History Compression](ftp://ftp.idsia.ch/pub/juergen/chunker.pdf) (1992)
-
-[29] Cilibrasi R., Vitanyi P.: [Clustering by compression](https://arxiv.org/abs/cs/0312044) (2003)<br>
-[30] Cilibrasi R., Vitanyi P.: [Normalized Web Distance and Word Similarity](https://arxiv.org/abs/0905.4039) (2009) <br>
-[31] Cilibrasi R., Vitanyi P.: [The Google Similarity Distance](https://arxiv.org/abs/cs/0412098) (2004) <br>
+[31] Cilibrasi R., Vitanyi P.: [Clustering by compression](https://arxiv.org/abs/cs/0312044) (2003)<br>
