@@ -52,7 +52,7 @@ Kolmogorov Complexity tells us something about how complex a string is. Compare 
 ```
 10101010101010101010101010101010
 
-11010110111111011011100001011011
+00000100100100000110000100001100 
 ```
 The first string is easy to describe with a short program called a Run-Length Encoder: `"10"*16`. The second string is seemingly more complex. However, you can not calculate the shortest program for all strings. [[27](#references)] A string could always have a shorter description you just haven't found yet (for instance `"The first 1000 digits after the first 58533 decimals of Pi"`).
 
