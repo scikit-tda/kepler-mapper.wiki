@@ -219,6 +219,26 @@ Extreme Generalization is being able to reason about data through abstraction, a
 
 Instead of fitting a single map from input to output, apply multiple (higher-level) models to "milk" the dataset for all its information.
 
+### Cognitive (Neuro) Science
+
+#### Brain as lossy compressor
+
+The brain is a lossy compressor. There is not enough brain capacity to infer everything there is to know about the universe. [21] By removing noise and slight variations and keeping the most significant features we both save energy and we gain categorization: Even though two lions are not exactly the same, if we look at their significant features, we can group all lions together. [22]
+
+#### World Models
+
+Humans develop mental models of the world, based on what they are able to perceive with their limited senses. https://arxiv.org/abs/1803.10122 [n]
+
+> The image of the world around us, which we carry in our head, is just a model. Nobody in his head imagines all the world, government or country. He has only selected concepts, and relationships between them, and uses those to represent the real system. (Forrester, 1971) [n] Counterintuitive Behavior of Social Systems
+
+While humans can have perfect knowledge of mathematical objects, they cannot have perfect knowledge of physical objects: there is always measurement error, uncertainty about the veracity of our sense data, and compression maps that may have not been found yet. [n] http://shelf1.library.cmu.edu/HSS/2015/a1626190.pdf
+
+#### Procedural Memory
+
+In [n], the authors provide an explanation for the neural basis of procedural memory. Procedural memory stores information on how to perform certain procedures, such as walking, talking and riding a bike. Procedural memory is acquired by trial and error. Procedural memory is divided into 3 types; motor, perceptual, and cognitive. Humans are not even aware that the procedural task they are performing is learned: It comes naturally, like reading and recognizing words. Only when we make the task hard or add new elements, do humans need active attention: Reading words in a mirror usually requires enhanced focus and concentration (but with enough practice can be made procedural).
+
+https://europepmc.org/abstract/med/18646622
+
 ## Solution
 
 ### Purpose
