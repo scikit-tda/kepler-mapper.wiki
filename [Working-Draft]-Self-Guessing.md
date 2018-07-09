@@ -168,7 +168,7 @@ In the paper, the observables of interest is never the original data itself. A s
 ```
 K(π, φ, ρ; P) ≡ κC (π, φ, ρ; P) + αE (π, φ, ρ; P)
 ``` 
-Where `κ` and `α` are modifiers for trading off "cost of complexity" or "cost of accuracy" respectively.
+Where `κ` and `α` are modifiers for trading off "cost of complexity" or "cost of error" respectively.
 
 Cost of complexity can be computed information-theoretically by looking at the program length of the model and adding the execution times. Cost of error can be established through a local evaluation.
 
@@ -217,6 +217,8 @@ Though not all implementations use the exact same methods, for instance Python M
 
 #### Local Evaluation
 
+Local evaluation allows one to estimate the generalization power of your model and its parameters. [n]
+
 In cross-validation one: 
 - holds out test data from a train set,
 - assumes that this test set is representative of unseen data,
@@ -226,7 +228,7 @@ More advanced validation techniques include stratified k-fold validation: The fo
 
 #### Stacking
 
-Stacking can be seen as cross-validation where you save the predictions on the test folds. These saved predictions are then used by second-stage models as input features.
+Stacking can be seen as cross-validation where you save the predictions on the test folds. These saved predictions are then used by second-stage models as input features. Stacker models can both be linear and non-linear.
 
 Stacked ensembles work best when base generalizers "span the space". We should combine surface fitters, statistical extrapolators, Turing machine builders, manifold learners, etc. to extract every bit of information available in the learning set.
 
