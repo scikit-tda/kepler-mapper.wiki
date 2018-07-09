@@ -624,7 +624,7 @@ If we however unravel this problem into 1-D:
 
 00000100100100000110000100000100000100000
 ```
-The self-guesser starts to fail again. We lost the meaningful y-axis for solving this problem. Just like filter function set is important, so is the parametrization of the (multi-scale) mapping of the data important. It would be nice if we could automatically find good covers/posing of data too, but like the all program generator, this suffers from a combinatorial explosion (and there are infinitely many ways to multi-scale map real-valued data, proof of which is too large to fit in the margin).
+The self-guesser starts to fail again. We lost the meaningful y-axis for solving this problem. Just like filter function set is important, so is the parametrization of the (multi-scale) mapping of the data important. It would be nice if we could automatically find good covers/posing of data too, but like the all program generator, this suffers from a combinatorial explosion (and there are infinitely many ways to multi-scale map real-valued data, so there really is no free lunch here [[n](#references)]).
 
 Only when we add the fizz buzz bits `11` the self-guesser accurately finds the pattern again:
 
