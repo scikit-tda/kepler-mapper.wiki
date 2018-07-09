@@ -159,7 +159,7 @@ Coarse-graining lossy compresses a space or dataset. Images can be thresholded, 
 
 The above image shows A) Sea star thresholded B) Sea star quantized to 9x9 C) Sea star segmented from the sea bed below.
 
-Coarse-graining is not exclusive to images. Text and tabular data can be compressed too. [n] uses hashing to obtain a fixed dimensionality, and [n] quantizes feature columns to speed up the performance on a GPU.
+Coarse-graining is not exclusive to images. Text, tabular data, and even Markov Chains can be compressed too: [n] uses hashing to obtain a fixed dimensionality, [n] quantizes feature columns to speed up the performance on a GPU, and [n] compresses nearby nodes in a Markov Chain.
 
 #### State-Space Compression Framework
 In the paper "Optimal high-level descriptions of dynamical systems" the authors introduce the State-Space Compression Framework (SSCF) [n]. They formalize and quantify a purpose of a scientist studying a system: *The need to predict observables of interest concerning the high-dimensional system with as high accuracy as possible, while minimizing the computational cost of doing so*. For instance if the system is the economy of a country, and the observable of interest is the GDP, this frameworks guides the scientist through finding a set of coarser features and a model that best predicts future GDP.
