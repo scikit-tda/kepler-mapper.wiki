@@ -900,5 +900,8 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [68] Jay Forrester: [Counterintuitive Behavior of Social Systems](https://ocw.mit.edu/courses/sloan-school-of-management/15-988-system-dynamics-self-study-fall-1998-spring-1999/readings/behavior.pdf) (1971)<br>
 [69] Clark Glymour, Luke Serafin: [Mathematical Metaphysics](http://shelf1.library.cmu.edu/HSS/2015/a1626190.pdf) (2015)<br>
 [70] Hiroko Mochizuki-Kawai: [Neural basis of procedural memory](https://europepmc.org/abstract/med/18646622) (2008)<br>
-[71] Pedregosa, F. and Varoquaux, G. and Gramfort, A. and Michel, V. and Thirion, B. and Grisel, O. and Blondel, M. and Prettenhofer, P. and Weiss, R. and Dubourg, V. and Vanderplas, J. and Passos, A. and Cournapeau, D. and Brucher, M. and Perrot, M. and Duchesnay, E.: [Scikit-learn: Machine Learning in Python](http://jmlr.csail.mit.edu/papers/v12/pedregosa11a.html) (2011)
+[71] Pedregosa, F. and Varoquaux, G. and Gramfort, A. and Michel, V. and Thirion, B. and Grisel, O. and Blondel, M. and Prettenhofer, P. and Weiss, R. and Dubourg, V. and Vanderplas, J. and Passos, A. and Cournapeau, D. and Brucher, M. and Perrot, M. and Duchesnay, E.: [Scikit-learn: Machine Learning in Python](http://jmlr.csail.mit.edu/papers/v12/pedregosa11a.html) (2011)<br>
+[72] Bernd Fritzke: [A Growing Neural Gas Network Learns Topologies](https://papers.nips.cc/paper/893-a-growing-neural-gas-network-learns-topologies.pdf) (1995)<br>
+[73] Leland McInnes, John Healy: [UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction](https://arxiv.org/abs/1802.03426) (2018)<br>
+[74] Laurens van der Maaten, Geoffrey Hinton: [Visualizing Data using t-SNE](http://www.jmlr.org/papers/v9/vandermaaten08a.html) (2008)
 
