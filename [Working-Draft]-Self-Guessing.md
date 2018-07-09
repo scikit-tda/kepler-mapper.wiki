@@ -191,9 +191,9 @@ Caruana et al. showed a method to extract every bit of predictive power from a l
 
 #### Mapper
 
-The $MAPPER$ algorithm is able to transform any data (such as point-cloud data) or function output (such as a similarity measure) into a graph (or simplicial complex). It does this by projecting the data with a filter function. These filter functions may be chosen from any domain. The filter function is then covered by overlapping intervals (or bins). Points inside a bin are clustered to form the nodes of the graph. A vertice between two nodes is drawn when a single point appears in both nodes. This only happens due to the overlap of the bins, and so an overlap is a key element to creating graphs with the Mapper method. A formal introduction appears in (Carlsson et al., 2018).
+The $MAPPER$ algorithm [[49](#references)] is able to transform any data (such as point-cloud data) or function output (such as a similarity measure) into a graph (or simplicial complex). It does this by projecting the data with a filter function. These filter functions may be chosen from any domain. [[50](#references)] The filter function is then covered by overlapping intervals (or bins). Points inside a bin are clustered to form the nodes of the graph. A vertice between two nodes is drawn when a single point appears in both nodes. This only happens due to the overlap of the bins, and so an overlap is a key element to creating graphs with the Mapper method. A formal introduction appears in [[51](#references)] and more advanced overviews are given in [[52](#references)] and [[53](#references)].
 
-There are a number of open source and commercial applications that implement Mapper:
+There are a number of open source and commercial applications that implement Mapper: [[54](#references)], [[55](#references)], [[56](#references)], [[57](#references)], [[58](#references)]. 
 
 Though not all implementations use the exact same methods, for instance Python Mapper operates on distance matrices, and KeplerMapper on vector data. We will use a modified KeplerMapper for our experiments.
 
@@ -253,6 +253,8 @@ Where `p`, `r`, and `d` are modifiers to weight Program Length, Runtime, and Dim
   - All supervised algorithms supporting the Scikit-learn [n] API, such as XGBoost [n], Keras [n], or KNN [n].
 
 We then apply greedy forwards selection from [n] to create a set of filter functions that minimizes our cost function `K`.
+
+Our library of filter functions is what we call "Kaggle-complete": Using this library alone allows one to compete and win, since any modern algorithm can easily be ported to (or has been ported to) use the Scikit-Learn API [n].
 
 ### Self-Mapping
 For every filter function, we project the data with it. We then cover the projection with (possibly overlapping) intervals. We use the projection outside the interval as features and try to predict the inverse image/original data inside the interval with a self-supervised classifier (using real points as the positive class, and random points as the negative class).
@@ -743,4 +745,9 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [45] David H. Wolpert, Joshua A. Grochow, Eric Libby, Simon DeDeo: [Optimal high-level descriptions of dynamical systems](https://arxiv.org/abs/1409.7403) (2014)<br>
 [46] Leo Breiman: [Bagging Predictors](https://www.stat.berkeley.edu/~breiman/bagging.pdf) (1994)<br>
 [47] Rich Caruana, Alexandru Niculescu-Mizil, Geoff Crew, Alex Ksikes: [Ensemble Selection from Libraries of Models](https://www.cs.cornell.edu/~caruana/ctp/ct.papers/caruana.icml04.icdm06long.pdf) (2004)<br>
-[48] Marios Michailidis, Mathias Müller, HJ van Veen: [Dato Winners' Interview: 1st place, Mad Professors](http://blog.kaggle.com/2015/12/03/dato-winners-interview-1st-place-mad-professors/) (2015)
+[48] Marios Michailidis, Mathias Müller, HJ van Veen: [Dato Winners' Interview: 1st place, Mad Professors](http://blog.kaggle.com/2015/12/03/dato-winners-interview-1st-place-mad-professors/) (2015)<br>
+[49] Gurjeet Singh, Facundo Mémoli, Gunnar Carlsson: [Topological Methods for the Analysis of High Dimensional Data Sets and 3D Object Recognition](https://research.math.osu.edu/tgda/mapperPBG.pdf) (2007)<br>
+[50] Anthony Bak: [Stanford Seminar - Topological Data Analysis: How Ayasdi used TDA to Solve Complex Problems](https://www.youtube.com/watch?v=x3Hl85OBuc0) (2013)<br>
+[51] Leo Carlsson, Gunnar Carlsson, Mikael Vejdemo-Johansson: [Fibres of Failure: Classifying errors in predictive processes](https://arxiv.org/abs/1803.00384) (2018)<br>
+[52] Gunnar Carlsson [Topology and data](https://www.ams.org/journals/bull/2009-46-02/S0273-0979-09-01249-X/) (2009)<br>
+[53] R. Ghrist: [Elementary Applied Topology](https://www.math.upenn.edu/~ghrist/notes.html), ed. 1.0, Createspace, (2014)<br>
