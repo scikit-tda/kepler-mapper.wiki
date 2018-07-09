@@ -159,8 +159,10 @@ Coarse-graining lossy compresses a space or dataset. Images can be thresholded, 
 
 The above image shows A) Sea star thresholded B) Sea star quantized to 9x9 C) Sea star segmented from the sea bed below.
 
+Coarse-graining is not exclusive to images. Text and tabular data can be compressed too. [n] uses hashing to obtain a fixed dimensionality, and [n] quantizes feature columns to speed up the performance on a GPU.
+
 #### State-Space Compression Framework
-In the paper "Optimal high-level descriptions of dynamical systems" the authors introduce the State-Space Compression Framework (SSCF). They formalize and quantify a purpose of a scientist studying a system: *The need to predict observables of interest concerning the high-dimensional system with as high accuracy as possible, while minimizing the computational cost of doing so*. For instance if the system is the economy of a country, and the observable of interest is the GDP, this frameworks guides the scientist through finding a set of coarser features and a model that best predicts GDP.
+In the paper "Optimal high-level descriptions of dynamical systems" the authors introduce the State-Space Compression Framework (SSCF) [n]. They formalize and quantify a purpose of a scientist studying a system: *The need to predict observables of interest concerning the high-dimensional system with as high accuracy as possible, while minimizing the computational cost of doing so*. For instance if the system is the economy of a country, and the observable of interest is the GDP, this frameworks guides the scientist through finding a set of coarser features and a model that best predicts future GDP.
 
 In the paper, the observables of interest is never the original data itself. A simple implementation of the SSCF may be to minimize the following function, which is a linear combination of generalization performance and computational cost:
 
@@ -171,7 +173,7 @@ Where `κ` and `α` are modifiers for trading off "cost of complexity" or "cost 
 
 Cost of complexity can be computed information-theoretically by looking at the program length of the model and adding the execution times. Cost of error can be established through a local evaluation.
 
-We can now calculate the average bits needed to map a from dynamic state of the higher dimensional system to a variable of interest
+We can then encode the average bits needed to map a from dynamic state of the higher dimensional system to a variable of interest in the future:
 
 ```
 x0 → y0 → yt → ω′t
