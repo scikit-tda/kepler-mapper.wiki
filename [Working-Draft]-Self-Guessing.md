@@ -219,7 +219,7 @@ Though not all implementations use the exact same methods, for instance Python M
 
 #### Local Evaluation
 
-Local evaluation allows one to estimate the generalization power of your model and its parameters. [n]
+Local evaluation allows one to estimate the generalization power of your model and its parameters. [[62](#references)]
 
 In cross-validation one: 
 - holds out test data from a train set,
@@ -230,15 +230,15 @@ More advanced validation techniques include stratified k-fold validation: The fo
 
 #### Stacking
 
-Stacking can be seen as cross-validation where you save the predictions on the test folds. These saved predictions are then used by second-stage models as input features. Stacker models can both be linear and non-linear.
+Stacking, or stacked generalization, [[63](#references)] can be seen as cross-validation where you save the predictions on the test folds. These saved predictions are then used by second-stage models as input features. Stacker models can both be linear and non-linear.
 
 Stacked ensembles work best when base generalizers "span the space". We should thus combine surface fitters, statistical extrapolators, Turing machine builders, manifold learners, etc. to extract every bit of information available in the learning set.
 
-Both cross-validation and stacked generalization are lesser forms of self-guessing: Instead of replicating and describing the entire train set, they fit a map from input data to a target.
+Both cross-validation and stacked generalization are lesser forms of self-guessing: Instead of replicating and describing the entire train set, they fit a map from input data to a target. [[1](#references)]
 
 #### Extreme Generalization
 
-Extreme Generalization is being able to reason about data through abstraction, and use data to generalize to new domains with few or zero labeling.
+Extreme Generalization is being able to reason about data through abstraction, and use data to generalize to new domains with few or zero labeling. [[64](#references)]
 
 ![img](https://pbs.twimg.com/media/DbKn2CUVMAE8Ljn.jpg)
 
@@ -248,25 +248,27 @@ Instead of fitting a single map from input to output, apply multiple (higher-lev
 
 #### Brain as lossy compressor
 
-The brain is a lossy compressor. There is not enough brain capacity to infer everything there is to know about the universe. [21] By removing noise and slight variations and keeping the most significant features we both save energy and we gain categorization: Even though two lions are not exactly the same, if we look at their significant features, we can group all lions together. [22]
+The brain is a lossy compressor. There is not enough brain capacity to infer everything there is to know about the universe. [[65](#references)] By removing noise and slight variations and keeping the most significant features we both save energy and we gain categorization: Even though two lions are not exactly the same, if we look at their significant features, we can group all lions together. [[66](#references)]
 
 #### World Models
 
-Humans develop mental models of the world, based on what they are able to perceive with their limited senses. https://arxiv.org/abs/1803.10122 [n]
+Humans develop mental models of the world, based on what they are able to perceive with their limited senses. https://arxiv.org/abs/1803.10122 [[67](#references)]
 
-> The image of the world around us, which we carry in our head, is just a model. Nobody in his head imagines all the world, government or country. He has only selected concepts, and relationships between them, and uses those to represent the real system. (Forrester, 1971) [n] Counterintuitive Behavior of Social Systems
+> The image of the world around us, which we carry in our head, is just a model. Nobody in his head imagines all the world, government or country. He has only selected concepts, and relationships between them, and uses those to represent the real system.
 
-While humans can have perfect knowledge of mathematical objects, they cannot have perfect knowledge of physical objects: there is always measurement error, uncertainty about the veracity of our sense data, and compression maps that may have not been found yet. [n] http://shelf1.library.cmu.edu/HSS/2015/a1626190.pdf
+[[68](#references)] -- Forrester Counterintuitive Behavior of Social Systems
+
+While humans can have perfect knowledge of mathematical objects, they cannot have perfect knowledge of physical objects: there is always measurement error, uncertainty about the veracity of our sense data, and compression maps that may have not been found yet. [[69](#references)] http://shelf1.library.cmu.edu/HSS/2015/a1626190.pdf
 
 #### Procedural Memory
 
-In [n], the authors provide an explanation for the neural basis of procedural memory. Procedural memory stores information on how to perform certain procedures, such as walking, talking and riding a bike. Procedural memory is acquired by trial and error. Procedural memory is divided into 3 types; motor, perceptual, and cognitive. Humans are not even aware that the procedural task they are performing is learned: It comes naturally, like reading and recognizing words. Only when we make the task hard or add new elements, do humans need active attention: Reading words in a mirror usually requires enhanced focus and concentration (but with enough practice can be made procedural).
+In [[70](#references)], the authors provide an explanation for the neural basis of procedural memory. Procedural memory stores information on how to perform certain procedures, such as walking, talking and riding a bike. Procedural memory is acquired by trial and error. Procedural memory is divided into 3 types; motor, perceptual, and cognitive. Humans are not even aware that the procedural task they are performing is learned: It comes naturally, like reading and recognizing words. Only when we make the task hard or add new elements, do humans need active attention: Reading words in a mirror usually requires enhanced focus and concentration (but with enough practice can be made procedural).
 
 https://europepmc.org/abstract/med/18646622
 
 ## Solution
 
-### Purpose
+### Space Compression
 Inspired by the State Space Compression (SSC) framework, we gather a set of filter functions, that, when combined, generalizes to the inverse image with as high accuracy as possible, while minimizing the computational cost of doing so.
 
 Unlike SSC framework's main purpose of predicting variables of interest, our variables of interest are the original data points. We also ignore any temporal dynamics that makes the SSC framework so powerful.
@@ -288,6 +290,8 @@ Where `c`, `a` are modifiers to weigh Complexity and Accuracy and Complexity is 
 C = pP + rR + dD
 ```
 Where `p`, `r`, and `d` are modifiers to weight Program Length, Runtime, and Dimensionality (the number of filter functions in the set). The `d` modifier is set to small, to act as a tie-breaker and prefer a lower dimensionality when all other factors are equal.
+
+#### Reference length and hardware complexity.
 
 An interesting result occurs when we replaced Program Length with Reference Length: Optimizing for reference length allows for easy communication of filter functions. Nearly all data scientists already have access to scikit-learn, so we can substitute communicating the entire program with a simple short reference:
 
@@ -820,4 +824,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [58] Shingo Okawa: [TDAspark](https://github.com/ognis1205/spark-tda) (2018)<br>
 [59] HJ van Veen, Nathaniel Saul [KeplerMapper](https://github.com/MLWave/kepler-mapper) (2015)<br>
 [60] [Ayasdi](https://www.ayasdi.com/) (Retrieved: 2018)<br>
-[61] Rami Kraft: [Illustrations of Data Analysis Using the Mapper Algorithm and Persistent Homology](http://www.diva-portal.org/smash/get/diva2:900997/FULLTEXT01.pdf) (2016)
+[61] Rami Kraft: [Illustrations of Data Analysis Using the Mapper Algorithm and Persistent Homology](http://www.diva-portal.org/smash/get/diva2:900997/FULLTEXT01.pdf) (2016)<br>
+[62] Jerome H. Friedman, Robert Tibshirani, Trevor Hastie: [The Elements of Statistical Learning](https://web.stanford.edu/~hastie/Papers/ESLII.pdf) (2001)<br>
+[63] David H. Wolpert: [Stacked Generalization](https://www.sciencedirect.com/science/article/pii/S0893608005800231) (1992)<br>
+[64] François Chollet: [Deep Learning with Python](https://www.manning.com/books/deep-learning-with-python?a_aid=keras&a_bid=76564dff) (2017)
