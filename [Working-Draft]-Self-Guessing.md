@@ -193,10 +193,9 @@ Caruana et al. showed a method to extract every bit of predictive power from a l
 
 The $MAPPER$ algorithm [[49](#references)] is able to transform any data (such as point-cloud data) or function output (such as a similarity measure) into a graph (or simplicial complex). It does this by projecting the data with a filter function. These filter functions may be chosen from any domain. [[50](#references)] The filter function is then covered by overlapping intervals (or bins). Points inside a bin are clustered to form the nodes of the graph. A vertice between two nodes is drawn when a single point appears in both nodes. This only happens due to the overlap of the bins, and so an overlap is a key element to creating graphs with the Mapper method. A formal introduction appears in [[51](#references)] and more advanced overviews are given in [[52](#references)] and [[53](#references)].
 
-There are a number of open source and commercial applications that implement Mapper: [[54](#references)], [[55](#references)], [[56](#references)], [[57](#references)], [[58](#references)]. 
+There are a number of open source and commercial applications that implement Mapper: [[54](#references)], [[55](#references)], [[56](#references)], [[57](#references)], [[58](#references)], [[59](#references)], [[60](#references)].
 
-Though not all implementations use the exact same methods, for instance Python Mapper operates on distance matrices, and KeplerMapper on vector data. We will use a modified KeplerMapper for our experiments.
-
+Though not all implementations use the exact same methods, for instance Python Mapper [[55](#references)] operates on distance matrices, and KeplerMapper [[59](#references)] on vector data. We will use a modified KeplerMapper for our experiments.
 
 ### Self-Guessing
 
@@ -754,4 +753,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [54] Paul Pearson, Daniel Muellner, Gurjeet Singh: [TDAmapper](https://github.com/paultpearson/TDAmapper) (2015)<br>
 [55] Daniel Müllner, Aravindakshan Babu: [Python Mapper](http://danifold.net/mapper/introduction.html) (2011)<br>
 [56] Paul English: [Spark Mapper](https://github.com/log0ymxm/spark-mapper) (2017)<br>
-[57] Sakellarios Zairis [SakMapper](https://github.com/szairis/sakmapper) (2016)
+[57] Sakellarios Zairis [SakMapper](https://github.com/szairis/sakmapper) (2016)<br>
+[58] Shingo Okawa: [TDAspark](https://github.com/ognis1205/spark-tda) (2018)<br>
+[59] HJ van Veen, Nathaniel Saul [KeplerMapper](https://github.com/MLWave/kepler-mapper) (2015)<br>
+[60] [Ayasdi](https://www.ayasdi.com/) (Retrieved: 2018)
