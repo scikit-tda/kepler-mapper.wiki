@@ -191,7 +191,9 @@ Caruana et al. showed a method to extract every bit of predictive power from a l
 
 #### Mapper
 
-The $MAPPER$ algorithm [[49](#references)] is able to transform any data (such as point-cloud data) or function output (such as a similarity measure) into a graph (or simplicial complex). It does this by projecting the data with a filter function. These filter functions may be chosen from any domain. [[50](#references)] The filter function is then covered by overlapping intervals (or bins). Points inside a bin are clustered to form the nodes of the graph. A vertice between two nodes is drawn when a single point appears in both nodes. This only happens due to the overlap of the bins, and so an overlap is a key element to creating graphs with the Mapper method. A formal introduction appears in [[51](#references)] and more advanced overviews are given in [[52](#references)] and [[53](#references)].
+The $MAPPER$ algorithm [[49](#references)] is able to transform any data (such as point-cloud data) or function output (such as a similarity measure) into a graph (or simplicial complex). This graphs provides a compressed, meaningful summary of the dataset. 
+
+The graph is created by projecting the data with a filter function. These filter functions may be chosen from any domain. [[50](#references)] The filter function is then covered by overlapping intervals (or bins). Points inside a bin are clustered to form the nodes of the graph. A vertice between two nodes is drawn when a single point appears in both nodes. This only happens due to the overlap of the bins, and so an overlap is a key element to creating graphs with the Mapper method. An accessible formal introduction appears in [[51](#references)] and more advanced overviews are given in [[52](#references)] and [[53](#references)].
 
 There are a number of open source and commercial applications that implement Mapper: [[54](#references)], [[55](#references)], [[56](#references)], [[57](#references)], [[58](#references)], [[59](#references)], [[60](#references)].
 
@@ -580,18 +582,18 @@ In fact, the self-guesser is able to predict "fizz buzz" (`11`) with just the fi
 If we however unravel this problem into 1-D:
 
 ```
-0 0 0 0 0 1 0 0 1 0 0 1 0 0 0 0 0 1 1 0 0 0 0 1 0 0 0 0 ? ? ? ? ? ? ? ? ? ? ? ? ?
+0000010010010000011000010000?????????????
 
-0 0 0 0 0 1 0 0 1 0 0 1 0 0 0 0 0 1 1 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0
+00000100100100000110000100000100000100000
 ```
 The self-guesser starts to fail again. We lost the meaningful y-axis for solving this problem. Just like filter function set is important, so is the parametrization of the (multi-scale) mapping of the data important. It would be nice if we could automatically find good covers/posing of data too, but like the all program generator, this suffers from a combinatorial explosion (and there are infinitely many ways to multi-scale map real-valued data, proof of which is too large to fit in the margin).
 
 Only when we add the fizz buzz bits `11` the self-guesser accurately finds the pattern again:
 
 ```
-0 0 0 0 0 1 0 0 1 0 0 1 0 0 0 0 0 1 1 0 0 0 0 1 0 0 0 0 1 1 ? ? ? ? ? ? ? ? ? ? ? ?
+000001001001000001100001000011????????????
 
-0 0 0 0 0 1 0 0 1 0 0 1 0 0 0 0 0 1 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0 0 1 0 0 1 0 0 1
+000001001001000001100001000011000001001001
 
 =
 
