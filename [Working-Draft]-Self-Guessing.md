@@ -827,4 +827,6 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [61] Rami Kraft: [Illustrations of Data Analysis Using the Mapper Algorithm and Persistent Homology](http://www.diva-portal.org/smash/get/diva2:900997/FULLTEXT01.pdf) (2016)<br>
 [62] Jerome H. Friedman, Robert Tibshirani, Trevor Hastie: [The Elements of Statistical Learning](https://web.stanford.edu/~hastie/Papers/ESLII.pdf) (2001)<br>
 [63] David H. Wolpert: [Stacked Generalization](https://www.sciencedirect.com/science/article/pii/S0893608005800231) (1992)<br>
-[64] François Chollet: [Deep Learning with Python](https://www.manning.com/books/deep-learning-with-python?a_aid=keras&a_bid=76564dff) (2017)
+[64] François Chollet: [Deep Learning with Python](https://www.manning.com/books/deep-learning-with-python?a_aid=keras&a_bid=76564dff) (2017)<br>
+[65] David H. Wolpert: [Statistical Limits of Inference](https://arxiv.org/abs/0708.1362) (2007)<br>
+[66] Anderson J. A.: [After Digital: Computation as Done by Brains and Machines](https://books.google.com/books?id=KwJLDgAAQBAJ&printsec=frontcover&dq=After+Digital:+Computation+as+Done+by+Brains+and+Machines) (2017)<br>
