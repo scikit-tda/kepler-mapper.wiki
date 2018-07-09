@@ -273,7 +273,7 @@ import umap
 model = umap.UMAP()
 ```
 
-Instead of program complexity, we are then optimizing for portability, re-use, and open source collaboration.
+Instead of program complexity, we are then optimizing for portability, re-use, and open source collaboration: A handcoded perceptron is now more complex than using a pre-written implementation of an MLP in Scikit-learn or Keras. Reference Length and Program Length could also be combined to rank a 5-layer MLP as higher complexity as a 2-layer MLP.
 
 ### Library of filter functions
 - We manually construct a small library of filter functions with a focus on geometrics and simple vector mathematics.
