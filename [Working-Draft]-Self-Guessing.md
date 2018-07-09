@@ -273,7 +273,7 @@ import umap
 model = umap.UMAP()
 ```
 
-Instead of program complexity, we are then optimizing for portability and re-use.
+Instead of program complexity, we are then optimizing for portability, re-use, and open source collaboration.
 
 ### Library of filter functions
 - We manually construct a small library of filter functions with a focus on geometrics and simple vector mathematics.
