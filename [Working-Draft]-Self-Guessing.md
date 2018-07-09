@@ -72,7 +72,7 @@ def all_program_generator():
         return program
 ```
 
-The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (if not, this size can be adjusted until it is). And so the shortest program length we have found actually has an even shorter description: `all_program_generator()`, which is a contradiction, much like the Berry Paradox: "The^1 smallest^2 positive^3 integer^4 not^5 definable^6 in^7 under^8 twelve^9 words^10". [[28](#references)]
+The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (if not, this size can be adjusted until it is). And so the shortest program length we have found actually has an even shorter description: `all_program_generator()`, which is a contradiction, much like the Berry Paradox: "The<sup>1</sup> smallest<sup>2</sup> positive<sup>3</sup> integer<sup>4</sup> not<sup>5</sup> definable<sup>6</sup> in<sup>7</sup> under<sup>8</sup> twelve<sup>9</sup> words<sup>10</sup>". [[28](#references)]
 
 #### Approximation through compression
 
