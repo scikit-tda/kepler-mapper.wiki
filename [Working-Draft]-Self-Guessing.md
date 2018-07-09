@@ -151,7 +151,7 @@ def all_program_generator(X_problem, y, run_time_cap):
 
 Next to penalizing for space, like program - or memory size, one can penalize for time: The best problem solving program is both short and takes few computer cycles to complete. [[37](#references)] Note how this creates an implicit Occam's Razor [[38](#references)]: From two programs that solve a problem, pick the one that takes the least energy to create and execute. We can also define a concept of the algorithmic _age_ of string: The amount of iterations needed to generate it with the all-string-generating program. [[20](#references)]
 
-Schmidhuber's student at the time, Marco Wiering [[39](#references)], came up with the idea of ordering the space of all possible programs by their previous successes in solving particular problems: Adaptive Universal Search. [[40](#references)] With this optimization, for all problems seen before, the search algorithm will now find a better candidate program faster than an exhaustive generation.
+Schmidhuber's student at the time, Marco Wiering [[39](#references)], came up with the idea of ordering the space of all possible programs by their previous successes in solving particular problems, resulting in Adaptive Universal Search. [[40](#references)] With this optimization, for all problems seen before, the search algorithm will now find a better candidate program faster than an exhaustive generation.
 
 #### Coarse-Graining
 Coarse-graining lossy compresses a space or dataset. [[41](#references)] Images can be thresholded, quantized, or segmented.
