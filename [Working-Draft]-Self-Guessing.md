@@ -124,10 +124,10 @@ NCD = -------------------------
 Where `Z(x, y)` is the length of compressing the concatenation of `x` and `y` with compressor `Z`. If we use Snappy for the compressor `Z`, then: 
 
 - the NCD between _"Normalized compression distance is a way of measuring the similarity between two objects"_ and _"the similarity between two objects is how difficult it is to transform them into each other"_ is `0.627`
-- the NCD between _"Normalized compression distance is a way of measuring the similarity between two objects"_ and _"While the NID is not computable, it has an abundance of applications by real-world compressors"_ is `0.917`.
+- the NCD between _"Normalized compression distance is a way of measuring the similarity between two objects"_ and _"While the NID is not computable, it has an abundance of applications by real-world compressors"_ is `0.917`. [[32](#references)]
 
 #### Universal Search
-Levin originally in the 70s [n], and then Schmidhuber practically in the 90s [n], used the all-string-generating program concept to create universal search, followed by a universal problem solver with simplest solution guarantee for all well-defined solvable problems in existence: Simply generate all possible binary programs starting from `0` and pick the first program to solve the problem at hand (gives the desired outcome `y`, when given the problem as input). A hard run-time cap (and even multiverse parallelization [n]) is put forward to deal with non-halting or slow programs.
+Levin originally in the 70s [[33](#references)], and then Schmidhuber practically in the 90s [[34](#references)], used the all-string-generating program concept to create universal search, followed by Hutter's universal problem solver with simplest solution guarantee for all well-defined solvable problems in existence: Simply generate all possible binary programs starting from `0` and pick the first program to solve the problem at hand (gives the desired outcome `y`, when given the problem as input) [[35](#references)]. A hard run-time cap (and even multiverse parallelization [[36](#references)]) is put forward to deal with non-halting or slow programs.
 
 In pseudo-code:
 
@@ -728,3 +728,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [29] Manuel Alfonseca, Manuel Cebrian, Alfonso Ortega: [A simple genetic algorithm for music generation by means of algorithmic information theory](https://ieeexplore.ieee.org/abstract/document/4424858/) (2007)<br>
 [30] Jürgen Schmidhuber: [Learning Complex, Extended Sequences using the Principle of History Compression](ftp://ftp.idsia.ch/pub/juergen/chunker.pdf) (1992)
 [31] Cilibrasi R., Vitanyi P.: [Clustering by compression](https://arxiv.org/abs/cs/0312044) (2003)<br>
+[32] Wikipedia Contributors: [Normalized Compression Distance](https://en.wikipedia.org/wiki/Normalized_compression_distance) (Retrieved: 2018)<br>
+[33] Levin: [Universal sequential search problems](http://www.mathnet.ru/php/archive.phtml?wshow=paper&jrnid=ppi&paperid=914&option_lang=eng) (1973)<br>
+[34] Schmidhuber: [Discovering solutions with low Kolmogorov complexity and high generalization capability](ftp://ftp.idsia.ch/pub/juergen/icmlkolmogorov.pdf) (1995)<br>
+[35] Marcus Hutter: [The Fastest and Shortest Algorithm for All Well-Defined Problems](http://www.hutter1.net/ai/pfastprg.pdf) (2002)
