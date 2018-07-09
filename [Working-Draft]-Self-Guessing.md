@@ -197,6 +197,8 @@ There are a number of open source and commercial applications that implement Map
 
 Though not all implementations use the exact same methods, for instance Python Mapper [[55](#references)] operates on distance matrices, and KeplerMapper [[59](#references)] on vector data. We will use a modified KeplerMapper for our experiments.
 
+![Illustration of Mapper](https://i.imgur.com/Thnztul.png) [[61](#references)]
+
 ### Self-Guessing
 
 #### Local Evaluation
@@ -756,4 +758,5 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [57] Sakellarios Zairis [SakMapper](https://github.com/szairis/sakmapper) (2016)<br>
 [58] Shingo Okawa: [TDAspark](https://github.com/ognis1205/spark-tda) (2018)<br>
 [59] HJ van Veen, Nathaniel Saul [KeplerMapper](https://github.com/MLWave/kepler-mapper) (2015)<br>
-[60] [Ayasdi](https://www.ayasdi.com/) (Retrieved: 2018)
+[60] [Ayasdi](https://www.ayasdi.com/) (Retrieved: 2018)<br>
+[61] Rami Kraft: [Illustrations of Data Analysis Using the Mapper Algorithm and Persistent Homology](http://www.diva-portal.org/smash/get/diva2:900997/FULLTEXT01.pdf) (2016)
