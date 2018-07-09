@@ -728,7 +728,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [27] Chaitin G., Arslanov A., Calude C.: [Program-size Complexity Computes the Halting Problem](https://researchspace.auckland.ac.nz/bitstream/handle/2292/3517/008HHP.pdf) (1995)<br>
 [28] Chaitin G.: [The Berry Paradox](https://www.cs.auckland.ac.nz/~chaitin/unm2.html) (1995) <br>
 [29] Manuel Alfonseca, Manuel Cebrian, Alfonso Ortega: [A simple genetic algorithm for music generation by means of algorithmic information theory](https://ieeexplore.ieee.org/abstract/document/4424858/) (2007)<br>
-[30] Jürgen Schmidhuber: [Learning Complex, Extended Sequences using the Principle of History Compression](ftp://ftp.idsia.ch/pub/juergen/chunker.pdf) (1992)
+[30] Jürgen Schmidhuber: [Learning Complex, Extended Sequences using the Principle of History Compression](ftp://ftp.idsia.ch/pub/juergen/chunker.pdf) (1992)<br>
 [31] Cilibrasi R., Vitanyi P.: [Clustering by compression](https://arxiv.org/abs/cs/0312044) (2003)<br>
 [32] Wikipedia Contributors: [Normalized Compression Distance](https://en.wikipedia.org/wiki/Normalized_compression_distance) (Retrieved: 2018)<br>
 [33] Levin: [Universal sequential search problems](http://www.mathnet.ru/php/archive.phtml?wshow=paper&jrnid=ppi&paperid=914&option_lang=eng) (1973)<br>
