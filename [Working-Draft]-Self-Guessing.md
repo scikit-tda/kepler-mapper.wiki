@@ -72,7 +72,7 @@ def all_program_generator():
         return program
 ```
 
-The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (if not, this size can be adjusted until it is). And so the shortest program length we have found actually has an even shorter description: generate_complexity(), which is a contradiction, much like the Berry Paradox: "The1 smallest2 positive3 integer4 not5 definable6 in7 under8 twelve9 words10". [[28](#references)]
+The function will try every possible binary program, until it finds a program where the shortest description of that program is larger than 900000000 bits. But `all_program_generator()` itself is less than 900000000 bits of length (if not, this size can be adjusted until it is). And so the shortest program length we have found actually has an even shorter description: `all_program_generator()`, which is a contradiction, much like the Berry Paradox: "The^1 smallest^2 positive^3 integer^4 not^5 definable^6 in^7 under^8 twelve^9 words^10". [[28](#references)]
 
 #### Approximation through compression
 
@@ -82,7 +82,7 @@ We can approximate the Kolmogorov Complexity with real-life compression algorith
 K'(x) = len(compress(x)) = Z(x)
 ```
 
-Since compression is computeable we can now apply the concepts of Kolmogorov Complexity and Information Distance. For instance, one can use estimated KC to rank all possible sequence continuations (the continuation with the lowest resulting estimated KC fits better). This makes it possible to generate new music [n] (and to control for the desired amount of "surprise" by moving up or down the ranks: [demo](https://www.youtube.com/watch?v=HPLm8NAMz94)).
+Since compression is computeable we can now apply the concepts of Kolmogorov Complexity and Information Distance. For instance, one can use estimated KC to rank all possible sequence continuations (the continuation with the lowest resulting estimated KC fits better). This makes it possible to generate new music [[29](#references)] (and to control for the desired amount of "surprise" [[30]](#references) by moving up or down the ranks: [demo](https://www.youtube.com/watch?v=HPLm8NAMz94)).
 
 ```
 10101010101010101010101010101010 ???? # len(snappy.compress(x))
@@ -686,7 +686,7 @@ Barring the possibility of exhaustively generating every possible filter functio
 [1] David Wolpert: [The Mathematics Of Generalization (Santa Fe Institute Series)](http://www.complex-systems.com/abstracts/v04_i02_a04/) (1990)<br>
 [2] Vincent Kruger: Blue Sea Star by Vincent Kruger, CC0, Edited from original [WikiMedia Commons](https://commons.wikimedia.org/) (2015)<br>
 [3] Guilin Liu, Fitsum A. Reda, Kevin J. Shih, Ting-Chun Wang, Andrew Tao, Bryan Catanzaro: 
-[Image Inpainting for Irregular Holes Using Partial Convolutions](https://arxiv.org/abs/1804.07723)<br>
+[Image Inpainting for Irregular Holes Using Partial Convolutions](https://arxiv.org/abs/1804.07723) (2018)<br>
 [4] S. M. Ali Eslami, Danilo J. Rezende, Frederic Besse, Fabio Viola, Ari S. Morcos, Marta
 Garnelo, Avraham Ruderman, Andrei A. Rusu, Ivo Danihelka, Karol Gregor, David P. Reichert,
 Lars Buesing, Theophane Weber, Oriol Vinyals, Dan Rosenbaum, Neil Rabinowitz, Helen King,
@@ -715,6 +715,9 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [26] Levenshtein V.: [Binary codes capable of correcting deletions, insertions, and reversals](https://nymity.ch/sybilhunting/pdf/Levenshtein1966a.pdf) (1963)<br>
 [27] Chaitin G., Arslanov A., Calude C.: [Program-size Complexity Computes the Halting Problem](https://researchspace.auckland.ac.nz/bitstream/handle/2292/3517/008HHP.pdf) (1995)<br>
 [28] Chaitin G.: [The Berry Paradox](https://www.cs.auckland.ac.nz/~chaitin/unm2.html) (1995) <br>
+[29] Manuel Alfonseca, Manuel Cebrian, Alfonso Ortega: [A simple genetic algorithm for music generation by means of algorithmic information theory](https://ieeexplore.ieee.org/abstract/document/4424858/) (2007)<br>
+[30] Jürgen Schmidhuber: [Learning Complex, Extended Sequences using the Principle of History Compression](ftp://ftp.idsia.ch/pub/juergen/chunker.pdf) (1992)
+
 [29] Cilibrasi R., Vitanyi P.: [Clustering by compression](https://arxiv.org/abs/cs/0312044) (2003)<br>
 [30] Cilibrasi R., Vitanyi P.: [Normalized Web Distance and Word Similarity](https://arxiv.org/abs/0905.4039) (2009) <br>
 [31] Cilibrasi R., Vitanyi P.: [The Google Similarity Distance](https://arxiv.org/abs/cs/0412098) (2004) <br>
