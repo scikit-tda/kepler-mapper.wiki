@@ -145,12 +145,11 @@ def all_program_generator(X_problem, y, run_time_cap):
           return program
         else:
           break
-      
 ```
 
-Next to penalizing for space, like program - or memory size, one can penalize for time: The best problem solving program is both short and takes few computer cycles to complete. Note how this creates an implicit Occam's Razor: From two programs that solve a problem, pick the one that takes the least energy to create and execute. We can also define a concept of the algorithmic _age_ of string: The amount of iterations needed to generate it with the all-string-generating program.
+Next to penalizing for space, like program - or memory size, one can penalize for time: The best problem solving program is both short and takes few computer cycles to complete. [[37](#references)] Note how this creates an implicit Occam's Razor [[38](#references)]: From two programs that solve a problem, pick the one that takes the least energy to create and execute. We can also define a concept of the algorithmic _age_ of string: The amount of iterations needed to generate it with the all-string-generating program. [[20](#references)]
 
-Schmidhuber's student at the time, Marco Wiering, came up with the idea of ordering the space of all possible programs by their previous successes in solving particular problems: Adaptive Universal Search. With this optimization, for all problems seen before, the search algorithm will now find a better candidate program faster than an exhaustive generation.
+Schmidhuber's student at the time, Marco Wiering [[39](#references)], came up with the idea of ordering the space of all possible programs by their previous successes in solving particular problems: Adaptive Universal Search. [[40](#references)] With this optimization, for all problems seen before, the search algorithm will now find a better candidate program faster than an exhaustive generation.
 
 #### Coarse-Graining
 Coarse-graining lossy compresses a space or dataset. Images can be thresholded, quantized, or segmented.
@@ -731,4 +730,9 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [32] Wikipedia Contributors: [Normalized Compression Distance](https://en.wikipedia.org/wiki/Normalized_compression_distance) (Retrieved: 2018)<br>
 [33] Levin: [Universal sequential search problems](http://www.mathnet.ru/php/archive.phtml?wshow=paper&jrnid=ppi&paperid=914&option_lang=eng) (1973)<br>
 [34] Schmidhuber: [Discovering solutions with low Kolmogorov complexity and high generalization capability](ftp://ftp.idsia.ch/pub/juergen/icmlkolmogorov.pdf) (1995)<br>
-[35] Marcus Hutter: [The Fastest and Shortest Algorithm for All Well-Defined Problems](http://www.hutter1.net/ai/pfastprg.pdf) (2002)
+[35] Marcus Hutter: [The Fastest and Shortest Algorithm for All Well-Defined Problems](http://www.hutter1.net/ai/pfastprg.pdf) (2002)<br>
+[36] Jürgen Schmidhuber: [Algorithmic Theories of Everything](https://arxiv.org/abs/quant-ph/0011122) (2000)<br>
+[37] Matteo Gagliolo: [Universal Search on Scholarpedia](http://www.scholarpedia.org/article/Universal_search) (Retrieved 2018)
+[38] Marcus Hutter: [Universal Algorithmic Intelligence: A mathematical top->down approach](http://www.hutter1.net/ai/aixigentle.htm) (2000)
+[39] [Marco Wiering](http://www.ai.rug.nl/~mwiering/) (Retrieved: 2018)
+[40] Jürgen Schmidhuber, Jieyu Zhao, Marco Wiering: [Shifting Inductive Bias with Success-Story Algorithm, Adaptive Levin Search, and Incremental Self-Improvement](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.723.2345&rep=rep1&type=pdf) (1997)
