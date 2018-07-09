@@ -157,7 +157,7 @@ Coarse-graining lossy compresses a space or dataset. Images can be thresholded, 
 
 ![A sea star thresholded, quantized, segmented from the sea bed](https://i.imgur.com/wP7PJ6m.png)
 
-The above image shows A) Sea star thresholded B) Sea star quantized to 9x9 C) Sea star segmented from the sea bed below.
+The above image shows A) Sea star thresholded B) Sea star quantized to 9x9 C) Sea star segmented from the sea bed below. Even though the segmented sea star removes most of the information/uncertainty of the original, it is still the most useful for self-guessing structural missing object parts (to impute textures you'd need another approach).
 
 Coarse-graining is not exclusive to images. Text, tabular data, and even Markov Chains can be compressed too: [n] uses hashing to obtain a fixed dimensionality, [n] quantizes feature columns to speed up the performance on a GPU, and [n] compresses nearby nodes in a Markov Chain.
 
