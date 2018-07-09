@@ -751,3 +751,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [51] Leo Carlsson, Gunnar Carlsson, Mikael Vejdemo-Johansson: [Fibres of Failure: Classifying errors in predictive processes](https://arxiv.org/abs/1803.00384) (2018)<br>
 [52] Gunnar Carlsson [Topology and data](https://www.ams.org/journals/bull/2009-46-02/S0273-0979-09-01249-X/) (2009)<br>
 [53] R. Ghrist: [Elementary Applied Topology](https://www.math.upenn.edu/~ghrist/notes.html), ed. 1.0, Createspace, (2014)<br>
+[54] Paul Pearson, Daniel Muellner, Gurjeet Singh: [TDAmapper](https://github.com/paultpearson/TDAmapper) (2015)<br>
+[55] Daniel Müllner, Aravindakshan Babu: [Python Mapper](http://danifold.net/mapper/introduction.html) (2011)<br>
+[56] Paul English: [Spark Mapper](https://github.com/log0ymxm/spark-mapper) (2017)<br>
+[57] Sakellarios Zairis [SakMapper](https://github.com/szairis/sakmapper) (2016)
