@@ -129,7 +129,7 @@ Where `Z(x, y)` is the length of compressing the concatenation of `x` and `y` wi
 #### Universal Search
 Levin originally in the 70s [[33](#references)], and then Schmidhuber practically in the 90s [[34](#references)], used the all-string-generating program concept to create universal search, followed by Hutter's universal problem solver with simplest solution guarantee for all well-defined solvable problems in existence: Simply generate all possible binary programs starting from `0` and pick the first program to solve the problem at hand (gives the desired outcome `y`, when given the problem as input) [[35](#references)]. A hard run-time cap (and even multiverse parallelization [[36](#references)]) is put forward to deal with non-halting or slow programs.
 
-In pseudo-code:
+In simplified pseudo-code:
 
 ```Python
 import timer
@@ -152,13 +152,13 @@ Next to penalizing for space, like program - or memory size, one can penalize fo
 Schmidhuber's student at the time, Marco Wiering [[39](#references)], came up with the idea of ordering the space of all possible programs by their previous successes in solving particular problems: Adaptive Universal Search. [[40](#references)] With this optimization, for all problems seen before, the search algorithm will now find a better candidate program faster than an exhaustive generation.
 
 #### Coarse-Graining
-Coarse-graining lossy compresses a space or dataset. Images can be thresholded, quantized, or segmented.
+Coarse-graining lossy compresses a space or dataset. [[41](#references)] Images can be thresholded, quantized, or segmented.
 
 ![A sea star thresholded, quantized, segmented from the sea bed](https://i.imgur.com/wP7PJ6m.png)
 
 The above image shows A) Sea star thresholded B) Sea star quantized to 9x9 C) Sea star segmented from the sea bed below. Even though the segmented sea star removes most of the information/uncertainty of the original, it is still the most useful for self-guessing structural missing object parts (to impute textures you'd need another approach).
 
-Coarse-graining is not exclusive to images. Text, tabular data, and even Markov Chains can be compressed too: [n] uses hashing to obtain a fixed dimensionality, [n] quantizes feature columns to speed up the performance on a GPU, and [n] compresses nearby nodes in a Markov Chain.
+Coarse-graining is not exclusive to images. Text, tabular data, and even Markov Chains can be compressed too: [[42](#references)] uses hashing to obtain a fixed dimensionality on highly sparse text data, [[43](#references)] quantizes feature columns to speed up the performance on a GPU, and [[43](#references)] compresses nearby nodes in a Markov Chain.
 
 #### State-Space Compression Framework
 In the paper "Optimal high-level descriptions of dynamical systems" the authors introduce the State-Space Compression Framework (SSCF) [n]. They formalize and quantify a purpose of a scientist studying a system: *The need to predict observables of interest concerning the high-dimensional system with as high accuracy as possible, while minimizing the computational cost of doing so*. For instance if the system is the economy of a country, and the observable of interest is the GDP, this frameworks guides the scientist through finding a set of coarser features and a model that best predicts future GDP.
@@ -736,3 +736,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [38] Marcus Hutter: [Universal Algorithmic Intelligence: A mathematical top->down approach](http://www.hutter1.net/ai/aixigentle.htm) (2000)<br>
 [39] [Marco Wiering](http://www.ai.rug.nl/~mwiering/) (Retrieved: 2018)<br>
 [40] Jürgen Schmidhuber, Jieyu Zhao, Marco Wiering: [Shifting Inductive Bias with Success-Story Algorithm, Adaptive Levin Search, and Incremental Self-Improvement](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.723.2345&rep=rep1&type=pdf) (1997)<br>
+[41] Simon DeDeo: [Introduction to Renormalization on Complexity Explorer](https://www.complexityexplorer.org/tutorials/67-introduction-to-renormalization) (Retrieved: 2018)<br>
+[42] Kilian Weinberger, Anirban Dasgupta, Josh Attenberg, John Langford, Alex Smola: [Feature Hashing for Large Scale Multitask Learning](https://arxiv.org/abs/0902.2206) (2009)<br>
+[43] Rory Mitchell, Andrey Adinets, Thejaswi Rao, Eibe Frank: [XGBoost: Scalable GPU Accelerated Learning](https://arxiv.org/abs/1806.11248/) (2018)<br>
+[44] Pierre André Chiappori, Ivar Ekeland: [New developments in aggregation economics](https://www.annualreviews.org/doi/10.1146/annurev-economics-072610-104803) (2011)
