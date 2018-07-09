@@ -266,6 +266,15 @@ C = pP + rR + dD
 ```
 Where `p`, `r`, and `d` are modifiers to weight Program Length, Runtime, and Dimensionality (the number of filter functions in the set). The `d` modifier is set to small, to act as a tie-breaker and prefer a lower dimensionality when all other factors are equal.
 
+An interesting result occurs when we replaced Program Length with Reference Length: Optimizing for reference length allows for easy communication of filter functions. Nearly all data scientists already have access to scikit-learn, so we can substitute communicating the entire program with a simple short reference:
+
+```
+import umap
+model = umap.UMAP()
+```
+
+Instead of program complexity, we are then optimizing for portability and re-use.
+
 ### Library of filter functions
 - We manually construct a small library of filter functions with a focus on geometrics and simple vector mathematics.
 - We also use KeplerMapper's build-in functionality to project data which gives us access to:
