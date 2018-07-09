@@ -252,21 +252,21 @@ The brain is a lossy compressor. There is not enough brain capacity to infer eve
 
 #### World Models
 
-Humans develop mental models of the world, based on what they are able to perceive with their limited senses. https://arxiv.org/abs/1803.10122 [[67](#references)]
+Humans develop mental models of the world, based on what they are able to perceive with their limited senses.  [[67](#references)]
 
-> The image of the world around us, which we carry in our head, is just a model. Nobody in his head imagines all the world, government or country. He has only selected concepts, and relationships between them, and uses those to represent the real system.
+> The image of the world around us, which we carry in our head, is just a model. Nobody in his head imagines all the world, government or country. He has only selected concepts, and relationships between them, and uses those to represent the real system. -- Forrester (1971) [[68](#references)]
 
-[[68](#references)] -- Forrester Counterintuitive Behavior of Social Systems
-
-While humans can have perfect knowledge of mathematical objects, they cannot have perfect knowledge of physical objects: there is always measurement error, uncertainty about the veracity of our sense data, and compression maps that may have not been found yet. [[69](#references)] http://shelf1.library.cmu.edu/HSS/2015/a1626190.pdf
+While humans can have perfect knowledge of mathematical objects, they cannot have perfect knowledge of physical objects: there is always measurement error, uncertainty about the veracity of our sense data, and compression maps that may have not been found yet. [[69](#references)]
 
 #### Procedural Memory
 
-In [[70](#references)], the authors provide an explanation for the neural basis of procedural memory. Procedural memory stores information on how to perform certain procedures, such as walking, talking and riding a bike. Procedural memory is acquired by trial and error. Procedural memory is divided into 3 types; motor, perceptual, and cognitive. Humans are not even aware that the procedural task they are performing is learned: It comes naturally, like reading and recognizing words. Only when we make the task hard or add new elements, do humans need active attention: Reading words in a mirror usually requires enhanced focus and concentration (but with enough practice can be made procedural).
+In [[70](#references)], the authors provide an explanation for the neural basis of procedural memory. Procedural memory stores information on how to perform certain procedures, such as walking, talking and riding a bike. Procedural memory is acquired by trial and error. Procedural memory is divided into 3 types; motor, perceptual, and cognitive. 
 
-https://europepmc.org/abstract/med/18646622
+Humans are not even aware that the procedural task they are performing is learned: It comes naturally, like reading and recognizing words. Only when we make the task hard or add new elements, do humans need active attention: Reading words in a mirror usually requires enhanced focus and concentration (but with enough practice can be made procedural too).
 
 ## Solution
+
+We have an idea to employ Mapper and filter functions to act as generalizers in the self-guessing framework.
 
 ### Space Compression
 Inspired by the State Space Compression (SSC) framework, we gather a set of filter functions, that, when combined, generalizes to the inverse image with as high accuracy as possible, while minimizing the computational cost of doing so.
@@ -291,18 +291,7 @@ C = pP + rR + dD
 ```
 Where `p`, `r`, and `d` are modifiers to weight Program Length, Runtime, and Dimensionality (the number of filter functions in the set). The `d` modifier is set to small, to act as a tie-breaker and prefer a lower dimensionality when all other factors are equal.
 
-#### Reference length and hardware complexity.
 
-An interesting result occurs when we replaced Program Length with Reference Length: Optimizing for reference length allows for easy communication of filter functions. Nearly all data scientists already have access to scikit-learn, so we can substitute communicating the entire program with a simple short reference:
-
-```
-import umap
-model = umap.UMAP()
-```
-
-Instead of program complexity, we are then minimizing the complexity of portability, re-use, and open source collaboration: A handcoded perceptron is now more complex than using a pre-written implementation of an MLP in Scikit-learn or Keras. Reference Length and Program Length could also be combined to rank a 5-layer MLP as higher complexity as a 2-layer MLP.
-
-In the same vain one could estimate complexity by looking at hardware requirements (or perhaps better, direct energy usage). Communicating a filter function set that requires expensive GPU's or TPU's to run is not very portable. Program running times become less relevant with the advent of parallel computing: The 4 hours required by AlphaZero to play chess should be seen relative to the energy-hungry TPU farm that ran it.
 
 ### Library of filter functions
 - We manually construct a small library of filter functions with a focus on geometrics and simple vector mathematics.
@@ -741,11 +730,28 @@ We turn the Iris dataset into a single-class dataset. We then evaluate it on the
 
 Though the framework was inspired by AIT theory, and is shown to work in practice, this article itself has not convincingly build a theoretical framework for a universal self-guesser. For instance, the step from lossless to lossy compression models is not really justified.
 
+#### Reference length and hardware complexity.
+
+An interesting result occurs when we replaced Program Length with Reference Length: Optimizing for reference length allows for easy communication of filter functions. Nearly all data scientists already have access to scikit-learn, so we can substitute communicating the entire program with a simple short reference:
+
+```
+import umap
+model = umap.UMAP()
+```
+
+Instead of program complexity, we are then minimizing the complexity of portability, re-use, and open source collaboration: A handcoded perceptron is now more complex than using a pre-written implementation of an MLP in Scikit-learn or Keras. Reference Length and Program Length could also be combined to rank a 5-layer MLP as higher complexity as a 2-layer MLP.
+
+In the same vain one could estimate complexity by looking at hardware requirements (or perhaps better, direct energy usage). Communicating a filter function set that requires expensive GPU's or TPU's to run is not very portable. Program running times become less relevant with the advent of parallel computing: The 4 hours required by AlphaZero to play chess should be seen relative to the energy-hungry TPU farm that ran it.
+
+#### Drawbacks of our approach
+
 Some datasets cheat, in that the data is pre-centered or pre-normalized. For instance, taking the l2-norm as a filter function to describe a circle only works when centering a circle on the origin of a graph. For human perception, some processes must be responsible for segmenting and centering an object inside a "bounding box" of focus, such that more filter functions become available. To use the self-guessing mapper as a plausible model for human perceptual reasoning this segment-and-center problem would need to be solved. 
+
+#### Multi-scale mapping
 
 By mapping an object with multiple differently sized intervals/resolution it now becomes possible to find short programs that describe the complexity of the entire object, but also of its large subparts, down to the level of detail. Consider a sphere with a rough noisy surface: The global complexity is low (it can easily and accurately be described by lower-dimensional filter functions), but the fine-grained complexity is high.  
 
-It may have been possible to put this framework into another existing field other than that of self-guessing. There seem to be some similarities with MDL and (random) kernel learning. As far as we know, this particular combination of AIT, topological mapping, and self-guessing/extrapolation is unique and may provide other insights and practical tools to complement related fields.
+It may have been possible to put this framework into another existing field other than that of self-guessing. There seem to be some similarities with MDL, neural embeddings, and (random) kernel learning. As far as we know, this particular combination of AIT, topological mapping, and self-guessing/extrapolation is unique and may provide other insights and practical tools to complement related fields.
 
 ### Future
 
@@ -830,3 +836,7 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [64] François Chollet: [Deep Learning with Python](https://www.manning.com/books/deep-learning-with-python?a_aid=keras&a_bid=76564dff) (2017)<br>
 [65] David H. Wolpert: [Statistical Limits of Inference](https://arxiv.org/abs/0708.1362) (2007)<br>
 [66] Anderson J. A.: [After Digital: Computation as Done by Brains and Machines](https://books.google.com/books?id=KwJLDgAAQBAJ&printsec=frontcover&dq=After+Digital:+Computation+as+Done+by+Brains+and+Machines) (2017)<br>
+[67] David Ha, Jürgen Schmidhuber: [World Models](https://arxiv.org/abs/1803.10122) (2018)<br>
+[68] Jay Forrester: [Counterintuitive Behavior of Social Systems](https://ocw.mit.edu/courses/sloan-school-of-management/15-988-system-dynamics-self-study-fall-1998-spring-1999/readings/behavior.pdf) (1971)<br>
+[69] Clark Glymour, Luke Serafin: [Mathematical Metaphysics](http://shelf1.library.cmu.edu/HSS/2015/a1626190.pdf) (2015)
+[70] Hiroko Mochizuki-Kawai: [Neural basis of procedural memory](https://europepmc.org/abstract/med/18646622) (2008)
