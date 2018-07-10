@@ -335,7 +335,7 @@ y [ 0 0 0 0 ]
   [ 0 0 0 ? ]
 """
 
-lenses set = ["distance_x_axis", "distance_y_axis"]
+lenses_set = ["distance_x_axis", "distance_y_axis"]
 nr_cubes = 4
 overlap_perc = 0.
 
