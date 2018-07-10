@@ -302,21 +302,31 @@ Where `p`, `r`, and `d` are modifiers to weight Program Length, Runtime, and Dim
   - All unsupervised dimensionality reduction algorithms supporting the Scikit-learn [[71](#references)] API, such as neural gas [[72](#references)], UMAP [[73](#references)], or t-SNE [[74](#references)].  
   - All supervised algorithms supporting the Scikit-learn [[71](#references)] API, such as XGBoost [[75](#references)], Keras [[76](#references)], or KNN [[77](#references)].
 
-We then apply greedy forwards selection from [[47](#references)] to create a set of filter functions that minimizes our cost function `K`, with the following changes in pseudo-code:
+Our library of filter functions is what we tongue-in-cheek call "Kaggle-complete": Using this library alone allows one to compete and win in any competition on Kaggle [78], since any modern algorithm can easily be ported to (or has already been ported to) use the Scikit-Learn API [79].
+
+### Ensemble selection
+All filter functions are exhaustively ranked by a function of their accuracy and complexity, much like [[47](#references)]. These are then forward combined into a stacked ensemble, for as long as this improves local AUC evaluation. The best combination of filter functions for particular data are those sets that generalize well to this data and are simple (either of lower dimensionality or cheap to compute). Ranks are saved and, like Adaptive Universal Search, used to order the filters (in an attempt to speed up the finding of good filter sets for future problems).
+
+in pseudo-code:
 
 ```
 For filter_function in sorted_by_previous_success(function_library):
     Project inverse image with the filter function
-    Use this filter function output as features for a stacker model (entropy-splitting decision tree)
-    Evaluate generalization performance with cost function K using stratified cross-validation
+    Use this filter function output as features for a stacker model
+    Evaluate generalization performance with stratified cross-validation
     Add best scoring filter function to filter function set
     If evaluation AUC == 100% or max filter function set size reached:
         return filter function set
 ```
 
+### Self-Mapping
+For every filter function, we project the data with it. We then cover the projection with (possibly overlapping) intervals. We use the projection outside the interval as features and try to predict the inverse image/original data inside the interval with a self-supervised classifier (using real points (or `1`) as the positive class, and random points (or `0`) as the negative class).
+
+As the dimensionality and resolution gets higher we switch to sampling data points, instead of obtaining predictions for each datum, to relief computational strain.
+
 A very basic example:
 
-```
+```Python
    x
 y [ 0 0 0 0 ]
   [ 0 0 0 0 ]
@@ -364,20 +374,16 @@ def tree(distance_x_axis, distance_y_axis):
       return [[ 3.  0.]]
 ```
 
-Our library of filter functions is what we call "Kaggle-complete": Using this library alone allows one to compete and win in any competition, since any modern algorithm can easily be ported to (or has already been ported to) use the Scikit-Learn API [n].
-
-### Self-Mapping
-For every filter function, we project the data with it. We then cover the projection with (possibly overlapping) intervals. We use the projection outside the interval as features and try to predict the inverse image/original data inside the interval with a self-supervised classifier (using real points as the positive class, and random points as the negative class).
-
-As the dimensionality and resolution gets higher we switch to sampling data points, instead of obtaining predictions for each datum, to relief computational strain.
-
-### Ensemble selection
-All filter functions are exhaustively ranked by a function of their accuracy and complexity. These are then forward combined into an averaging ensemble, for as long as this improves local AUC evaluation (using a entropy-splitting decision tree instead of a full MLP for lack of computational resources). The best combination of filter functions for particular data are those sets that generalize well to this data and are simple (either of lower dimensionality or cheap to compute). Ranks are saved and, like Adaptive Universal Search, used to order the filters (in an attempt to speed up the finding of good filter sets for future problems).
-
 ### Mapping and barcodes
-Then we reconstruct the generalization/predictions with Mapper to create a simplicial complex. This compressed representation of the data will impute any missing data using the predictions from the set of filter functions.
+Then we reconstruct the generalization/ self-guessed predictions with Mapper to create a simplicial complex. This compressed representation of the data will impute any missing data using the predictions from the set of filter functions.
 
-We can reconstruct the original Betti numbers of the data.
+We can also reconstruct the original Betti numbers [n] of the data.
+
+### Models
+
+To evaluate filter function sets we use a simple decision tree [n] with entropy-splitting criteria. This non-linear decision tree allows for fast evaluation, while keeping the results very interpretable.
+
+For our final generalizer we switch to a 5-layer MLP [n] for its extrapolation prowess (tree-based algorithms deal poorly with unseen data outside of the ranges of the train set). Despite best practice, we do not normalize the input data. 5 layers are used, because using less layers does not always give accurate solutions (depending on the chosen random seed), while using 5 layers shows no such variance, no matter initial conditions. Optionally, our solution allows for incrementing the number of layers one-by-one, and see/study if there is enough generalization power in the neural net to describe the object (given the coarser filter function outputs as features).
 
 ## Experiments
 
@@ -906,5 +912,6 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [74] Laurens van der Maaten, Geoffrey Hinton: [Visualizing Data using t-SNE](http://www.jmlr.org/papers/v9/vandermaaten08a.html) (2008)<br>
 [75] Tianqi Chen, Carlos Guestrin: [XGBoost: A Scalable Tree Boosting System](https://dl.acm.org/citation.cfm?doid=2939672.2939785) (2016) <br>
 [76] François Chollet and others: [Keras](https://github.com/keras-team/keras) (Retrieved: 2018)<br>
-[77] T. Cover, P. Hart [Nearest neighbor pattern classification](https://dl.acm.org/citation.cfm?id=2267456) (1967)
-
+[77] T. Cover, P. Hart [Nearest neighbor pattern classification](https://dl.acm.org/citation.cfm?id=2267456) (1967)<br>
+[79] [Kaggle](https://kaggle.com) (Retrieved: 2018)<br>
+[80] Lars Buitinck, Gilles Louppe, Mathieu Blondel, Fabian Pedregosa, Andreas Mueller, Olivier Grisel, Vlad Niculae, Peter Prettenhofer, Alexandre Gramfort, Jaques Grobler, Robert Layton, Jake Vanderplas, Arnaud Joly, Brian Holt, Gaël Varoquaux: [API design for machine learning software: experiences from the scikit-learn project](https://arxiv.org/abs/1309.0238) (2013)
