@@ -258,7 +258,7 @@ Humans develop mental models of the world, based on what they are able to percei
 
 > The image of the world around us, which we carry in our head, is just a model. Nobody in his head imagines all the world, government or country. He has only selected concepts, and relationships between them, and uses those to represent the real system. -- Forrester (1971) [[68](#references)]
 
-While humans can have perfect knowledge of mathematical objects, they cannot have perfect knowledge of physical objects: there is always measurement error, uncertainty about the veracity of our sense data, and compression maps that may have not been found yet. [[69](#references)]
+While humans can have perfect knowledge of mathematical objects, they cannot have perfect knowledge of physical objects: there is always measurement error, uncertainty about the veracity of our sense data, and better compression maps that may have not been found yet. [[69](#references)]
 
 #### Procedural Memory
 
@@ -687,7 +687,7 @@ If we however unravel this problem into 1-D:
 
 00000100100100000110000100000100000100000
 ```
-The self-guesser starts to fail again. We lost the meaningful y-axis for solving this problem. Just like filter function set is important, so is the parametrization of the (multi-scale) mapping of the data important. It would be nice if we could automatically find good covers/posing of data too, but like the all program generator, this suffers from a combinatorial explosion (and there are infinitely many ways to multi-scale map real-valued data, so there really is no free lunch here [[n](#references)]).
+The self-guesser starts to fail again. We lost the meaningful y-axis for solving this problem. Just like filter function set is important, so is the parametrization of the (multi-scale) mapping of the data important. It would be nice if we could automatically find good covers/posing of data too, but like the all program generator, this suffers from a combinatorial explosion (and there are infinitely many ways to multi-scale map real-valued data, so there really is no free lunch here [[88](#references)]).
 
 Only when we add the fizz buzz bits `11` the self-guesser accurately finds the pattern again:
 
@@ -721,7 +721,7 @@ Only when we add the fizz buzz bits `11` the self-guesser accurately finds the p
 0 1
 ```
 
-But at the cost of increased complexity (higher dimensionality of the filter function set, longer filter function program length, and run-times).
+But at the cost of increased complexity (higher dimensionality of the filter function set, longer filter function program length, and longer run-times).
 
 #### Circles
 
@@ -764,7 +764,7 @@ With self-guessing locating (and thus correcting) the anomalous features.
 
 ### 3-D
 
-We remove the foot of a horse-point cloud (Example data via Python Mapper [23]). We find the cheapest most accurate set of filter functions to predict what is "inside the box" ("inside the hypercube"). The orange points fall in the box and are removed, the blue points remain:
+We remove the foot of a horse-point cloud (Example data via Python Mapper [[55](#references)]). We find the cheapest most accurate set of filter functions to predict what is "inside the box" ("inside the hypercube"). The orange points fall in the box and are removed, the blue points remain:
 ![img](https://i.imgur.com/duMXBgY.png)
 
 We then generate random points and label these as '0' (orange) and the original points are labeled as '1' (blue):
@@ -796,11 +796,13 @@ We find a compression map that uses similar (but ultimately different) set of fi
 
 ### 4-D
 
-We turn the Iris dataset into a single-class dataset. We then evaluate it on the entire dataset.
+We turn the Iris dataset [[89](#references)] into a single-class dataset. We then evaluate it on the entire dataset. We achieve similar cross-validation scores as a regular classifier trained one vs. all.
 
-### Coloring simplicial complexes with self-guessing accuracy.
+When we feed the entire raw dataset, we see an interesting result with the strong self-guesser, showing that self-guessing transcends machine learning into artificial intelligence: The self-guesser finds and then exploits the fact that this canonical dataset is not randomized and that all target variables appear the same time, resulting in a short, but highly accurate generalization program. Only when presented with the data unordered will the self-guesser expend more energy for creating real predictions.
 
 ### Discussion
+
+#### Theory vs. Practice
 
 Though the framework was inspired by AIT theory, and is shown to work in practice, this article itself has not convincingly build a theoretical framework for a universal self-guesser. For instance, the step from lossless to lossy compression models is not really justified.
 
@@ -831,7 +833,7 @@ It may have been possible to put this framework into another existing field othe
 
 #### Code
 
-Python code for replicating all the graphs is available upon request by opening an issue (Note: highly experimental research-level code with likely bugs and inefficiencies). Cleaned up code and notebooks will be made available in the future.
+Python code [[90](#references)] for replicating all the graphs is available upon request by opening an issue (Note: highly experimental research-level code with likely bugs and inefficiencies). Cleaned up code and notebooks will be made available in the future.
 
 ### Future
 
@@ -937,4 +939,6 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [85] John Langford, Yoshua Bengio: [Boosted Decision Trees for Deep Learning](http://hunch.net/?p=1467) (2010)<br>
 [86] Richard Evans, Edward Grefenstette: [Learning Explanatory Rules from Noisy Data](https://arxiv.org/abs/1711.04574) (2017)<br>
 [87] Joel Grus: [Fizz Buzz in TensorFlow](http://joelgrus.com/2016/05/23/fizz-buzz-in-tensorflow/) (2016)<br>
-[88] David H. Wolpert, William G. Macready: [No Free Lunch Theorems for Optimization](http://www.no-free-lunch.org/WoMa96a.pdf) (1996)
+[88] David H. Wolpert, William G. Macready: [No Free Lunch Theorems for Optimization](http://www.no-free-lunch.org/WoMa96a.pdf) (1996)<br>
+[89] R.A. Fisher: [The use of multiple measurements in taxonomic problems](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1469-1809.1936.tb02137.x) (1936)<br>
+[90] Guido van Rossum: [Python Tutorial, Technical Report CS-R9526](https://ir.cwi.nl/pub/5007/05007D.pdf) (1995)
