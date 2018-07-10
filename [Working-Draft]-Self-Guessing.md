@@ -445,7 +445,7 @@ Is solved with:
 
 #### Gary Marcus Challenge
 
-Here the problem was designed to show the shortcomings of neural networks, despite of their well-known, but sometimes misleading, capability to be universal function approximators (sharing that status with decision trees [n]). Gary Marcus shows us a seemingly very simple problem that can not be solved with deep learning under few-shot constraints.
+Here the problem was designed to show the shortcomings of neural networks [[84](#references)], despite of their well-known, but sometimes misleading, capability to be universal function approximators (sharing that status with decision trees [[85](#references)]). Gary Marcus shows us a seemingly very simple problem that can not be solved with deep learning under few-shot constraints.
 
 > Here’s a function, expressed over binary digits.
 
@@ -500,12 +500,12 @@ Self-guesses to:
 thus effectively mapping function outputs (f(11001)? = 1) with zero training data. Both problems are simple enough to be solved with a single decision tree, but we used a 5-layer MLP, since:
 
 - such a model also generalizes to more complex self-guessing problems we will showcase later on.
-- it shows that the feature engineering through self-guessing makes the choice of model less relevant (the problem is mostly solved before gradient descent or entropy-based splitting sets in).
+- it shows that the feature engineering through self-guessing and topological modeling makes the choice of model less relevant (the problem is mostly solved before gradient descent or entropy-based splitting sets in).
 - we could make self-guessing a compositional part of a (randomly searched or differentiated) deep net architecture, improving the generalization and extrapolation power of these models even more.
 
 #### Fizz-Buzz
 
-Like in, inspired by Joel Grus's parody, we try to construct a neural network capable of solving FizzBuzz Lite. Posing the problem as a multi-class problem:
+Like in [[86](#references)], inspired by Joel Grus's parody [[87](#references)], we try to construct a neural network capable of solving FizzBuzz Lite. Posing the problem as a multi-class problem:
 
 ```
  0 0
@@ -585,13 +585,18 @@ If we pose the original problem as pure 2-D binary, let's call it Fizz-Buzz Byte
 00001101 # 3 fizz 
 00010000 # 4 
 00010110 # 5 buzz
-...
+00011001 # 6 fizz
+00011100 # 7
+00100000 # 8
+00100101 # 9 fizz
+00101010 # 10 buzz
+00101100 # 11
 00110001 # 12 fizz
 00110100 # 13
 00111000 # 14
 00111111 # 15 fizz buzz
 ```
-The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have manually "pre-mapped" the data with meaningful multi-scale intervals and functions: 
+The problem becomes much harder to solve with our proof-of-concept self-guesser. By manually setting up the problem the first time we have also helpfully "pre-mapped" the data with meaningful multi-scale intervals and functions: 
 
 ```
 00110001 -> 001100 01 -> bin_to_dec(001100) label_encoder(01) -> 12 1
@@ -927,4 +932,9 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [80] Benno Eckmann: [Coverings and Betti Numbers](https://pdfs.semanticscholar.org/94b7/c6482a143160a76370e3dfacd124603a810a.pdf) (1948)<br>
 [81] J.R. Quinlan: [Induction of Decision Trees](https://dl.acm.org/citation.cfm?id=637969) (1984)<br>
 [82] Alekseĭ Grigorʹevich Ivakhnenko, Valentin Grigorévich Lapa: [Cybernetic Predicting Devices](http://www.worldcat.org/title/cybernetic-predicting-devices/oclc/23815433) (1965)<br>
-[83] J. Sola, J. Sevilla: [Importance of input data normalization for the application of neural networks to complex industrial problems](https://www.researchgate.net/publication/3135573_Importance_of_input_data_normalization_for_the_application_of_neural_networks_to_complex_industrial_problems) (1997)
+[83] J. Sola, J. Sevilla: [Importance of input data normalization for the application of neural networks to complex industrial problems](https://www.researchgate.net/publication/3135573_Importance_of_input_data_normalization_for_the_application_of_neural_networks_to_complex_industrial_problems) (1997)<br>
+[84] Gary Marcus: [In defense of skepticism about deep learning](https://medium.com/@GaryMarcus/in-defense-of-skepticism-about-deep-learning-6e8bfd5ae0f1) (2018)<br>
+[85] John Langford, Yoshua Bengio: [Boosted Decision Trees for Deep Learning](http://hunch.net/?p=1467) (2010)<br>
+[86] Richard Evans, Edward Grefenstette: [Learning Explanatory Rules from Noisy Data](https://arxiv.org/abs/1711.04574) (2017)<br>
+[87] Joel Grus: [Fizz Buzz in TensorFlow](http://joelgrus.com/2016/05/23/fizz-buzz-in-tensorflow/) (2016)<br>
+[88] David H. Wolpert, William G. Macready: [No Free Lunch Theorems for Optimization](http://www.no-free-lunch.org/WoMa96a.pdf) (1996)
