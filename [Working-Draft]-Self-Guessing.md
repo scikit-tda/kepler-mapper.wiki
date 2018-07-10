@@ -384,9 +384,9 @@ We can also reconstruct the original Betti numbers [[80](#references)] of the da
 
 ### Models
 
-To evaluate filter function sets we use a simple decision tree [n] with entropy-splitting criteria. This non-linear decision tree allows for fast evaluation, while keeping the results very interpretable.
+To evaluate filter function sets we use a simple decision tree [[81](#references)] with entropy-splitting criteria. This non-linear decision tree allows for fast evaluation, while keeping the results very interpretable.
 
-For our final generalizer we switch to a 5-layer MLP [n] for its extrapolation prowess (tree-based algorithms deal poorly with unseen data outside of the ranges of the train set). Despite best practice, we do not normalize the input data. 5 layers are used, because using less layers does not always give accurate solutions (depending on the chosen random seed), while using 5 layers shows no such variance, no matter initial conditions. Optionally, our solution allows for incrementing the number of layers one-by-one, and see/study if there is enough generalization power in the neural net to describe the object (given the coarser filter function outputs as features).
+For our final generalizer we switch to a 5-layer MLP [[82](#references)] for its extrapolation prowess (tree-based algorithms deal poorly with unseen data outside of the ranges of the train set). Despite best practice, we do not normalize the input data [[83](#references)]. 5 layers are used, because using less layers does not always give accurate solutions (depending on the chosen random seed), while using 5 layers shows no such variance, no matter initial conditions. Optionally, our solution allows for incrementing the number of layers one-by-one, and see/study if there is enough generalization power in the neural net to describe the object (given the coarser filter function outputs as features).
 
 ## Experiments
 
@@ -925,3 +925,6 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [78] [Kaggle](https://kaggle.com) (Retrieved: 2018)<br>
 [79] Lars Buitinck, Gilles Louppe, Mathieu Blondel, Fabian Pedregosa, Andreas Mueller, Olivier Grisel, Vlad Niculae, Peter Prettenhofer, Alexandre Gramfort, Jaques Grobler, Robert Layton, Jake Vanderplas, Arnaud Joly, Brian Holt, Gaël Varoquaux: [API design for machine learning software: experiences from the scikit-learn project](https://arxiv.org/abs/1309.0238) (2013)<br>
 [80] Benno Eckmann: [Coverings and Betti Numbers](https://pdfs.semanticscholar.org/94b7/c6482a143160a76370e3dfacd124603a810a.pdf) (1948)<br>
+[81] J.R. Quinlan: [Induction of Decision Trees](https://dl.acm.org/citation.cfm?id=637969) (1984)<br>
+[82] Alekseĭ Grigorʹevich Ivakhnenko, Valentin Grigorévich Lapa: [Cybernetic Predicting Devices](http://www.worldcat.org/title/cybernetic-predicting-devices/oclc/23815433) (1965)<br>
+[83] J. Sola, J. Sevilla: [Importance of input data normalization for the application of neural networks to complex industrial problems](https://www.researchgate.net/publication/3135573_Importance_of_input_data_normalization_for_the_application_of_neural_networks_to_complex_industrial_problems) (1997)
