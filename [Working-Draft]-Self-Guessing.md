@@ -327,16 +327,17 @@ As the dimensionality and resolution gets higher we switch to sampling data poin
 A very basic example:
 
 ```Python
+"""
    x
 y [ 0 0 0 0 ]
   [ 0 0 0 0 ]
   [ 1 1 1 ? ]
   [ 0 0 0 ? ]
+"""
 
 lenses set = ["distance_x_axis", "distance_y_axis"]
 nr_cubes = 4
 overlap_perc = 0.
-"""
 
 y_train = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0]
 X_train = [[1,1], [1,2], [1,3], [1,4],
@@ -355,15 +356,16 @@ model.fit(X_train, y_train)
 p = model.predict(X_test)
 
 print p
-
+"""
    x
 y [ 0 0 0 0 ]
   [ 0 0 0 0 ]
   [ 1 1 1 1 ]
   [ 0 0 0 0 ]
+"""
 
 print model
-
+"""
 def tree(distance_x_axis, distance_y_axis):
   if distance_x_axis <= 2.5:
     return [[ 8.  0.]]
@@ -372,6 +374,7 @@ def tree(distance_x_axis, distance_y_axis):
       return [[ 0.  3.]]
     else:  # if distance_x_axis > 3.5
       return [[ 3.  0.]]
+"""
 ```
 
 ### Mapping and barcodes
