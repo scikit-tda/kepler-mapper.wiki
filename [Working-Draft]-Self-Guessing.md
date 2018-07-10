@@ -302,15 +302,15 @@ Where `p`, `r`, and `d` are modifiers to weight Program Length, Runtime, and Dim
   - All unsupervised dimensionality reduction algorithms supporting the Scikit-learn [[71](#references)] API, such as neural gas [[72](#references)], UMAP [[73](#references)], or t-SNE [[74](#references)].  
   - All supervised algorithms supporting the Scikit-learn [[71](#references)] API, such as XGBoost [[75](#references)], Keras [[76](#references)], or KNN [[77](#references)].
 
-Our library of filter functions is what we tongue-in-cheek call "Kaggle-complete": Using this library alone allows one to compete and win in any competition on Kaggle [78], since any modern algorithm can easily be ported to (or has already been ported to) use the Scikit-Learn API [79].
+Our library of filter functions is what we tongue-in-cheek call "Kaggle-complete": Using this library alone allows one to compete and win in any competition on Kaggle [[78](#references)], since any modern algorithm can easily be ported to (or has already been ported to) use the Scikit-Learn API [[79](#references)].
 
 ### Ensemble selection
-All filter functions are exhaustively ranked by a function of their accuracy and complexity, much like [[47](#references)]. These are then forward combined into a stacked ensemble, for as long as this improves local AUC evaluation. The best combination of filter functions for particular data are those sets that generalize well to this data and are simple (either of lower dimensionality or cheap to compute). Ranks are saved and, like Adaptive Universal Search, used to order the filters (in an attempt to speed up the finding of good filter sets for future problems).
+All filter functions are exhaustively ranked by a function of their accuracy and complexity, much like [[47](#references)]. These are then forward combined into a stacked ensemble, for as long as this improves local AUC evaluation. The best combination of filter functions for particular data are those sets that generalize well to this data and are simple (either of lower dimensionality or cheap to compute). Ranks are saved and, like Adaptive Universal Search [[40](#references)], used to order the filters (in an attempt to speed up the finding of good filter sets for future problems).
 
-in pseudo-code:
+In pseudo-code:
 
 ```
-For filter_function in sorted_by_previous_success(function_library):
+For filter function in sorted_by_previous_success(function_library):
     Project inverse image with the filter function
     Use this filter function output as features for a stacker model
     Evaluate generalization performance with stratified cross-validation
@@ -378,9 +378,9 @@ def tree(distance_x_axis, distance_y_axis):
 ```
 
 ### Mapping and barcodes
-Then we reconstruct the generalization/ self-guessed predictions with Mapper to create a simplicial complex. This compressed representation of the data will impute any missing data using the predictions from the set of filter functions.
+We reconstruct the generalization/ self-guessed predictions with Mapper to generate a simplicial complex. This compressed representation of the data will impute any missing data using the predictions from the set of filter functions.
 
-We can also reconstruct the original Betti numbers [n] of the data.
+We can also reconstruct the original Betti numbers [[80](#references)] of the data.
 
 ### Models
 
@@ -820,7 +820,13 @@ Some datasets cheat, in that the data is pre-centered or pre-normalized. For ins
 
 By mapping an object with multiple differently sized intervals/resolution it now becomes possible to find short programs that describe the complexity of the entire object, but also of its large subparts, down to the level of detail. Consider a sphere with a rough noisy surface: The global complexity is low (it can easily and accurately be described by lower-dimensional filter functions), but the fine-grained complexity is high.  
 
+#### Other solutions
+
 It may have been possible to put this framework into another existing field other than that of self-guessing. There seem to be some similarities with MDL, neural embeddings, and (random) kernel learning. As far as we know, this particular combination of AIT, topological mapping, and self-guessing/extrapolation is unique and may provide other insights and practical tools to complement related fields.
+
+#### Code
+
+Python code for replicating all the graphs is available upon request by opening an issue (Note: highly experimental research-level code with likely bugs and inefficiencies). Cleaned up code and notebooks will be made available in the future.
 
 ### Future
 
@@ -916,5 +922,6 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [75] Tianqi Chen, Carlos Guestrin: [XGBoost: A Scalable Tree Boosting System](https://dl.acm.org/citation.cfm?doid=2939672.2939785) (2016) <br>
 [76] François Chollet and others: [Keras](https://github.com/keras-team/keras) (Retrieved: 2018)<br>
 [77] T. Cover, P. Hart [Nearest neighbor pattern classification](https://dl.acm.org/citation.cfm?id=2267456) (1967)<br>
-[79] [Kaggle](https://kaggle.com) (Retrieved: 2018)<br>
-[80] Lars Buitinck, Gilles Louppe, Mathieu Blondel, Fabian Pedregosa, Andreas Mueller, Olivier Grisel, Vlad Niculae, Peter Prettenhofer, Alexandre Gramfort, Jaques Grobler, Robert Layton, Jake Vanderplas, Arnaud Joly, Brian Holt, Gaël Varoquaux: [API design for machine learning software: experiences from the scikit-learn project](https://arxiv.org/abs/1309.0238) (2013)
+[78] [Kaggle](https://kaggle.com) (Retrieved: 2018)<br>
+[79] Lars Buitinck, Gilles Louppe, Mathieu Blondel, Fabian Pedregosa, Andreas Mueller, Olivier Grisel, Vlad Niculae, Peter Prettenhofer, Alexandre Gramfort, Jaques Grobler, Robert Layton, Jake Vanderplas, Arnaud Joly, Brian Holt, Gaël Varoquaux: [API design for machine learning software: experiences from the scikit-learn project](https://arxiv.org/abs/1309.0238) (2013)<br>
+[80] Benno Eckmann: [Coverings and Betti Numbers](https://pdfs.semanticscholar.org/94b7/c6482a143160a76370e3dfacd124603a810a.pdf) (1948)<br>
