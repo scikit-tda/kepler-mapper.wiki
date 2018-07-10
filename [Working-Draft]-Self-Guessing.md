@@ -903,5 +903,8 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [71] Pedregosa, F. and Varoquaux, G. and Gramfort, A. and Michel, V. and Thirion, B. and Grisel, O. and Blondel, M. and Prettenhofer, P. and Weiss, R. and Dubourg, V. and Vanderplas, J. and Passos, A. and Cournapeau, D. and Brucher, M. and Perrot, M. and Duchesnay, E.: [Scikit-learn: Machine Learning in Python](http://jmlr.csail.mit.edu/papers/v12/pedregosa11a.html) (2011)<br>
 [72] Bernd Fritzke: [A Growing Neural Gas Network Learns Topologies](https://papers.nips.cc/paper/893-a-growing-neural-gas-network-learns-topologies.pdf) (1995)<br>
 [73] Leland McInnes, John Healy: [UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction](https://arxiv.org/abs/1802.03426) (2018)<br>
-[74] Laurens van der Maaten, Geoffrey Hinton: [Visualizing Data using t-SNE](http://www.jmlr.org/papers/v9/vandermaaten08a.html) (2008)
+[74] Laurens van der Maaten, Geoffrey Hinton: [Visualizing Data using t-SNE](http://www.jmlr.org/papers/v9/vandermaaten08a.html) (2008)<br>
+[75] Tianqi Chen, Carlos Guestrin: [XGBoost: A Scalable Tree Boosting System](https://dl.acm.org/citation.cfm?doid=2939672.2939785) (2016) <br>
+[76] François Chollet and others: [Keras](https://github.com/keras-team/keras) (Retrieved: 2018)<br>
+[77] T. Cover, P. Hart [Nearest neighbor pattern classification](https://dl.acm.org/citation.cfm?id=2267456) (1967)
 
