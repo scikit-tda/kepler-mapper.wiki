@@ -200,7 +200,7 @@ For iter in max_iters:
 ```
 ### Topological Data Analysis
 
-Topological Data Analysis uses topology to find the meaning in - and the shape of data.
+Topological Data Analysis uses topology to find the meaning in - and the shape of data. [[91](#references)]
 
 #### Mapper
 
@@ -940,4 +940,5 @@ Chloe Hillier, Matt Botvinick, Daan Wierstra, Koray Kavukcuoglu, Demis Hassabis:
 [87] Joel Grus: [Fizz Buzz in TensorFlow](http://joelgrus.com/2016/05/23/fizz-buzz-in-tensorflow/) (2016)<br>
 [88] David H. Wolpert, William G. Macready: [No Free Lunch Theorems for Optimization](http://www.no-free-lunch.org/WoMa96a.pdf) (1996)<br>
 [89] R.A. Fisher: [The use of multiple measurements in taxonomic problems](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1469-1809.1936.tb02137.x) (1936)<br>
-[90] Guido van Rossum: [Python Tutorial, Technical Report CS-R9526](https://ir.cwi.nl/pub/5007/05007D.pdf) (1995)
+[90] Guido van Rossum: [Python Tutorial, Technical Report CS-R9526](https://ir.cwi.nl/pub/5007/05007D.pdf) (1995)<br>
+[91] P. Y. Lum, G. Singh, A. Lehman, T. Ishkanov, M. Vejdemo-Johansson, M. Alagappan, J. Carlsson & G. Carlsson: [Extracting insights from the shape of complex data using topology](https://www.nature.com/articles/srep01236) (2013)
